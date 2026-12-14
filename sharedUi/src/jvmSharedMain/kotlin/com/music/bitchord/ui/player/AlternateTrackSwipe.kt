@@ -52,6 +52,11 @@ internal class AlternateTrackSwipe(private val scope: CoroutineScope) {
     var recordLanded by mutableStateOf(true)
         private set
 
+    // True while the slow, full record change runs (the previous song ended by itself). The
+    // tonearm and the outgoing disc read it from effects to slow their own beats to match.
+    var fullChange by mutableStateOf(false)
+        private set
+
     private var job: Job? = null
     private var awaitingId by mutableStateOf<String?>(null)
     private var requestedTrack by mutableStateOf<String?>(null)
@@ -105,6 +110,7 @@ internal class AlternateTrackSwipe(private val scope: CoroutineScope) {
         awaitingId = null
         requestedTrack = null
         isButtonSwapping = false
+        fullChange = false
         outgoingLift = 0f
         isDragging = true
         recordLanded = false
@@ -148,6 +154,8 @@ internal class AlternateTrackSwipe(private val scope: CoroutineScope) {
 
     fun update(song: Song, direction: Float, animate: Boolean, record: Boolean) {
         job?.cancel()
+        val endedByItself = record && RecordChangeCue.advancedTo(song.videoId)
+        fullChange = false
         val committed = awaitingId == song.swipeIdentity
         lastCommittedSwipeId = if (committed) song.swipeIdentity else null
         val motionDirection = if (requestedTrack == song.swipeIdentity) requestedDirection else direction
@@ -218,6 +226,11 @@ internal class AlternateTrackSwipe(private val scope: CoroutineScope) {
         outgoingLift = 0f
         incomingDrop = 1f
         recordLanded = false
+        if (endedByItself && motionDirection < 0f) {
+            fullChange = true
+            job = scope.launch { playFullRecordChange() }
+            return
+        }
         job = scope.launch {
             // Beat 1: tonearm clears to edge while outgoing disc lifts smoothly off platter.
             Animatable(0f).animateTo(1f, tween(90, easing = FastOutSlowInEasing)) {
@@ -241,6 +254,36 @@ internal class AlternateTrackSwipe(private val scope: CoroutineScope) {
         }
     }
 
+    // The full record change, played when the previous song ended by itself. Same beats as the
+    // button swap, slowed down, with a pause first so the arm can swing home and the finished
+    // record can spin down (both driven by [fullChange] in VinylTonearm / VinylDisc).
+    private suspend fun playFullRecordChange() {
+        // Beat 1–2: tonearm swings to its rest while the outgoing record coasts to a stop.
+        delay(FULL_CHANGE_SPIN_DOWN_MS)
+        // Beat 3: lift the stopped record off the platter.
+        Animatable(0f).animateTo(1f, tween(220, easing = FastOutSlowInEasing)) {
+            outgoingLift = value
+        }
+        outgoingLift = 1f
+        // Beat 4: slide the old record out and the new one in, both at lifted height.
+        Animatable(offset).animateTo(0f, tween(520, easing = FastOutSlowInEasing)) {
+            offset = value
+        }
+        offset = 0f
+        isButtonSwapping = false
+        outgoingLift = 0f
+        // Beat 5: settle the new record onto the spindle, softer than a skip.
+        Animatable(1f).animateTo(0f, spring(dampingRatio = 0.72f, stiffness = 220f)) {
+            incomingDrop = value
+        }
+        incomingDrop = 0f
+        // Beat 6: the tonearm reads [fullChange] when it starts its glide back, so keep it set
+        // until that glide (about 460 ms when slowed) has finished.
+        recordLanded = true
+        delay(FULL_CHANGE_ARM_RETURN_MS)
+        fullChange = false
+    }
+
     private suspend fun settle(target: Float, velocity: Float) {
         Animatable(offset).animateTo(
             target,
@@ -250,6 +293,13 @@ internal class AlternateTrackSwipe(private val scope: CoroutineScope) {
         offset = target
     }
 }
+
+// Full record change timings: the outgoing disc coasts to a stop over [FULL_CHANGE_COAST_MS]
+// while the tonearm clears in [FULL_CHANGE_ARM_CLEAR_MS]; the lift starts once both are done.
+internal const val FULL_CHANGE_ARM_CLEAR_MS = 350
+internal const val FULL_CHANGE_COAST_MS = 700
+private const val FULL_CHANGE_SPIN_DOWN_MS = 750L
+private const val FULL_CHANGE_ARM_RETURN_MS = 600L
 
 internal val Song.swipeIdentity: String get() = queueEntryId ?: videoId
 

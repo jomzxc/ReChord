@@ -42,6 +42,7 @@ import com.music.bitchord.data.sources.SourceResolver
 import com.music.bitchord.data.sources.TrackMatcher
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.ui.rememberIsForeground
+import com.music.bitchord.ui.player.RecordChangeCue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -276,6 +277,9 @@ private fun Bundle.artistsFromBundle(): List<ArtistRef> {
         ArtistRef(name = names[index], browseId = ids.getOrNull(index)?.ifBlank { null })
     }
 }
+
+/** How close to its end a playing song must be for a playlist-change advance to count as finishing. */
+private const val CROSSFADE_ADVANCE_WINDOW_MS = 15_000L
 
 private const val ARTISTS_NAMES = "artistNames"
 private const val ARTISTS_IDS = "artistIds"
@@ -573,6 +577,19 @@ fun rememberPlayerReads(controller: MediaController?): PlayerReads {
                 val reanchor = reason == Player.DISCONTINUITY_REASON_INTERNAL &&
                     newPosition.positionMs > oldPosition.positionMs
                 if (!reanchor) position.seeks++
+            }
+            // Tells the Vinyl layout whether the song ran out by itself, so it can play the
+            // full record change instead of the quick skip swap. A crossfaded advance may
+            // arrive as a playlist change (the service swaps players), so a different song
+            // arriving in the last seconds of a playing track counts as finishing too.
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                val id = mediaItem?.mediaId
+                val endedNearly = reason == Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED &&
+                    state.isPlaying && id != state.song?.videoId && state.durationMs > 0L &&
+                    state.durationMs - position.positionMs in 0L..CROSSFADE_ADVANCE_WINDOW_MS
+                RecordChangeCue.markAutoAdvance(
+                    id.takeIf { reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || endedNearly },
+                )
             }
             override fun onEvents(p: Player, events: Player.Events) {
                 if (authoritativeQueueChange) queueTierOverrides.clear()

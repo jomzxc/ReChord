@@ -8,6 +8,7 @@ package com.music.bitchord.ui.player
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.snap
@@ -315,11 +316,16 @@ internal fun VinylDisc(
     landscape: Boolean = false,
     dropElevation: () -> Float = { 0f },
     wholeDisc: Boolean = false,
+    recordChange: AlternateTrackSwipe? = null,
 ) {
     var rotation by remember(trackKey) { mutableFloatStateOf(lastRecordPhases[trackKey] ?: 0f) }
     val foreground = com.music.bitchord.ui.rememberIsForeground()
     val coverAngle: () -> Float = remember(trackKey) { { rotation } }
-    val spinRate = remember(trackKey) { Animatable(if (spin) VINYL_SPIN_DEG_PER_SEC else 0f) }
+    // During a full record change the outgoing disc leaves the composition for one frame while
+    // the swap offset settles, so it comes back still spinning and then coasts to a stop.
+    val spinRate = remember(trackKey) {
+        Animatable(if (spin || recordChange?.fullChange == true) VINYL_SPIN_DEG_PER_SEC else 0f)
+    }
     DisposableEffect(trackKey) {
         onDispose { lastRecordPhases[trackKey] = rotation }
     }
@@ -328,11 +334,14 @@ internal fun VinylDisc(
             spin && foreground -> spinRate.animateTo(VINYL_SPIN_DEG_PER_SEC, tween(260, easing = FastOutSlowInEasing))
             spin -> spinRate.snapTo(VINYL_SPIN_DEG_PER_SEC)
             foreground && coastOnPause -> spinRate.animateTo(0f, tween(230))
+            // Read at run time: the swap sets fullChange in a SideEffect after this disc recomposed.
+            foreground && recordChange?.fullChange == true ->
+                spinRate.animateTo(0f, tween(FULL_CHANGE_COAST_MS, easing = LinearOutSlowInEasing))
             else -> spinRate.snapTo(0f)
         }
     }
     LaunchedEffect(spin, coastOnPause, foreground, trackKey) {
-        if (!foreground || (!spin && !coastOnPause)) return@LaunchedEffect
+        if (!foreground || (!spin && !coastOnPause && recordChange?.fullChange != true)) return@LaunchedEffect
         var previousFrame = withInfiniteAnimationFrameNanos { it }
         while (spin || spinRate.value > 0f) {
             val frame = withInfiniteAnimationFrameNanos { it }
@@ -987,6 +996,7 @@ internal fun VinylTonearm(
     recordLanded: Boolean = true,
     onNeedleSeated: (Boolean) -> Unit = {},
     wholeDisc: Boolean = false,
+    recordChange: AlternateTrackSwipe? = null,
 ) {
     val measurer = rememberTextMeasurer()
     val timeStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold)
@@ -1026,13 +1036,15 @@ internal fun VinylTonearm(
             reportSeated(true)
         } else if (!recordLanded) {
             reportSeated(false)
+            // A full record change swings the arm home slowly instead of snapping it clear.
+            val clearMs = if (recordChange?.fullChange == true) FULL_CHANGE_ARM_CLEAR_MS else 80
             if (trip.value > 0.2f) {
                 start.progress = lastDrawn.progress
                 start.lift = lastDrawn.lift
                 trip.snapTo(0f)
                 traveling = true
                 // Lift needle and clear to outer resting edge immediately.
-                trip.animateTo(0.2f, tween(80, easing = LinearEasing))
+                trip.animateTo(0.2f, tween(clearMs, easing = if (clearMs > 80) FastOutSlowInEasing else LinearEasing))
             } else {
                 traveling = true
             }
@@ -1042,9 +1054,10 @@ internal fun VinylTonearm(
                 val remMs = (((0.2f - trip.value) / 0.2f) * 70f).roundToInt().coerceAtLeast(16)
                 trip.animateTo(0.2f, tween(remMs, easing = LinearEasing))
             }
+            val slow = recordChange?.fullChange == true
             withTimeoutOrNull(250) { snapshotFlow { duration }.first { it > 0L } }
-            trip.animateTo(0.8f, tween(180, easing = FastOutSlowInEasing))
-            trip.animateTo(1f, tween(85, easing = LinearEasing))
+            trip.animateTo(0.8f, tween(if (slow) 320 else 180, easing = FastOutSlowInEasing))
+            trip.animateTo(1f, tween(if (slow) 140 else 85, easing = LinearEasing))
             traveling = false
             reportSeated(true)
         } else {
