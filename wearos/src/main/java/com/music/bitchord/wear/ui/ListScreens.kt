@@ -70,7 +70,7 @@ fun QueueScreen(
             state = state,
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.background(Color.Black),
+            modifier = Modifier.background(WearBrand.Bg),
         ) {
             item(key = "header") { Header(stringResource(R.string.up_next)) }
             when {
@@ -96,7 +96,7 @@ private fun QueueCell(row: QueueRow, isCurrent: Boolean, isPast: Boolean, onClic
             Modifier
                 .size(34.dp)
                 .clip(RoundedCornerShape(7.dp))
-                .background(Color.White.copy(alpha = 0.10f)),
+                .background(WearBrand.Text.copy(alpha = 0.10f)),
         ) {
             row.art?.let {
                 Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(34.dp))
@@ -106,23 +106,23 @@ private fun QueueCell(row: QueueRow, isCurrent: Boolean, isPast: Boolean, onClic
         Column(Modifier.weight(1f)) {
             if (isCurrent) {
                 Text(
-                    text = stringResource(R.string.playing_now).uppercase(),
+                    text = stringResource(R.string.playing_now),
                     style = WearType.caption,
-                    color = AccentRed,
+                    color = WearBrand.AccentStrong,
                     maxLines = 1,
                 )
             }
             Text(
                 text = row.title,
                 style = WearType.row,
-                color = Color.White,
+                color = WearBrand.Text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = row.artist,
                 style = WearType.rowSub,
-                color = Secondary,
+                color = WearBrand.TextMuted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -140,7 +140,7 @@ fun MoreScreen(np: NowPlaying?, link: PhoneLink, onOpenOutput: () -> Unit) {
             state = state,
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.background(Color.Black),
+            modifier = Modifier.background(WearBrand.Bg),
         ) {
             item(key = "header") { Header(stringResource(R.string.more)) }
             item(key = "output") {
@@ -187,7 +187,7 @@ fun MoreScreen(np: NowPlaying?, link: PhoneLink, onOpenOutput: () -> Unit) {
                     label = stringResource(if (np.liked) R.string.loved else R.string.love),
                     value = null,
                     active = np.liked,
-                    activeTint = AccentRed,
+                    activeTint = WearBrand.Butter,
                     onClick = link::toggleLike,
                 )
             }
@@ -208,14 +208,14 @@ private fun ToggleCell(
     Cell(onClick = onClick) {
         // On: a filled disc, as the phone's player highlights shuffle and repeat.
         val disc = when {
-            !active -> Color.White.copy(alpha = 0.12f)
+            !active -> WearBrand.Text.copy(alpha = 0.12f)
             activeTint != null -> activeTint.copy(alpha = 0.20f)
-            else -> Color.White
+            else -> WearBrand.Text
         }
         val glyph = when {
-            !active -> Color.White
+            !active -> WearBrand.Text
             activeTint != null -> activeTint
-            else -> Color.Black
+            else -> WearBrand.Bg
         }
         Box(
             Modifier
@@ -238,12 +238,12 @@ private fun ToggleCell(
         Text(
             text = label,
             style = WearType.row,
-            color = Color.White,
+            color = WearBrand.Text,
             maxLines = 1,
             modifier = Modifier.weight(1f),
         )
         if (value != null) {
-            Text(text = value, style = WearType.rowSub, color = Secondary, maxLines = 1)
+            Text(text = value, style = WearType.rowSub, color = WearBrand.TextMuted, maxLines = 1)
         }
     }
 }
@@ -262,7 +262,7 @@ private fun Cell(
             .fillMaxWidth()
             .graphicsLayer { alpha = if (dimmed) 0.5f else 1f }
             .clip(RoundedCornerShape(22.dp))
-            .background(if (pressed) Color(0xFF2C2C2E) else Cell)
+            .background(if (pressed) WearBrand.Line else WearBrand.Surface)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
             .padding(PaddingValues(horizontal = 12.dp, vertical = 9.dp)),
         verticalAlignment = Alignment.CenterVertically,
@@ -275,7 +275,7 @@ private fun Header(text: String) {
     Text(
         text = text,
         style = WearType.header,
-        color = Color.White,
+        color = WearBrand.Text,
         textAlign = TextAlign.Center,
         modifier = Modifier
             .fillMaxWidth()
@@ -288,7 +288,7 @@ private fun Hint(text: String) {
     Text(
         text = text,
         style = WearType.subtitle,
-        color = Secondary,
+        color = WearBrand.TextMuted,
         textAlign = TextAlign.Center,
         modifier = Modifier
             .fillMaxWidth()
@@ -313,7 +313,7 @@ fun OutputScreen(link: PhoneLink, onDone: () -> Unit) {
             state = state,
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.background(Color.Black),
+            modifier = Modifier.background(WearBrand.Bg),
         ) {
             item(key = "header") { Header(stringResource(R.string.output)) }
             item(key = "watch") {
@@ -377,26 +377,26 @@ private fun OutputCell(
             Modifier
                 .size(32.dp)
                 .clip(CircleShape)
-                .background(if (selected) Color.White else Color.White.copy(alpha = 0.12f)),
+                .background(if (selected) WearBrand.Text else WearBrand.Text.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painterResource(icon),
                 contentDescription = null,
-                tint = if (selected) Color.Black else Color.White,
+                tint = if (selected) WearBrand.Bg else WearBrand.Text,
                 modifier = Modifier.size(18.dp),
             )
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(label, style = WearType.row, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(detail, style = WearType.rowSub, color = Secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(label, style = WearType.row, color = WearBrand.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(detail, style = WearType.rowSub, color = WearBrand.TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (selected) {
             Icon(
                 painterResource(R.drawable.ic_check),
                 contentDescription = null,
-                tint = Color.White,
+                tint = WearBrand.Text,
                 modifier = Modifier.size(16.dp),
             )
         }

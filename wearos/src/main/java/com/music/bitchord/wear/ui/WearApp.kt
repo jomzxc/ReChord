@@ -127,11 +127,11 @@ private fun PlayerRoute(link: PhoneLink, openQueue: () -> Unit, openMore: () -> 
 
 @Composable
 private fun Connecting() {
-    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(WearBrand.Bg), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             CircularProgressIndicator(modifier = Modifier.size(32.dp))
             Spacer(Modifier.height(10.dp))
-            Text(stringResource(R.string.connecting), style = WearType.subtitle, color = Secondary)
+            Text(stringResource(R.string.connecting), style = WearType.subtitle, color = WearBrand.TextMuted)
         }
     }
 }
@@ -160,7 +160,7 @@ private fun NothingPlaying(onResume: () -> Unit) {
 
 @Composable
 private fun Message(title: String, body: String, action: String, onAction: () -> Unit, mesh: Boolean) {
-    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(WearBrand.Bg), contentAlignment = Alignment.Center) {
         if (mesh) MeshBackground(emptyList())
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -173,21 +173,21 @@ private fun Message(title: String, body: String, action: String, onAction: () ->
                 Icon(
                     painter = painterResource(R.drawable.ic_phone),
                     contentDescription = null,
-                    tint = Secondary,
+                    tint = WearBrand.TextMuted,
                     modifier = Modifier.size(26.dp),
                 )
                 Spacer(Modifier.height(6.dp))
             }
-            Text(title, style = WearType.title, color = Color.White, textAlign = TextAlign.Center)
+            Text(title, style = WearType.title, color = WearBrand.Text, textAlign = TextAlign.Center)
             Spacer(Modifier.height(4.dp))
-            Text(body, style = WearType.rowSub, color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center)
+            Text(body, style = WearType.rowSub, color = WearBrand.Text.copy(alpha = 0.7f), textAlign = TextAlign.Center)
             Spacer(Modifier.height(12.dp))
             Pill(text = action, onClick = onAction)
         }
     }
 }
 
-/** The phone app's primary button: white, black label, fully rounded. */
+/** The phone app's main action: coral with a teal label, fully rounded. */
 @Composable
 private fun Pill(text: String, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
@@ -199,10 +199,10 @@ private fun Pill(text: String, onClick: () -> Unit) {
                 scaleY = if (pressed) 0.95f else 1f
             }
             .clip(CircleShape)
-            .background(Color.White)
+            .background(WearBrand.Accent)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
             .padding(horizontal = 22.dp, vertical = 9.dp),
     ) {
-        Text(text, style = WearType.button, color = Color.Black)
+        Text(text, style = WearType.button, color = WearBrand.OnAccent)
     }
 }

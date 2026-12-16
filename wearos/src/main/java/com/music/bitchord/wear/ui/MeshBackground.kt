@@ -15,8 +15,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
 
-/** BitChord's own colours, for when there is no cover to take them from. */
-val BrandMesh = listOf(Color(0xFFFA2D48), Color(0xFF7B2FF7), Color(0xFFFF7A45), Color(0xFF2E1A8A))
+/** Teal in its own shades, for when there is no cover to take colours from. */
+val BrandMesh = listOf(WearBrand.Bg, WearBrand.Surface, WearBrand.SurfaceSunken, WearBrand.Surface)
 
 /**
  * The phone player's backdrop, sized for a watch.
@@ -31,7 +31,7 @@ val BrandMesh = listOf(Color(0xFFFA2D48), Color(0xFF7B2FF7), Color(0xFFFF7A45), 
 @Composable
 fun MeshBackground(colors: List<Color>, modifier: Modifier = Modifier) {
     val tuned = remember(colors) {
-        (colors.ifEmpty { BrandMesh } + BrandMesh).take(4).map { it.tuned() }
+        if (colors.isEmpty()) BrandMesh else (colors.map { it.tuned() } + BrandMesh).take(4)
     }
     val c0 by animateColorAsState(tuned[0], tween(FADE_MS), label = "mesh0")
     val c1 by animateColorAsState(tuned[1], tween(FADE_MS), label = "mesh1")
@@ -53,9 +53,9 @@ fun MeshBackground(colors: List<Color>, modifier: Modifier = Modifier) {
                     )
                 }
                 // Darker than the phone's scrim: a watch face is small, often
-                // outdoors, and white text has to hold at a glance.
+                // outdoors, and cream text has to hold at a glance.
                 val scrim = Brush.verticalGradient(
-                    listOf(Color.Black.copy(alpha = 0.30f), Color.Black.copy(alpha = 0.18f), Color.Black.copy(alpha = 0.55f)),
+                    listOf(WearBrand.SurfaceSunken.copy(alpha = 0.60f), WearBrand.SurfaceSunken.copy(alpha = 0.50f), WearBrand.SurfaceSunken.copy(alpha = 0.75f)),
                 )
                 onDrawBehind {
                     drawRect(base)

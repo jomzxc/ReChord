@@ -188,7 +188,7 @@ fun NowPlayingScreen(
                 Text(
                     text = np.title,
                     style = WearType.title,
-                    color = Color.White,
+                    color = WearBrand.Text,
                     maxLines = 1,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
@@ -201,7 +201,7 @@ fun NowPlayingScreen(
             Text(
                 text = np.artist,
                 style = WearType.subtitle,
-                color = Color.White.copy(alpha = 0.66f),
+                color = WearBrand.Text.copy(alpha = 0.66f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
@@ -259,8 +259,8 @@ fun NowPlayingScreen(
                     description = stringResource(if (np.liked) R.string.loved else R.string.love),
                     size = chip,
                     iconSize = glyph,
-                    tint = if (np.liked) AccentRed else Color.White,
-                    background = Color.White.copy(alpha = 0.14f),
+                    tint = if (np.liked) WearBrand.Butter else WearBrand.Text,
+                    background = WearBrand.Text.copy(alpha = 0.14f),
                     onClick = actions.toggleLike,
                 )
                 GlyphButton(
@@ -268,7 +268,7 @@ fun NowPlayingScreen(
                     description = stringResource(R.string.up_next),
                     size = chip,
                     iconSize = glyph,
-                    background = Color.White.copy(alpha = 0.14f),
+                    background = WearBrand.Text.copy(alpha = 0.14f),
                     onClick = actions.openQueue,
                 )
                 GlyphButton(
@@ -276,7 +276,7 @@ fun NowPlayingScreen(
                     description = stringResource(R.string.more),
                     size = chip,
                     iconSize = glyph,
-                    background = Color.White.copy(alpha = 0.14f),
+                    background = WearBrand.Text.copy(alpha = 0.14f),
                     onClick = actions.openMore,
                 )
             }
@@ -351,7 +351,7 @@ private fun PlayDisc(
                 val arcSize = Size(this.size.width - stroke, this.size.height - stroke)
                 val topLeft = Offset(inset, inset)
                 drawArc(
-                    color = Color.White.copy(alpha = 0.22f),
+                    color = WearBrand.Text.copy(alpha = 0.22f),
                     startAngle = 0f,
                     sweepAngle = 360f,
                     useCenter = false,
@@ -367,7 +367,7 @@ private fun PlayDisc(
                 }
                 if (turning != null) {
                     drawArc(
-                        color = Color.White,
+                        color = WearBrand.Text,
                         startAngle = turning - 90f,
                         sweepAngle = 70f,
                         useCenter = false,
@@ -377,7 +377,7 @@ private fun PlayDisc(
                     )
                 } else if (fraction * 360f > 0.5f) {
                     drawArc(
-                        color = if (scrubMs != null) AccentRed else Color.White,
+                        color = if (scrubMs != null) WearBrand.AccentStrong else WearBrand.Text,
                         startAngle = -90f,
                         sweepAngle = 360f * fraction.coerceIn(0f, 1f),
                         useCenter = false,
@@ -437,7 +437,7 @@ private fun PlayDisc(
                 .padding(size * 0.065f)
                 .fillMaxSize()
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.12f)),
+                .background(WearBrand.Text.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
         ) {
             if (artwork != null) {
@@ -452,7 +452,7 @@ private fun PlayDisc(
                 Modifier
                     .fillMaxSize()
                     .background(
-                        Color.Black.copy(
+                        WearBrand.SurfaceSunken.copy(
                             alpha = when {
                                 scrubbing -> 0.62f
                                 artwork != null -> 0.30f
@@ -467,19 +467,19 @@ private fun PlayDisc(
                     Text(
                         text = formatTime(scrubMs),
                         style = WearType.title.copy(fontFeatureSettings = "tnum"),
-                        color = Color.White,
+                        color = WearBrand.Text,
                     )
                     Text(
                         text = formatDelta(scrubMs - from),
                         style = WearType.caption.copy(fontFeatureSettings = "tnum"),
-                        color = Color.White.copy(alpha = 0.7f),
+                        color = WearBrand.Text.copy(alpha = 0.7f),
                     )
                 }
             } else {
                 Icon(
                     painter = painterResource(if (np.playing) R.drawable.ic_pause else R.drawable.ic_play),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = WearBrand.Text,
                     modifier = Modifier.size(size * 0.38f),
                 )
             }
@@ -532,7 +532,7 @@ fun GlyphButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    tint: Color = Color.White,
+    tint: Color = WearBrand.Text,
     background: Color = Color.Transparent,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -594,7 +594,7 @@ private fun BoxScope.VolumeReadout(volume: Volume?, nudge: Int, edgeInset: Dp) {
         val arcSize = Size(size.width - inset * 2, size.height - inset * 2)
         // 0° is three o'clock; the arc is centred on it and fills upwards.
         drawArc(
-            color = Color.White.copy(alpha = 0.25f),
+            color = WearBrand.Text.copy(alpha = 0.25f),
             startAngle = VOLUME_ARC / 2f,
             sweepAngle = -VOLUME_ARC,
             useCenter = false,
@@ -604,7 +604,7 @@ private fun BoxScope.VolumeReadout(volume: Volume?, nudge: Int, edgeInset: Dp) {
         )
         if (fraction > 0f) {
             drawArc(
-                color = Color.White,
+                color = WearBrand.Text,
                 startAngle = VOLUME_ARC / 2f,
                 sweepAngle = -VOLUME_ARC * fraction,
                 useCenter = false,
@@ -620,21 +620,21 @@ private fun BoxScope.VolumeReadout(volume: Volume?, nudge: Int, edgeInset: Dp) {
             .padding(end = edgeInset + 16.dp)
             .graphicsLayer { this.alpha = alpha }
             .clip(CircleShape)
-            .background(Color.Black.copy(alpha = 0.55f))
+            .background(WearBrand.SurfaceSunken.copy(alpha = 0.55f))
             .padding(horizontal = 7.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(R.drawable.ic_volume),
             contentDescription = stringResource(R.string.volume),
-            tint = Color.White,
+            tint = WearBrand.Text,
             modifier = Modifier.size(14.dp),
         )
         Spacer(Modifier.width(3.dp))
         Text(
             text = (fraction * 100).roundToInt().toString(),
             style = WearType.caption,
-            color = Color.White,
+            color = WearBrand.Text,
         )
     }
 }

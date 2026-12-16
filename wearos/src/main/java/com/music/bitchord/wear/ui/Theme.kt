@@ -12,50 +12,61 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Typography
 import com.music.bitchord.wear.R
 
-/**
- * SF Pro Display, as on the phone — subset to Latin for the watch (the phone's
- * files are 2.3 MB a weight; these are ~50 KB). Anything outside the subset, a
- * Hindi or Japanese title, falls back to the system face glyph by glyph.
+/*
+ * ReChorded's dark theme, named as in brand-guide/BRAND.md.
+ *
+ * A copy of the phone's Brand.kt and BrandType.kt, because the watch app does
+ * not carry the phone's shared UI. BrandTokensTest holds both copies to
+ * brand-guide/tokens.json. Only this file writes the hex values.
  */
-val SFPro = FontFamily(
-    Font(R.font.sf_pro_display_regular, FontWeight.W400),
-    Font(R.font.sf_pro_display_medium, FontWeight.W500),
-    Font(R.font.sf_pro_display_semibold, FontWeight.W600),
-    Font(R.font.sf_pro_display_bold, FontWeight.W700),
+object WearBrand {
+    val Bg = Color(0xFF163F47)
+    val Surface = Color(0xFF1E4D56)
+    val SurfaceSunken = Color(0xFF0F2F36)
+    val Text = Color(0xFFF4E9D0)
+    val TextMuted = Color(0xFFB4C8C3)
+    val Line = Color(0xFF35636B)
+    val Accent = Color(0xFFF08A6C)
+    val OnAccent = Color(0xFF163F47)
+    val AccentStrong = Color(0xFFF9AD94)
+    val Butter = Color(0xFFF2C879)
+}
+
+/** Names and titles at 22sp and up. */
+val Outfit = FontFamily(listOf(400, 500, 600, 700).map { Font(R.font.outfit_medium, FontWeight(it)) })
+
+/**
+ * Everything else. Anything outside Latin, a Hindi or Japanese title, falls
+ * back to the system face glyph by glyph.
+ */
+val Figtree = FontFamily(
+    listOf(400, 500).map { Font(R.font.figtree_regular, FontWeight(it)) } +
+        listOf(600, 700).map { Font(R.font.figtree_semibold, FontWeight(it)) },
 )
 
-/** The phone's AccentRed: Love, and nothing much else. */
-val AccentRed = Color(0xFFFA2D48)
-
-/** Secondary text on the mesh and on black: the phone's onSurfaceVariant. */
-val Secondary = Color(0xFF8E8E93)
-
-/** Grouped cells on black, iOS's secondarySystemBackground in dark. */
-val Cell = Color(0xFF1C1C1E)
-
 object WearType {
-    val title = TextStyle(fontFamily = SFPro, fontWeight = FontWeight.W600, fontSize = 15.sp, letterSpacing = (-0.2).sp)
-    val subtitle = TextStyle(fontFamily = SFPro, fontWeight = FontWeight.W400, fontSize = 13.sp, letterSpacing = (-0.1).sp)
-    val header = TextStyle(fontFamily = SFPro, fontWeight = FontWeight.W700, fontSize = 17.sp, letterSpacing = (-0.3).sp)
-    val row = TextStyle(fontFamily = SFPro, fontWeight = FontWeight.W500, fontSize = 14.sp, letterSpacing = (-0.15).sp)
-    val rowSub = TextStyle(fontFamily = SFPro, fontWeight = FontWeight.W400, fontSize = 12.sp)
-    val button = TextStyle(fontFamily = SFPro, fontWeight = FontWeight.W600, fontSize = 14.sp)
-    val caption = TextStyle(fontFamily = SFPro, fontWeight = FontWeight.W500, fontSize = 11.sp, letterSpacing = 0.2.sp)
+    val title = TextStyle(fontFamily = Figtree, fontWeight = FontWeight.W600, fontSize = 15.sp)
+    val subtitle = TextStyle(fontFamily = Figtree, fontWeight = FontWeight.W400, fontSize = 13.sp)
+    val header = TextStyle(fontFamily = Figtree, fontWeight = FontWeight.W700, fontSize = 17.sp)
+    val row = TextStyle(fontFamily = Figtree, fontWeight = FontWeight.W600, fontSize = 14.sp)
+    val rowSub = TextStyle(fontFamily = Figtree, fontWeight = FontWeight.W400, fontSize = 13.sp)
+    val button = TextStyle(fontFamily = Figtree, fontWeight = FontWeight.W600, fontSize = 14.sp)
+    val caption = TextStyle(fontFamily = Figtree, fontWeight = FontWeight.W600, fontSize = 12.sp)
 }
 
 @Composable
 fun BitChordWearTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = ColorScheme(
-            primary = Color.White,
-            onPrimary = Color.Black,
-            background = Color.Black,
-            onBackground = Color.White,
-            onSurface = Color.White,
-            onSurfaceVariant = Secondary,
-            surfaceContainer = Cell,
+            primary = WearBrand.Text,
+            onPrimary = WearBrand.Bg,
+            background = WearBrand.Bg,
+            onBackground = WearBrand.Text,
+            onSurface = WearBrand.Text,
+            onSurfaceVariant = WearBrand.TextMuted,
+            surfaceContainer = WearBrand.Surface,
         ),
-        typography = Typography(defaultFontFamily = SFPro),
+        typography = Typography(defaultFontFamily = Figtree),
         content = content,
     )
 }

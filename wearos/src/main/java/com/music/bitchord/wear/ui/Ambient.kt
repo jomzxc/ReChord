@@ -55,8 +55,8 @@ val LocalAmbient = compositionLocalOf { Ambient() }
  */
 @Composable
 fun AmbientPlayer(np: NowPlaying, ambient: Ambient) {
-    val primary = if (ambient.lowBit) Color.White else Color.White.copy(alpha = 0.9f)
-    val secondary = if (ambient.lowBit) Color.White else Color.White.copy(alpha = 0.55f)
+    val primary = if (ambient.lowBit) WearBrand.Text else WearBrand.Text.copy(alpha = 0.9f)
+    val secondary = if (ambient.lowBit) WearBrand.Text else WearBrand.Text.copy(alpha = 0.55f)
     // A small orbit rather than a random jump: never more than 6dp from centre.
     val shift = remember(ambient.tick, ambient.burnInProtection) {
         if (!ambient.burnInProtection) {
@@ -115,5 +115,5 @@ fun AmbientPlayer(np: NowPlaying, ambient: Ambient) {
     }
 }
 
-/** ic_logo's viewport, 730 x 484 — as the phone's Home draws it. */
-private const val LOGO_ASPECT = 730f / 484f
+/** ic_logo is drawn on a square. */
+private const val LOGO_ASPECT = 1f
