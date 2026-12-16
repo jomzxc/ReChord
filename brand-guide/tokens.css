@@ -1,0 +1,86 @@
+/* ReChorded brand tokens. No layout values on purpose. */
+@font-face { font-family: "Outfit"; font-weight: 500; font-display: swap; src: url("./fonts/Outfit-500.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("./fonts/Figtree-400.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("./fonts/Figtree-600.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --teal: #163F47;
+  --cream: #F4E9D0;
+  --coral: #F08A6C;
+  --mint: #9CCFC1;
+  --butter: #F2C879;
+
+  --bg: #F4E9D0;
+  --surface: #FBF5E7;
+  --surface-sunken: #E9DCBE;
+  --text: #163F47;
+  --text-muted: #48605F;
+  --line: #CFC09C;
+  --border: #6F7F79;
+  --accent: #F08A6C;
+  --on-accent: #163F47;
+  --accent-strong: #A8401F;
+  --inverse: #163F47;
+  --on-inverse: #F4E9D0;
+  --focus: #163F47;
+  --success: #2B6139;
+  --warning: #785000;
+  --error: #9C1F33;
+
+  --font-display: Outfit, system-ui, sans-serif;
+  --font-text: Figtree, system-ui, sans-serif;
+}
+
+/* Dark: follows the system unless data-theme="light" is set on <html> */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #163F47;
+  --surface: #1E4D56;
+  --surface-sunken: #0F2F36;
+  --text: #F4E9D0;
+  --text-muted: #B4C8C3;
+  --line: #35636B;
+  --border: #8CABA8;
+  --accent: #F08A6C;
+  --on-accent: #163F47;
+  --accent-strong: #F9AD94;
+  --inverse: #F4E9D0;
+  --on-inverse: #163F47;
+  --focus: #F4E9D0;
+  --success: #A6DBA9;
+  --warning: #F2C879;
+  --error: #FFB3BC;
+  }
+}
+
+/* Dark: forced with data-theme="dark" on <html> */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #163F47;
+  --surface: #1E4D56;
+  --surface-sunken: #0F2F36;
+  --text: #F4E9D0;
+  --text-muted: #B4C8C3;
+  --line: #35636B;
+  --border: #8CABA8;
+  --accent: #F08A6C;
+  --on-accent: #163F47;
+  --accent-strong: #F9AD94;
+  --inverse: #F4E9D0;
+  --on-inverse: #163F47;
+  --focus: #F4E9D0;
+  --success: #A6DBA9;
+  --warning: #F2C879;
+  --error: #FFB3BC;
+}
+
+/* Starting type styles. Sizes are a suggestion. */
+.type-display { font: 500 3rem/1.05 var(--font-display); letter-spacing: -0.02em; }
+.type-title { font: 500 2rem/1.15 var(--font-display); letter-spacing: -0.02em; }
+.type-heading { font: 500 1.375rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+.type-body { font: 400 1rem/1.5 var(--font-text); }
+.type-body-strong { font: 600 1rem/1.5 var(--font-text); }
+.type-label { font: 600 0.875rem/1.4 var(--font-text); }
+.type-caption { font: 400 0.8125rem/1.4 var(--font-text); }

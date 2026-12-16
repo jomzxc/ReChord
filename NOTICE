@@ -144,6 +144,10 @@ See native/third_party/README.md and app/src/main/cpp/dsd/dst/NOTICE.md:
 ================================================================================
 Fonts, Lyrics Animation & Community Providers
 ================================================================================
+  - Outfit Font — SIL Open Font License 1.1 (docs/licenses/Outfit-OFL.txt)
+    https://github.com/google/fonts/tree/main/ofl/outfit
+  - Figtree Font — SIL Open Font License 1.1 (docs/licenses/Figtree-OFL.txt)
+    https://github.com/google/fonts/tree/main/ofl/figtree
   - Vazirmatn Font — SIL Open Font License 1.1
     (sharedUi/src/commonMain/composeResources/files/OFL-Vazirmatn.txt)
   - Lyrics animation reference: binimum/am-lyrics
