@@ -1,7 +1,7 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.brand
 import android.app.Activity
-import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -36,7 +36,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -72,7 +72,6 @@ import com.music.bitchord.data.LocalFileOps
 import com.music.bitchord.data.LocalTagWriter
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.ui.theme.AccentRed
 import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -190,7 +189,7 @@ internal fun LocalTagEditorDialog(
 
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = scheme.primary,
-        unfocusedBorderColor = scheme.outline,
+        unfocusedBorderColor = MaterialTheme.brand.border,
         focusedLabelColor = scheme.onSurface,
         unfocusedLabelColor = scheme.onSurfaceVariant,
         focusedTextColor = scheme.onSurface,
@@ -517,9 +516,8 @@ internal fun LocalTagEditorDialog(
                             modifier = Modifier.heightIn(min = 48.dp),
                         ) {
                             if (saving) {
-                                CircularProgressIndicator(
+                                ReelLoader(
                                     modifier = Modifier.size(18.dp),
-                                    strokeWidth = 2.dp,
                                     color = scheme.onPrimary,
                                 )
                             } else {
@@ -632,7 +630,7 @@ internal fun LocalDeleteFromDeviceDialog(
                     }
                 },
                 enabled = !deleting,
-                colors = ButtonDefaults.textButtonColors(contentColor = AccentRed),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.brand.error),
             ) {
                 Text(stringResource(R.string.local_delete_from_device), fontWeight = FontWeight.SemiBold)
             }

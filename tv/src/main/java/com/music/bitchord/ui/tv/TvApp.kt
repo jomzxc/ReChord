@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.tv
 
+import com.music.bitchord.ui.theme.BrandMark
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -275,7 +277,7 @@ private fun Modifier.tvCanvas(artworkUrl: String?): Modifier {
         if (palette.tintsCanvas) {
             drawRect(
                 Brush.radialGradient(
-                    colors = listOf(tint.value.copy(alpha = 0.55f), Color.Transparent),
+                    colors = listOf(tint.value.copy(alpha = 0.35f), Color.Transparent),
                     center = Offset(size.width * 0.5f, -size.height * 0.15f),
                     radius = size.width * 0.75f,
                 ),
@@ -561,12 +563,12 @@ private fun TvTopBar(
         // The mark only, as the phone's Home heading shows it.
         Icon(
             painter = painterResource(R.drawable.ic_logo),
-            contentDescription = "ReChord",
+            contentDescription = "ReChorded",
             tint = TvGlass.TextPrimary,
             modifier = Modifier
                 .align(Alignment.CenterStart)
                 .height(21.dp)
-                .aspectRatio(730f / 484f),
+                .aspectRatio(1f),
         )
         TvAvatarButton(
             imageUrl = if (signedIn) avatarUrl else null,
@@ -602,7 +604,7 @@ private fun TvTopBar(
                 )
             }
             TvTabPill(
-                label = "Now Playing",
+                label = "Now playing",
                 selected = false,
                 modifier = downToContent,
                 onClick = onOpenNowPlaying,
@@ -654,23 +656,16 @@ private fun TvAvatarButton(
     }
 }
 
-/** The ReChord mark, for the few places that show the app itself. */
+/** The ReChorded mark, for the few places that show the app itself. */
 @Composable
 fun TvAppMark(modifier: Modifier = Modifier, size: androidx.compose.ui.unit.Dp = 96.dp) {
     Box(
         modifier = modifier
             .size(size)
             .clip(androidx.compose.foundation.shape.RoundedCornerShape(size * 0.225f))
-            .background(
-                Brush.linearGradient(listOf(Color(0xFF151515), Color(0xFF050505))),
-            ),
+            .background(BrandPalette.Teal),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_logo),
-            contentDescription = "ReChord",
-            tint = Color.White,
-            modifier = Modifier.size(size * 0.52f),
-        )
+        BrandMark(modifier = Modifier.size(size * 0.62f), contentDescription = "ReChorded")
     }
 }

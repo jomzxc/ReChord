@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.brand
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -70,16 +70,14 @@ fun AccountProfileSelector(
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val shape = MaterialTheme.shapes.extraLarge
     val surface = MaterialTheme.colorScheme.surface
-    val dark = surface.luminance() < 0.5f
-    // The thin material lets too much of the page through behind the text. Dark
-    // mode gets a black wash over it; light mode a white one, which keeps the
-    // dark text readable over a busy cover instead of muddying it.
+    // The thin material lets too much of the page through behind the text. A
+    // wash of the surface itself keeps the text readable over a busy cover.
     val material = HazeMaterials.thin(surface)
-    val style = remember(material, dark) {
+    val style = remember(material, surface) {
         HazeStyle(
             backgroundColor = material.backgroundColor,
             tints = material.tints + HazeTint(
-                if (dark) Color.Black.copy(alpha = 0.38f) else Color.White.copy(alpha = 0.40f),
+                surface.copy(alpha = 0.40f),
             ),
             blurRadius = material.blurRadius,
             noiseFactor = material.noiseFactor,
@@ -112,9 +110,7 @@ fun AccountProfileSelector(
                 // The same hairline the mini player and the nav bar wear.
                 .border(
                     0.5.dp,
-                    // White on dark like the bars; a light surface has nothing
-                    // for a white hairline to show against.
-                    if (dark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.10f),
+                    MaterialTheme.brand.line,
                     shape,
                 )
                 .clickable(onClick = {}),

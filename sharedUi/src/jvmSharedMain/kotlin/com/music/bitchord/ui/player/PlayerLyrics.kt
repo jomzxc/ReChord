@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -57,7 +58,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -82,7 +83,6 @@ import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.alpha
@@ -96,7 +96,6 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
@@ -123,13 +122,10 @@ import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -137,12 +133,10 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.style.LineBreak
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.playback.PlaybackPosition
 import com.music.bitchord.sharedui.resources.*
@@ -579,7 +573,7 @@ internal fun LyricsStatusWithChange(
         Text(
             text = status,
             style = MaterialTheme.typography.titleMedium,
-            color = LocalPlayerAccent.current.copy(alpha = 0.55f),
+            color = PlayerInk.copy(alpha = 0.55f),
             textDecoration = if (onStatusClick != null) TextDecoration.Underline else null,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -646,7 +640,7 @@ internal fun PosterPlainLyricsPreview(
             return
         }
         val previewLines = remember(nonGap, landscape) { nonGap.take(if (landscape) 5 else 4) }
-        val accent = LocalPlayerAccent.current
+        val accent = PlayerInk
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -671,7 +665,7 @@ internal fun PosterPlainLyricsPreview(
         derivedStateOf { nonGap.indexOfLast { it.timeMs <= playhead.positionMs } }
     }
     val anchor = activeIdx.coerceAtLeast(0)
-    val accent = LocalPlayerAccent.current
+    val accent = PlayerInk
     val rtl = isRtl(nonGap[anchor].text)
     CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
         BoxWithConstraints(
@@ -950,7 +944,7 @@ private fun SweptLyricLine(
     riseAmount: Dp = WORD_RISE,
     posterWindow: PosterWordWindow? = null,
 ) {
-    val lyricInk = if (color == Color.Unspecified) LocalPlayerAccent.current else color
+    val lyricInk = if (color == Color.Unspecified) PlayerInk else color
     val text = styledText ?: remember(line.text) { AnnotatedString(line.text) }
     var layout by remember(line) { mutableStateOf<TextLayoutResult?>(null) }
 
@@ -1079,7 +1073,7 @@ private fun SweptLyricLine(
                     val alpha = FastOutSlowInEasing.transform(enter) * (1f - leave)
                     if (alpha > 0f) {
                         translate(left = textLeft) {
-                            drawPath(measured.getPathForRange(span.first, end), Color.White.copy(alpha = alpha))
+                            drawPath(measured.getPathForRange(span.first, end), BrandPalette.Cream.copy(alpha = alpha))
                         }
                     }
                 }
@@ -1139,7 +1133,7 @@ private fun SweptLyricLine(
             Text(
                 text = text,
                 style = style,
-                color = lerp(lyricInk, Color.White, 0.75f),
+                color = lerp(lyricInk, BrandPalette.Cream, 0.75f),
                 maxLines = maxLines,
                 overflow = overflow,
                 modifier = Modifier
@@ -1249,7 +1243,7 @@ private fun ContentDrawScope.glowGrown(
                 // brightness down and leaves its neighbours — which have their
                 // own, a beat behind — where they are.
                 drawRect(
-                    color = Color.White.copy(alpha = growth.bloom),
+                    color = BrandPalette.Cream.copy(alpha = growth.bloom),
                     blendMode = BlendMode.DstIn,
                 )
             }
@@ -1651,7 +1645,7 @@ private fun ContentDrawScope.sweepTo(
         clipRect(top = top, bottom = bottom) {
             drawRect(
                 brush = Brush.horizontalGradient(
-                    0f to Color.White,
+                    0f to BrandPalette.Cream,
                     1f to Color.Transparent,
                     startX = safeCharPos,
                     endX = if (rtl) safeCharPos - featherPx else safeCharPos + featherPx,
@@ -1677,7 +1671,7 @@ internal fun TranslationToggleButton(
 ) {
     val active = showingTranslation || state is LyricsTranslationUiState.Loading
     val chrome = LocalPlayerChrome.current
-    val accent = LocalPlayerAccent.current
+    val accent = PlayerInk
     val tint = when {
         !enabled || state is LyricsTranslationUiState.SameLanguage -> accent.copy(alpha = 0.42f)
         active -> accent.copy(alpha = if (chrome) CHROME_FULL_ALPHA else 1f)
@@ -1692,7 +1686,7 @@ internal fun TranslationToggleButton(
             .size(34.dp)
             .clip(CircleShape)
             .additiveChrome(chrome)
-            .background(Color.White.copy(alpha = discAlpha))
+            .background(BrandPalette.Cream.copy(alpha = discAlpha))
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -1702,10 +1696,9 @@ internal fun TranslationToggleButton(
         contentAlignment = Alignment.Center,
     ) {
         if (state is LyricsTranslationUiState.Loading) {
-            CircularProgressIndicator(
+            ReelLoader(
                 modifier = Modifier.size(16.dp),
                 color = tint,
-                strokeWidth = 1.7.dp,
             )
         } else {
             Icon(
@@ -1731,7 +1724,7 @@ internal fun RomanizationToggleButton(
 ) {
     val active = showingRomanization || state is LyricsTranslationUiState.Loading
     val chrome = LocalPlayerChrome.current
-    val accent = LocalPlayerAccent.current
+    val accent = PlayerInk
     val tint = when {
         !enabled || state is LyricsTranslationUiState.SameLanguage -> accent.copy(alpha = 0.42f)
         active -> accent.copy(alpha = if (chrome) CHROME_FULL_ALPHA else 1f)
@@ -1746,7 +1739,7 @@ internal fun RomanizationToggleButton(
             .size(34.dp)
             .clip(CircleShape)
             .additiveChrome(chrome)
-            .background(Color.White.copy(alpha = discAlpha))
+            .background(BrandPalette.Cream.copy(alpha = discAlpha))
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -1756,10 +1749,9 @@ internal fun RomanizationToggleButton(
         contentAlignment = Alignment.Center,
     ) {
         if (state is LyricsTranslationUiState.Loading) {
-            CircularProgressIndicator(
+            ReelLoader(
                 modifier = Modifier.size(16.dp),
                 color = tint,
-                strokeWidth = 1.7.dp,
             )
         } else {
             Icon(
@@ -1823,7 +1815,7 @@ internal fun PosterLyricSpotlight(
     }
     val titleShown by remember { derivedStateOf { found.value < 0.999f } }
     val fontFamily = MaterialTheme.typography.headlineLarge.fontFamily
-    val ink = lerp(LocalPlayerAccent.current, Color.White, 0.66f)
+    val ink = lerp(PlayerInk, BrandPalette.Cream, 0.66f)
     var boxCoords by remember { mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null) }
 
     BoxWithConstraints(
@@ -2064,8 +2056,8 @@ private fun Modifier.lyricParticles(
                     )
                     // Two inexpensive circles give a soft halo without another
                     // blur layer; opacity rises and falls without a flash.
-                    drawCircle(Color.White, particle.radius * 2.7f, center, alpha = envelope * 0.07f)
-                    drawCircle(Color.White, particle.radius, center, alpha = envelope * 0.58f)
+                    drawCircle(BrandPalette.Cream, particle.radius * 2.7f, center, alpha = envelope * 0.07f)
+                    drawCircle(BrandPalette.Cream, particle.radius, center, alpha = envelope * 0.58f)
                 }
             }
         }
@@ -2091,8 +2083,8 @@ private fun LyricsSkeleton(modifier: Modifier = Modifier) {
         ),
         label = "sweep",
     )
-    val baseColor = Color.White.copy(alpha = 0.10f)
-    val highlightColor = Color.White.copy(alpha = 0.26f)
+    val baseColor = BrandPalette.Cream.copy(alpha = 0.10f)
+    val highlightColor = BrandPalette.Cream.copy(alpha = 0.26f)
     BoxWithConstraints(
         // No gutter of its own: the list this stands in for bleeds out to the
         // panel's full width and puts the gutter back as content padding, so
@@ -2229,7 +2221,7 @@ internal fun LyricsPanel(
     centerFocus: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    val lyricAccent = LocalPlayerAccent.current
+    val lyricAccent = PlayerInk
     val panelPlaying = isPlaying && active
     val clock = rememberLyricClock(trackKey, playhead, isPlaying, active)
     val subReveal = rememberSubLyricsReveal(subLines, trackKey)
@@ -2467,7 +2459,7 @@ internal fun LyricsPanel(
                 Text(
                     text = stringResource(Res.string.no_lyrics_for_track),
                     style = MaterialTheme.typography.titleMedium,
-                    color = LocalPlayerAccent.current.copy(alpha = 0.6f),
+                    color = PlayerInk.copy(alpha = 0.6f),
                 )
             }
         }
@@ -2515,17 +2507,16 @@ internal fun LyricsPanel(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(Color.White.copy(alpha = 0.14f))
+                            .background(BrandPalette.Cream.copy(alpha = 0.14f))
                             .padding(horizontal = 11.dp, vertical = 4.dp),
                     ) {
                         Text(
-                            text = sectionTitle.uppercase(),
+                            text = sectionTitle,
                             style = MaterialTheme.typography.labelMedium.copy(
-                                letterSpacing = 1.3.sp,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 11.5.sp,
+                                fontSize = 13.sp,
                             ),
-                            color = LocalPlayerAccent.current.copy(alpha = 0.9f),
+                            color = PlayerInk.copy(alpha = 0.9f),
                         )
                     }
                 }
@@ -2776,8 +2767,8 @@ internal fun LyricsPanel(
                     // is picked is read against what isn't.
                     .background(
                         when {
-                            index in picked -> Color.White.copy(alpha = 0.16f)
-                            picking -> Color.White.copy(alpha = 0.05f)
+                            index in picked -> BrandPalette.Cream.copy(alpha = 0.16f)
+                            picking -> BrandPalette.Cream.copy(alpha = 0.05f)
                             else -> Color.Transparent
                         },
                     )
@@ -3058,7 +3049,7 @@ private fun PanelVoice(
             alignEnd = alignEnd,
             laneLocked = laneLocked,
             translationProgress = translationProgress,
-            color = LocalPlayerAccent.current,
+            color = PlayerInk,
         )
     } else if (line.isWordSynced) {
         // Browsing or picking: keep the sweep and active glow/feather; only unfocused-row blur is removed.
@@ -3080,7 +3071,7 @@ private fun PanelVoice(
             alignEnd = alignEnd,
             laneLocked = laneLocked,
             translationProgress = translationProgress,
-            color = LocalPlayerAccent.current,
+            color = PlayerInk,
         )
     } else {
         // No word timings, so there is no sweep to light the words as they are
@@ -3100,7 +3091,7 @@ private fun PanelVoice(
         Text(
             text = line.text,
             style = lyricStyle,
-            color = LocalPlayerAccent.current.copy(alpha = lit),
+            color = PlayerInk.copy(alpha = lit),
             onTextLayout = { layout = it },
             modifier = modifier.lyricParticles(layout, translationProgress, room).padding(room),
         )
@@ -3260,14 +3251,14 @@ private fun CurrentLyricLine(
             Icon(
                 imageVector = BitChordIcons.Instrumental,
                 contentDescription = null,
-                tint = LocalPlayerAccent.current,
+                tint = PlayerInk,
                 modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(6.dp))
             Text(
                 text = stringResource(Res.string.open_lyrics),
                 style = stripStyle,
-                color = LocalPlayerAccent.current,
+                color = PlayerInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -3276,7 +3267,7 @@ private fun CurrentLyricLine(
             Icon(
                 imageVector = BitChordIcons.ChevronRight,
                 contentDescription = null,
-                tint = LocalPlayerAccent.current.copy(alpha = 0.5f),
+                tint = PlayerInk.copy(alpha = 0.5f),
                 modifier = Modifier.size(14.dp),
             )
         }
@@ -3336,7 +3327,7 @@ private fun CurrentLyricLine(
             Icon(
                 imageVector = BitChordIcons.Instrumental,
                 contentDescription = null,
-                tint = LocalPlayerAccent.current,
+                tint = PlayerInk,
                 modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(6.dp))
@@ -3356,7 +3347,7 @@ private fun CurrentLyricLine(
                         clock = clock,
                         style = voiceStyle(stripStyle, lineText, alignEnd = false, laneLocked = false),
                         dimAlpha = UNSUNG_ALPHA_STRIP,
-                        color = LocalPlayerAccent.current,
+                        color = PlayerInk,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         rise = lyricsStyle.rises && !reduceAnimation,
@@ -3371,7 +3362,7 @@ private fun CurrentLyricLine(
                         text = lineText,
                         style = voiceStyle(
                             stripStyle.copy(
-                                color = LocalPlayerAccent.current.copy(alpha = if (itemInstrumental) 0.5f else 1f)
+                                color = PlayerInk.copy(alpha = if (itemInstrumental) 0.5f else 1f)
                             ),
                             lineText,
                             alignEnd = false,
@@ -3390,7 +3381,7 @@ private fun CurrentLyricLine(
             Icon(
                 imageVector = BitChordIcons.ChevronRight,
                 contentDescription = null,
-                tint = LocalPlayerAccent.current.copy(alpha = 0.5f),
+                tint = PlayerInk.copy(alpha = 0.5f),
                 modifier = Modifier.size(14.dp),
             )
         } else {
@@ -3398,7 +3389,7 @@ private fun CurrentLyricLine(
             Icon(
                 imageVector = BitChordIcons.ChevronRight,
                 contentDescription = null,
-                tint = LocalPlayerAccent.current.copy(alpha = 0.5f),
+                tint = PlayerInk.copy(alpha = 0.5f),
                 modifier = Modifier
                     .size(14.dp)
                     .graphicsLayer { scaleX = -1f },
@@ -3429,7 +3420,7 @@ private fun LyricsUnavailableLine(trackKey: Any, modifier: Modifier = Modifier) 
         style = MaterialTheme.typography.titleMedium.copy(
             shadow = Shadow(Color.Black.copy(alpha = 0.40f), Offset(0f, 1f), 5f),
         ),
-        color = LocalPlayerAccent.current,
+        color = PlayerInk,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
@@ -3446,7 +3437,7 @@ private fun LyricsLoadingLine(text: String, modifier: Modifier = Modifier) {
         style = MaterialTheme.typography.titleMedium.copy(
             shadow = Shadow(Color.Black.copy(alpha = 0.40f), Offset(0f, 1f), 5f),
         ),
-        color = LocalPlayerAccent.current.copy(alpha = 0.55f),
+        color = PlayerInk.copy(alpha = 0.55f),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier.padding(vertical = 4.dp),

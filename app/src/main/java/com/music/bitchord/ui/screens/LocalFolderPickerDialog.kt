@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.brand
 import android.content.Intent
 import kotlinx.coroutines.launch
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -84,7 +85,6 @@ import com.music.bitchord.data.settings.LocalMusicScanMode
 import com.music.bitchord.data.settings.LocalScanFolder
 import com.music.bitchord.ui.MainViewModel
 import com.music.bitchord.ui.components.liquidGlassRim
-import com.music.bitchord.ui.theme.AccentRed
 import java.io.File
 import java.util.Locale
 
@@ -530,7 +530,7 @@ private fun SelectedFoldersPane(
                         Icon(
                             imageVector = if (expired) Icons.Rounded.WarningAmber else Icons.Rounded.Folder,
                             contentDescription = null,
-                            tint = if (expired) AccentRed else scheme.onSurface,
+                            tint = if (expired) MaterialTheme.brand.error else scheme.onSurface,
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(Modifier.width(10.dp))
@@ -547,7 +547,7 @@ private fun SelectedFoldersPane(
                                 Text(
                                     text = stringResource(R.string.local_folder_permission_expired),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = AccentRed,
+                                    color = MaterialTheme.brand.error,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
@@ -570,7 +570,7 @@ private fun SelectedFoldersPane(
                                 checkedBorderColor = scheme.primary,
                                 uncheckedThumbColor = scheme.onSurfaceVariant,
                                 uncheckedTrackColor = scheme.onSurface.copy(alpha = 0.14f),
-                                uncheckedBorderColor = scheme.outline,
+                                uncheckedBorderColor = MaterialTheme.brand.border,
                             ),
                         )
                         IconButton(onClick = { onRemove(folder) }, modifier = Modifier.size(40.dp)) {
@@ -810,7 +810,7 @@ private fun FolderBrowserPane(
                             colors = CheckboxDefaults.colors(
                                 checkedColor = scheme.primary,
                                 checkmarkColor = scheme.onPrimary,
-                                uncheckedColor = scheme.onSurfaceVariant,
+                                uncheckedColor = MaterialTheme.brand.border,
                             ),
                         )
                         Icon(
@@ -1056,7 +1056,7 @@ internal fun LocalMusicEffectsAndDialogs(
                         onDismissClearConfirm()
                         viewModel.clearLocalLibrary()
                     },
-                    colors = ButtonDefaults.textButtonColors(contentColor = AccentRed),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.brand.error),
                 ) {
                     Text(stringResource(R.string.local_clear_library), fontWeight = FontWeight.SemiBold)
                 }

@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -50,7 +52,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import org.jetbrains.compose.resources.stringResource
@@ -74,7 +75,7 @@ import kotlin.math.roundToInt
 
 private val DrawerShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
 private val ControlShape = RoundedCornerShape(16.dp)
-private val ScrimColor = Color.Black.copy(alpha = 0.5f)
+private val ScrimColor = ArtScrim.copy(alpha = 0.5f)
 private val DrawerMaxWidth = 640.dp
 private const val StepMs = 100
 private const val DismissDragFraction = 0.25f
@@ -186,7 +187,7 @@ internal fun LyricsOffsetSheet(
                         .padding(bottom = 12.dp)
                         .size(width = 36.dp, height = 4.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.25f)),
+                        .background(BrandPalette.Cream.copy(alpha = 0.25f)),
                 )
                 Text(
                     text = stringResource(Res.string.lyrics_offset),
@@ -194,13 +195,13 @@ internal fun LyricsOffsetSheet(
                         fontSize = 19.sp,
                         fontWeight = FontWeight.Bold,
                     ),
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     modifier = Modifier.fillMaxWidth().padding(start = 4.dp),
                 )
                 Text(
                     text = stringResource(Res.string.lyrics_offset_per_song_description),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BrandPalette.Cream.copy(alpha = 0.55f),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = 4.dp, top = 3.dp, bottom = 14.dp),
@@ -210,7 +211,7 @@ internal fun LyricsOffsetSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(ControlShape)
-                        .background(Color.White.copy(alpha = 0.05f))
+                        .background(BrandPalette.Cream.copy(alpha = 0.05f))
                         .padding(horizontal = 12.dp, vertical = 14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -219,7 +220,7 @@ internal fun LyricsOffsetSheet(
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontWeight = FontWeight.SemiBold,
                         ),
-                        color = Color.White,
+                        color = BrandPalette.Cream,
                     )
                     Spacer(Modifier.height(8.dp))
                     Row(
@@ -268,13 +269,13 @@ internal fun LyricsOffsetSheet(
                         Text(
                             text = "${stringResource(Res.string.lyrics_auto_sync_listening)} ${(activeSync.progress * 100).roundToInt()}%",
                             style = MaterialTheme.typography.labelMedium,
-                            color = Color.White.copy(alpha = 0.78f),
+                            color = BrandPalette.Cream.copy(alpha = 0.78f),
                         )
                         androidx.compose.material3.LinearProgressIndicator(
                             progress = { activeSync.progress.coerceIn(0f, 1f) },
                             modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape),
-                            color = Color.White.copy(alpha = 0.85f),
-                            trackColor = Color.White.copy(alpha = 0.14f),
+                            color = BrandPalette.Cream.copy(alpha = 0.85f),
+                            trackColor = BrandPalette.Cream.copy(alpha = 0.14f),
                         )
                     }
                 } else if (activeSync is LyricsAutoSyncState.Synced) {
@@ -286,15 +287,15 @@ internal fun LyricsOffsetSheet(
                         Text(
                             text = stringResource(Res.string.lyrics_auto_sync_synced, formatOffset(activeSync.offsetMs)),
                             style = MaterialTheme.typography.labelMedium,
-                            color = Color.White.copy(alpha = 0.78f),
+                            color = BrandPalette.Cream.copy(alpha = 0.78f),
                         )
                         Text(
                             text = stringResource(Res.string.lyrics_auto_sync_undo),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = Color.White,
+                            color = BrandPalette.Cream,
                             modifier = Modifier
                                 .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.14f))
+                                .background(BrandPalette.Cream.copy(alpha = 0.14f))
                                 .clickable {
                                     haptics.play(Haptic.Tap)
                                     PlayerSettings.setLyricsOffsetFor(songId, activeSync.previousOffsetMs)
@@ -310,7 +311,7 @@ internal fun LyricsOffsetSheet(
                             else Res.string.lyrics_auto_sync_failed,
                         ),
                         style = MaterialTheme.typography.labelMedium,
-                        color = Color.White.copy(alpha = 0.65f),
+                        color = BrandPalette.Cream.copy(alpha = 0.65f),
                         modifier = Modifier.padding(top = 10.dp),
                     )
                 }
@@ -324,10 +325,10 @@ internal fun LyricsOffsetSheet(
                     Text(
                         text = if (listening) stringResource(Res.string.cancel) else stringResource(Res.string.lyrics_auto_sync),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                        color = Color.White.copy(alpha = if (hasTimedLyrics) 0.92f else 0.35f),
+                        color = BrandPalette.Cream.copy(alpha = if (hasTimedLyrics) 0.92f else 0.35f),
                         modifier = Modifier
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = if (hasTimedLyrics) 0.14f else 0.05f))
+                            .background(BrandPalette.Cream.copy(alpha = if (hasTimedLyrics) 0.14f else 0.05f))
                             .clickable(enabled = hasTimedLyrics) {
                                 haptics.play(Haptic.Tap)
                                 if (listening) {
@@ -347,7 +348,7 @@ internal fun LyricsOffsetSheet(
                     Text(
                         text = stringResource(Res.string.lyrics_offset_reset),
                         style = MaterialTheme.typography.labelLarge,
-                        color = Color.White.copy(alpha = if (offsetMs == 0) 0.35f else 0.8f),
+                        color = BrandPalette.Cream.copy(alpha = if (offsetMs == 0) 0.35f else 0.8f),
                         modifier = Modifier
                             .clip(CircleShape)
                             .clickable(enabled = offsetMs != 0) {
@@ -377,7 +378,7 @@ private fun OffsetButton(
         Text(
             text = label,
             style = MaterialTheme.typography.titleLarge,
-            color = Color.White.copy(alpha = if (enabled) 0.85f else 0.25f),
+            color = BrandPalette.Cream.copy(alpha = if (enabled) 0.85f else 0.25f),
         )
     }
 }

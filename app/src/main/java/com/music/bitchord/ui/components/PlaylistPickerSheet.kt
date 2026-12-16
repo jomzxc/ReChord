@@ -41,7 +41,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -82,7 +82,6 @@ import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.icons.BitChordIcons
-import java.util.Locale
 import kotlinx.coroutines.launch
 
 /**
@@ -218,8 +217,7 @@ fun PlaylistPickerSheet(
                     HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
                 }
                 SheetHeading(
-                    stringResource(if (song != null || songs.isNotEmpty()) R.string.add_to_playlist else R.string.your_playlists)
-                        .uppercase(Locale.getDefault()),
+                    stringResource(if (song != null || songs.isNotEmpty()) R.string.add_to_playlist else R.string.your_playlists),
                 )
 
                 ActionRow(
@@ -238,8 +236,7 @@ fun PlaylistPickerSheet(
                             .height(120.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator(
-                            strokeWidth = 2.5.dp,
+                        ReelLoader(
                             modifier = Modifier.size(26.dp),
                         )
                     }
@@ -365,7 +362,7 @@ private fun SheetTopBar(
         }
         title()
         IconButton(onClick = onConfirm, enabled = confirmEnabled) {
-            if (confirming) CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+            if (confirming) ReelLoader(modifier = Modifier.size(20.dp))
             else Icon(
                 SfIcons.Check,
                 contentDescription = confirmDescription,
@@ -531,7 +528,7 @@ private fun NewPlaylistForm(
 
         // A playlist on the device is seen by whoever holds the device.
         if (!offline) {
-            SheetHeading(stringResource(R.string.who_can_see_it).uppercase(Locale.getDefault()))
+            SheetHeading(stringResource(R.string.who_can_see_it))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

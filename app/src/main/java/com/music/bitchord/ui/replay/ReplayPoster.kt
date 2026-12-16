@@ -1,5 +1,10 @@
 package com.music.bitchord.ui.replay
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.DarkBrand
+import com.music.bitchord.ui.theme.creamInk
+import com.music.bitchord.ui.theme.scrimInk
+import androidx.compose.ui.graphics.toArgb
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
@@ -20,6 +25,7 @@ import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
 import com.music.bitchord.R
+import com.music.bitchord.sharedui.R as BrandFonts
 import com.music.bitchord.data.model.CARD_ART_PX
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.stats.ReplaySummary
@@ -27,7 +33,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
-import java.util.Locale
 
 /**
  * The Replay as one picture, drawn to a bitmap you can send.
@@ -159,15 +164,15 @@ private fun drawLeaderboard(
 
     val textX = MARGIN + hero + 48f
     val textWidth = POSTER_W - MARGIN - textX
-    val title = type.heading(78f, Color.WHITE)
+    val title = type.heading(78f, creamInk(0xFF))
     canvas.drawText(ellipsised(lead.title, title, textWidth), textX, top + 86f, title)
     var y = top + 86f
     lead.subtitle?.let {
-        val sub = type.body(50f, 0xB3FFFFFF.toInt())
+        val sub = type.body(50f, creamInk(0xB3))
         y += 62f
         canvas.drawText(ellipsised(it, sub, textWidth), textX, y, sub)
     }
-    val stats = type.body(44f, 0x8CFFFFFF.toInt())
+    val stats = type.body(44f, creamInk(0x8C))
     canvas.drawText(
         "${formatListening(context, lead.ms)} · ${context.replayCount(lead.plays, R.plurals.replay_play_count)}",
         textX,
@@ -181,13 +186,13 @@ private fun drawLeaderboard(
             row.rank.toString(),
             MARGIN,
             rowY + 72f,
-            type.heading(44f, 0x73FFFFFF),
+            type.heading(44f, creamInk(0x73)),
         )
         val artX = MARGIN + 62f
         drawArtwork(canvas, row.artworkUrl?.let { covers[it] }, row.title, artX, rowY, 108f, circular)
-        val name = type.body(48f, Color.WHITE, bold = true)
+        val name = type.body(48f, creamInk(0xFF), bold = true)
         val nameX = artX + 108f + 28f
-        val stat = type.body(38f, 0x80FFFFFF.toInt())
+        val stat = type.body(38f, creamInk(0x80))
         val statWidth = stat.measureText(formatListening(context, row.ms))
         canvas.drawText(
             ellipsised(row.title, name, POSTER_W - MARGIN - nameX - statWidth - 32f),
@@ -204,16 +209,16 @@ private fun drawLeaderboard(
 /** The genre card: one word, big, then the rest as a ranked list. */
 private fun drawBigList(canvas: Canvas, context: Context, type: Fonts, rows: List<ReplayRow>, top: Float) {
     val lead = rows.firstOrNull() ?: return
-    val word = type.heading(150f, Color.WHITE)
+    val word = type.heading(150f, creamInk(0xFF))
     canvas.drawText(ellipsised(lead.title, word, CONTENT_W), MARGIN, top + 120f, word)
-    canvas.drawText(formatListening(context, lead.ms), MARGIN, top + 186f, type.body(46f, 0x99FFFFFF.toInt()))
+    canvas.drawText(formatListening(context, lead.ms), MARGIN, top + 186f, type.body(46f, creamInk(0x99)))
 
     var y = top + 300f
     rows.drop(1).forEach { row ->
-        canvas.drawText(row.rank.toString(), MARGIN, y, type.heading(48f, 0x73FFFFFF))
-        val name = type.body(52f, Color.WHITE, bold = true)
+        canvas.drawText(row.rank.toString(), MARGIN, y, type.heading(48f, creamInk(0x73)))
+        val name = type.body(52f, creamInk(0xFF), bold = true)
         canvas.drawText(row.title, MARGIN + 80f, y, name)
-        val stat = type.body(38f, 0x80FFFFFF.toInt()).apply { textAlign = Paint.Align.RIGHT }
+        val stat = type.body(38f, creamInk(0x80)).apply { textAlign = Paint.Align.RIGHT }
         canvas.drawText(formatListening(context, row.ms), POSTER_W - MARGIN, y, stat)
         y += 106f
     }
@@ -222,8 +227,8 @@ private fun drawBigList(canvas: Canvas, context: Context, type: Fonts, rows: Lis
 private fun drawHabits(canvas: Canvas, context: Context, type: Fonts, summary: ReplaySummary, top: Float) {
     var y = top + 40f
     fun stat(value: String, label: String) {
-        canvas.drawText(value, MARGIN, y, type.heading(84f, Color.WHITE))
-        canvas.drawText(label, MARGIN, y + 56f, type.body(42f, 0x99FFFFFF.toInt()))
+        canvas.drawText(value, MARGIN, y, type.heading(84f, creamInk(0xFF)))
+        canvas.drawText(label, MARGIN, y + 56f, type.body(42f, creamInk(0x99)))
         y += 176f
     }
     if (summary.distinctAlbums > 0) {
@@ -243,8 +248,8 @@ private fun drawHabits(canvas: Canvas, context: Context, type: Fonts, summary: R
 private fun drawRecap(canvas: Canvas, context: Context, type: Fonts, summary: ReplaySummary, top: Float) {
     var y = top + 40f
     fun line(label: String, value: String) {
-        canvas.drawText(label, MARGIN, y, type.body(42f, 0x80FFFFFF.toInt()))
-        val v = type.body(52f, Color.WHITE, bold = true)
+        canvas.drawText(label, MARGIN, y, type.body(42f, creamInk(0x80)))
+        val v = type.body(52f, creamInk(0xFF), bold = true)
         canvas.drawText(ellipsised(value, v, CONTENT_W - 320f), MARGIN + 320f, y, v)
         y += 96f
     }
@@ -337,7 +342,7 @@ internal fun drawBackdrop(
         0f,
         0f,
         height,
-        intArrayOf(0x8C000000.toInt(), 0x59000000, 0xCC000000.toInt()),
+        intArrayOf(scrimInk(0x8C), scrimInk(0x59), scrimInk(0xCC)),
         floatArrayOf(0f, 0.42f, 1f),
         Shader.TileMode.CLAMP,
     )
@@ -352,7 +357,7 @@ internal fun drawBackdrop(
  * this runs nowhere near a composition.
  */
 internal fun paletteOf(bitmap: Bitmap?): List<Int> {
-    val fallback = listOf(0xFF3A1C71.toInt(), 0xFFD76D77.toInt(), 0xFF2B5876.toInt(), 0xFFFFAF7B.toInt())
+    val fallback = listOf(BrandPalette.Teal, DarkBrand.surface, DarkBrand.line, DarkBrand.surfaceSunken).map { it.toArgb() }
     val source = bitmap ?: return fallback
     val swatches = runCatching {
         Palette.from(source).maximumColorCount(24).generate().swatches
@@ -403,22 +408,22 @@ private fun drawHeader(
     } else {
         "Replay · $label"
     }
-    canvas.drawText(title, MARGIN, 132f, type.heading(46f, 0xFFFFFFFF.toInt()))
-    val brand = type.heading(46f, 0xE6FFFFFF.toInt()).apply {
+    canvas.drawText(title, MARGIN, 132f, type.heading(46f, creamInk(0xFF)))
+    val brand = type.heading(46f, creamInk(0xE6)).apply {
         textAlign = Paint.Align.RIGHT
     }
-    canvas.drawText("ReChord", POSTER_W - MARGIN, 132f, brand)
+    canvas.drawText("ReChorded", POSTER_W - MARGIN, 132f, brand)
     // The mark, to the left of the word, exactly as the story header and the
     // card carry it. Without it the one artefact of this app that ends up in
     // somebody else's chat was the only place the logo didn't appear.
-    val wordWidth = brand.measureText("ReChord")
+    val wordWidth = brand.measureText("ReChorded")
     drawLogo(canvas, context, POSTER_W - MARGIN - wordWidth - LOGO_GAP, 132f)
 
     val credit = listOfNotNull(
         holder.ifBlank { context.getString(R.string.default_replay_holder) },
         memberSince?.let { context.getString(R.string.member_since_value, it) },
     ).joinToString(" · ")
-    canvas.drawText(credit.uppercase(Locale.ROOT), MARGIN, 182f, type.label(24f, 0x8CFFFFFF.toInt()))
+    canvas.drawText(credit, MARGIN, 182f, type.label(24f, creamInk(0x8C)))
     return 300f
 }
 
@@ -433,13 +438,13 @@ private fun drawTotals(
         formatMinutes(summary.totalMs),
         MARGIN,
         top + 120f,
-        type.heading(148f, Color.WHITE),
+        type.heading(148f, creamInk(0xFF)),
     )
     canvas.drawText(
-        context.getString(R.string.minutes_listened).uppercase(context.resources.configuration.locales[0]),
+        context.getString(R.string.minutes_listened),
         MARGIN,
         top + 176f,
-        type.label(30f, 0xB3FFFFFF.toInt(), tracking = 0.14f),
+        type.label(30f, creamInk(0xB3), tracking = 0.14f),
     )
     canvas.drawText(
         "${context.replayCount(summary.totalPlays, R.plurals.replay_play_count)} · " +
@@ -447,7 +452,7 @@ private fun drawTotals(
             context.replayCount(summary.distinctArtists, R.plurals.replay_artist_count),
         MARGIN,
         top + 232f,
-        type.body(30f, 0x99FFFFFF.toInt()),
+        type.body(30f, creamInk(0x99)),
     )
     return top + 320f
 }
@@ -471,18 +476,17 @@ private fun drawColumns(
     val columnWidth = (POSTER_W - MARGIN * 2 - COLUMN_GAP) / 2f
     val right = MARGIN + columnWidth + COLUMN_GAP
 
-    val locale = context.resources.configuration.locales[0]
     canvas.drawText(
-        context.getString(R.string.top_songs).uppercase(locale),
+        context.getString(R.string.top_songs),
         MARGIN,
         top,
-        type.label(28f, 0xB3FFFFFF.toInt(), tracking = 0.16f),
+        type.label(28f, creamInk(0xB3), tracking = 0.16f),
     )
     canvas.drawText(
-        context.getString(R.string.top_artists).uppercase(locale),
+        context.getString(R.string.top_artists),
         right,
         top,
-        type.label(28f, 0xB3FFFFFF.toInt(), tracking = 0.16f),
+        type.label(28f, creamInk(0xB3), tracking = 0.16f),
     )
 
     val rows = maxOf(songs.size, artists.size)
@@ -514,7 +518,7 @@ private fun drawRow(
         row.rank.toString(),
         x,
         y + ART * 0.68f,
-        type.heading(34f, if (row.rank == 1) ACCENT else 0x73FFFFFF),
+        type.heading(34f, if (row.rank == 1) ACCENT else creamInk(0x73)),
     )
     val artX = x + 44f
     val art = row.artworkUrl?.let { covers[it] }
@@ -522,9 +526,9 @@ private fun drawRow(
 
     val textX = artX + ART + 20f
     val textWidth = width - (textX - x)
-    val title = type.body(30f, Color.WHITE, bold = true)
+    val title = type.body(30f, creamInk(0xFF), bold = true)
     canvas.drawText(ellipsised(row.title, title, textWidth), textX, y + 36f, title)
-    val sub = type.body(25f, 0x99FFFFFF.toInt())
+    val sub = type.body(25f, creamInk(0x99))
     val detail = listOfNotNull(row.subtitle, formatListening(context, row.ms)).joinToString(" · ")
     canvas.drawText(ellipsised(detail, sub, textWidth), textX, y + 72f, sub)
 }
@@ -539,10 +543,10 @@ private fun drawAlbums(
 ): Float {
     if (albums.isEmpty()) return top
     canvas.drawText(
-        context.getString(R.string.top_albums).uppercase(context.resources.configuration.locales[0]),
+        context.getString(R.string.top_albums),
         MARGIN,
         top,
-        type.label(28f, 0xB3FFFFFF.toInt(), tracking = 0.16f),
+        type.label(28f, creamInk(0xB3), tracking = 0.16f),
     )
     val size = 200f
     val gap = (POSTER_W - MARGIN * 2 - size * POSTER_ALBUMS) / (POSTER_ALBUMS - 1)
@@ -550,9 +554,9 @@ private fun drawAlbums(
     albums.take(POSTER_ALBUMS).forEachIndexed { index, album ->
         val x = MARGIN + index * (size + gap)
         drawArtwork(canvas, album.artworkUrl?.let { covers[it] }, album.title, x, y, size, false)
-        val name = type.body(25f, Color.WHITE, bold = true)
+        val name = type.body(25f, creamInk(0xFF), bold = true)
         canvas.drawText(ellipsised(album.title, name, size), x, y + size + 38f, name)
-        val sub = type.body(22f, 0x8CFFFFFF.toInt())
+        val sub = type.body(22f, creamInk(0x8C))
         canvas.drawText(
             ellipsised(album.subtitle ?: formatListening(context, album.ms), sub, size),
             x,
@@ -567,13 +571,13 @@ private fun drawGenres(canvas: Canvas, context: Context, type: Fonts, summary: R
     val genres = summary.genreRows(POSTER_GENRES)
     if (genres.isEmpty()) return
     canvas.drawText(
-        context.getString(R.string.top_genres).uppercase(context.resources.configuration.locales[0]),
+        context.getString(R.string.top_genres),
         MARGIN,
         top,
-        type.label(28f, 0xB3FFFFFF.toInt(), tracking = 0.16f),
+        type.label(28f, creamInk(0xB3), tracking = 0.16f),
     )
-    val paint = type.body(32f, Color.WHITE, bold = true)
-    val chip = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x26FFFFFF }
+    val paint = type.body(32f, creamInk(0xFF), bold = true)
+    val chip = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = creamInk(0x26) }
     var x = MARGIN
     val y = top + 44f
     genres.forEach { genre ->
@@ -590,7 +594,7 @@ private fun drawFooter(canvas: Canvas, context: Context, type: Fonts) {
         context.getString(R.string.counted_on_device_with_bitchord),
         MARGIN,
         POSTER_H - 64f,
-        type.label(24f, 0x73FFFFFF, tracking = 0.08f),
+        type.label(24f, creamInk(0x73), tracking = 0.08f),
     )
 }
 
@@ -650,8 +654,8 @@ private fun drawRuns(
     top: Float,
     maxWidth: Float,
 ): Float {
-    val bold = type.heading(HEADLINE_SIZE, Color.WHITE)
-    val plain = type.body(HEADLINE_SIZE, 0x9EFFFFFF.toInt(), bold = true)
+    val bold = type.heading(HEADLINE_SIZE, creamInk(0xFF))
+    val plain = type.body(HEADLINE_SIZE, creamInk(0x9E), bold = true)
 
     // Flattened first, with a weight remembered per character, and only then
     // split on whitespace. Splitting the runs individually looked equivalent and
@@ -706,7 +710,7 @@ internal fun drawLogo(canvas: Canvas, context: Context, right: Float, baseline: 
     }.getOrNull() ?: return
     val left = right - LOGO_W
     val top = baseline - LOGO_H
-    logo.setTint(0xE6FFFFFF.toInt())
+    logo.setTint(creamInk(0xE6))
     logo.setBounds(left.toInt(), top.toInt(), (left + LOGO_W).toInt(), (top + LOGO_H).toInt())
     logo.draw(canvas)
 }
@@ -729,9 +733,9 @@ internal fun ellipsised(text: String, paint: Paint, width: Float): String {
  * share button.
  */
 internal class Fonts(context: Context) {
-    private val heavy = font(context, R.font.sf_pro_display_heavy) ?: Typeface.DEFAULT_BOLD
-    private val semibold = font(context, R.font.sf_pro_display_semibold) ?: Typeface.DEFAULT_BOLD
-    private val regular = font(context, R.font.sf_pro_display_regular) ?: Typeface.DEFAULT
+    private val heavy = font(context, BrandFonts.font.outfit_medium) ?: Typeface.DEFAULT_BOLD
+    private val semibold = font(context, BrandFonts.font.figtree_semibold) ?: Typeface.DEFAULT_BOLD
+    private val regular = font(context, BrandFonts.font.figtree_regular) ?: Typeface.DEFAULT
 
     fun heading(size: Float, color: Int) = paint(heavy, size, color)
 
@@ -769,9 +773,9 @@ private const val POSTER_H = 1920
 
 private const val MARGIN = 72f
 
-/** The mark's drawn size. 730×484 in the vector, so this keeps its proportions. */
-private const val LOGO_W = 66f
-private const val LOGO_H = 44f
+/** The mark's drawn size: `ic_logo` is square, and sits inside its box with a little air. */
+private const val LOGO_W = 56f
+private const val LOGO_H = 56f
 private const val LOGO_GAP = 20f
 
 /** The width type and artwork are laid out in. */
@@ -786,7 +790,7 @@ private const val CARD_ROWS = 5
 private const val COLUMN_GAP = 36f
 private const val ROW_HEIGHT = 116f
 private const val ART = 84f
-private const val ACCENT = 0xFFFA2D48.toInt()
+private val ACCENT = DarkBrand.accentStrong.toArgb()
 
 private const val POSTER_ROWS = 5
 private const val POSTER_ALBUMS = 3

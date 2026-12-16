@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -158,5 +159,5 @@ fun Modifier.playerBarSurface(shape: Shape, hazeState: HazeState?): Modifier {
     // Thinner than the menu's 60%: the menu's frost also draws the colour up 1.8×,
     // which haze can't, so the same slab here reads as near-solid charcoal.
     return playerMenuSurface(shape, hazeState, slabAlpha = if (plain) 0.70f else 0.45f)
-        .border(0.5.dp, Color.White.copy(alpha = 0.10f), shape)
+        .border(0.5.dp, BrandPalette.Cream.copy(alpha = 0.10f), shape)
 }

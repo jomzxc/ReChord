@@ -5,8 +5,11 @@
  */
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.DarkBrand
+import com.music.bitchord.ui.theme.ArtScrim
+import com.music.bitchord.ui.theme.TABULAR_NUMBERS
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.animateColorAsState
 import kotlin.math.roundToInt
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.style.TextAlign
@@ -45,7 +48,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -64,9 +66,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.onConsumedWindowInsetsChanged
 import androidx.compose.foundation.layout.only
@@ -84,11 +84,10 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.ScreenRotation
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -120,7 +119,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import kotlin.math.atan2
@@ -130,8 +128,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -385,7 +381,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
     val topHold = Modifier.openLayoutOnHold(onOpenPicker)
     val artHold = Modifier.openLayoutOnHold(onOpenPicker)
     val accent = LocalPlayerAccent.current
-    val base = Color(0xFF141417)
+    val base = ArtScrim
     val swipe = rememberAlternateTrackSwipe(
         song, previousSong, nextSong,
         // Cassette's reels stay in view beside the landscape queue and lyrics, so they reload there too.
@@ -416,15 +412,15 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
     val knownTrackAccents = remember { LinkedHashMap<String, Color>(8) }
     var lastCommittedTrackId by remember { mutableStateOf<String?>(null) }
     var lastCommittedAccent by remember { mutableStateOf<Color?>(null) }
-    val resolvedCurrentAccent = artworkBackdrop.takeUnless { it == Color.Unspecified || it == Color.White }
+    val resolvedCurrentAccent = artworkBackdrop.takeUnless { it.isNoArtworkInk() }
     val trackJustChanged = lastCommittedTrackId != null && lastCommittedTrackId != song.swipeIdentity
     val stalePrevAccent = trackJustChanged && resolvedCurrentAccent == lastCommittedAccent
     SideEffect {
         previousSong?.swipeIdentity?.let { id ->
-            prevColor.takeUnless { it == Color.Unspecified || it == Color.White }?.let { knownTrackAccents[id] = it }
+            prevColor.takeUnless { it.isNoArtworkInk() }?.let { knownTrackAccents[id] = it }
         }
         nextSong?.swipeIdentity?.let { id ->
-            nextColor.takeUnless { it == Color.Unspecified || it == Color.White }?.let { knownTrackAccents[id] = it }
+            nextColor.takeUnless { it.isNoArtworkInk() }?.let { knownTrackAccents[id] = it }
         }
         if (knownTrackAccents.size > 8) {
             knownTrackAccents.iterator().let { if (it.hasNext()) { it.next(); it.remove() } }
@@ -435,8 +431,8 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
         }
     }
     val backdropTarget = when {
-        stalePrevAccent -> knownTrackAccents[song.swipeIdentity] ?: resolvedCurrentAccent ?: Color(0xFF3E4147)
-        else -> resolvedCurrentAccent ?: knownTrackAccents[song.swipeIdentity] ?: Color(0xFF3E4147)
+        stalePrevAccent -> knownTrackAccents[song.swipeIdentity] ?: resolvedCurrentAccent ?: DarkBrand.line
+        else -> resolvedCurrentAccent ?: knownTrackAccents[song.swipeIdentity] ?: DarkBrand.line
     }
     val backdropAnim = remember { androidx.compose.animation.Animatable(backdropTarget) }
     LaunchedEffect(backdropTarget, song.swipeIdentity, reduceAnimation) {
@@ -563,7 +559,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
             alpha = ((fraction - 0.18f) / 0.82f).coerceIn(0f, 1f)
         }.drawWithCache {
             fun colors(tone: Color): Brush {
-                val tint = tone.takeUnless { it == Color.Unspecified || it == Color.White } ?: Color(0xFF3E4147)
+                val tint = tone.takeUnless { it.isNoArtworkInk() } ?: DarkBrand.line
                 return if (vinyl) {
                     Brush.verticalGradient(listOf(lerp(base, tint, 0.30f), base))
                 } else {
@@ -656,8 +652,8 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                     LaunchedEffect(liked) {
                         if (liked && !wasLiked && !reduceAnimation) {
                             heartPop.snapTo(0.82f)
-                            heartPop.animateTo(1.22f, spring(dampingRatio = 0.42f, stiffness = 700f))
-                            heartPop.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 420f))
+                            heartPop.animateTo(1.22f, spring(dampingRatio = 1f, stiffness = 700f))
+                            heartPop.animateTo(1f, spring(dampingRatio = 1f, stiffness = 420f))
                         }
                         wasLiked = liked
                     }
@@ -686,8 +682,8 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                         ) {
                             if (!reduceAnimation) {
                                 scope.launch {
-                                    prevNudge.animateTo(-4.5f, spring(dampingRatio = 0.5f, stiffness = 900f))
-                                    prevNudge.animateTo(0f, spring(dampingRatio = 0.55f, stiffness = 460f))
+                                    prevNudge.animateTo(-4.5f, spring(dampingRatio = 1f, stiffness = 900f))
+                                    prevNudge.animateTo(0f, spring(dampingRatio = 1f, stiffness = 460f))
                                 }
                                 swipe.expectTrack(previousSong, 1f)
                             }
@@ -700,13 +696,14 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                             val pw = LocalPlaybackPillWidth.current
                             val ph = (pw * 0.92f).coerceIn(38.dp, 48.dp)
                             Box(Modifier.size(pw, ph), contentAlignment = Alignment.Center) {
-                                CircularProgressIndicator(Modifier.size(21.dp), color = LocalPlayerAccent.current, strokeWidth = 2.dp)
+                                ReelLoader(Modifier.size(21.dp), color = PlayerInk)
                             }
                         } else {
                             PlaybackPill(
                                 if (isPlaying) Res.drawable.ic_player_pause else Res.drawable.ic_player_play,
                                 stringResource(if (isPlaying) Res.string.pause else Res.string.play),
                                 true,
+                                main = true,
                                 reduced = reduceAnimation,
                             ) { haptics.play(if (isPlaying) Haptic.Pause else Haptic.Resume); onPlayPause() }
                         }
@@ -719,8 +716,8 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                         ) {
                             if (!reduceAnimation) {
                                 scope.launch {
-                                    nextNudge.animateTo(4.5f, spring(dampingRatio = 0.5f, stiffness = 900f))
-                                    nextNudge.animateTo(0f, spring(dampingRatio = 0.55f, stiffness = 460f))
+                                    nextNudge.animateTo(4.5f, spring(dampingRatio = 1f, stiffness = 900f))
+                                    nextNudge.animateTo(0f, spring(dampingRatio = 1f, stiffness = 460f))
                                 }
                                 swipe.expectTrack(nextSong, -1f)
                             }
@@ -771,7 +768,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                 .padding(horizontal = 16.dp, vertical = 12.dp)
                                                 .aspectRatio(videoRatio)
                                                 .clip(RoundedCornerShape(16.dp))
-                                                .background(Color.Black),
+                                                .background(ArtScrim),
                                         ) {
                                             video?.invoke()
                                         }
@@ -1112,7 +1109,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                             Box(
                                                 Modifier.fillMaxWidth().height(80.dp).background(
                                                     Brush.verticalGradient(
-                                                        listOf(Color.Black.copy(alpha = statusScrimAlpha), Color.Transparent),
+                                                        listOf(ArtScrim.copy(alpha = statusScrimAlpha), Color.Transparent),
                                                     ),
                                                 ),
                                             )
@@ -1170,7 +1167,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                                     .fillMaxWidth()
                                                                     .aspectRatio(videoRatio)
                                                                     .clip(RoundedCornerShape(16.dp))
-                                                                    .background(Color.Black),
+                                                                    .background(ArtScrim),
                                                             ) {
                                                                 video?.invoke()
                                                             }
@@ -1212,7 +1209,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                                                     .fillMaxWidth()
                                                                                     .aspectRatio(videoRatio)
                                                                                     .clip(RoundedCornerShape(16.dp))
-                                                                                    .background(Color.Black),
+                                                                                    .background(ArtScrim),
                                                                             ) {
                                                                                 video?.invoke()
                                                                             }
@@ -1263,7 +1260,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                             Box(
                                                                 Modifier.fillMaxWidth().height(80.dp).background(
                                                                     Brush.verticalGradient(
-                                                                        listOf(Color.Black.copy(alpha = statusScrimAlpha), Color.Transparent),
+                                                                        listOf(ArtScrim.copy(alpha = statusScrimAlpha), Color.Transparent),
                                                                     ),
                                                                 ),
                                                             )
@@ -1452,7 +1449,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                 Box(Modifier.align(Alignment.TopCenter)
                     .offset { IntOffset(0, playerHandleTop(handlePanel).roundToPx()) }
                     .size(32.dp, 3.5.dp)
-                    .background(Color.White.copy(alpha = 0.26f), handleShape))
+                    .background(BrandPalette.Cream.copy(alpha = 0.26f), handleShape))
                 if (!landscape && pane == PlayerPane.Lyrics) {
                     LayoutArtwork(currentCoverModel, Modifier.align(Alignment.CenterStart).padding(start = 18.dp)
                         .size(36.dp).onGloballyPositioned(reportArtwork).clip(RoundedCornerShape(7.dp))
@@ -1552,7 +1549,7 @@ private fun PlayerLayoutCredits(
         MarqueeText(
             text = song.title.orEmpty(),
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-            color = LocalPlayerAccent.current,
+            color = PlayerInk,
             enabled = true,
             modifier = Modifier.opensPage(song.albumId, onOpenAlbum),
         )
@@ -1562,7 +1559,7 @@ private fun PlayerLayoutCredits(
                 artistCredits(song.artist, song.artists, song.artistId)
             },
             style = MaterialTheme.typography.bodyMedium,
-            color = LocalPlayerAccent.current.copy(alpha = 0.74f),
+            color = PlayerInk.copy(alpha = 0.74f),
             enabled = true,
             onOpenArtist = onOpenArtist,
         )
@@ -1605,7 +1602,7 @@ private fun PlaybackPill(
 ) {
     val iconSize = if (LocalPlaybackPillWidth.current < 44.dp) 20.dp else 23.dp
     PlaybackPillFrame(onClick, true, modifier, reduced = reduced, extraScale = extraScale, extraOffsetX = extraOffsetX) {
-        Icon(icon, description, tint = LocalPlayerAccent.current, modifier = Modifier.size(iconSize))
+        Icon(icon, description, tint = PlayerInk, modifier = Modifier.size(iconSize))
     }
 }
 
@@ -1614,16 +1611,17 @@ private fun PlaybackPill(
     icon: DrawableResource,
     description: String,
     enabled: Boolean,
+    main: Boolean = false,
     reduced: Boolean = false,
     extraScale: Float = 1f,
     extraOffsetX: Dp = 0.dp,
     onClick: () -> Unit,
 ) {
     val iconSize = if (LocalPlaybackPillWidth.current < 44.dp) 19.dp else 22.dp
-    PlaybackPillFrame(onClick, enabled, reduced = reduced, extraScale = extraScale, extraOffsetX = extraOffsetX) {
+    PlaybackPillFrame(onClick, enabled, main = main, reduced = reduced, extraScale = extraScale, extraOffsetX = extraOffsetX) {
         Icon(
             painterResource(icon), description, modifier = Modifier.size(iconSize),
-            tint = LocalPlayerAccent.current.copy(alpha = if (enabled) 1f else 0.32f),
+            tint = if (main) BrandPalette.Teal else PlayerInk.copy(alpha = if (enabled) 1f else 0.32f),
         )
     }
 }
@@ -1633,6 +1631,8 @@ private fun PlaybackPillFrame(
     onClick: () -> Unit,
     enabled: Boolean,
     modifier: Modifier = Modifier,
+    /** The screen's one main action, which is the one that is coral. */
+    main: Boolean = false,
     reduced: Boolean = false,
     extraScale: Float = 1f,
     extraOffsetX: Dp = 0.dp,
@@ -1646,7 +1646,7 @@ private fun PlaybackPillFrame(
     val pressed by interaction.collectIsPressedAsState()
     val pressScale by animateFloatAsState(
         targetValue = if (pressed && enabled) 0.84f else 1f,
-        animationSpec = if (reduced) snap() else spring(dampingRatio = 0.54f, stiffness = 720f),
+        animationSpec = if (reduced) snap() else spring(dampingRatio = 1f, stiffness = 720f),
         label = "pillPressScale",
     )
     IconButton(
@@ -1664,7 +1664,7 @@ private fun PlaybackPillFrame(
                     scaleY = s
                     translationX = extraOffsetX.toPx()
                 }
-                .background(LocalPlayerAccent.current.copy(alpha = 0.13f), CircleShape),
+                .background(if (main) BrandPalette.Coral else PlayerInk.copy(alpha = 0.13f), CircleShape),
             contentAlignment = Alignment.Center,
         ) { icon() }
     }
@@ -1683,7 +1683,7 @@ internal fun LayoutArtwork(
     val model = remember(artwork, context) {
         if (artwork is String) playerCoverRequest(context, artwork, ART_PX).build() else artwork
     }
-    Box(modifier.background(Brush.linearGradient(listOf(lerp(Color(0xFF242332), accent, 0.46f), Color(0xFF292023))))) {
+    Box(modifier.background(if (accent.isNoArtworkInk()) DarkBrand.surface else lerp(DarkBrand.surface, accent, 0.30f))) {
         if (model != null) {
             AsyncImage(
                 model = model,
@@ -1725,7 +1725,7 @@ private fun rememberPosterRimExpand(
     LaunchedEffect(seeking, reduced) {
         if (seeking) {
             wasSeeking = true
-            if (reduced) expand.snapTo(1f) else expand.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 340f))
+            if (reduced) expand.snapTo(1f) else expand.animateTo(1f, spring(dampingRatio = 1f, stiffness = 340f))
         } else if (wasSeeking) {
             wasSeeking = false
             if (reduced) {
@@ -1746,7 +1746,7 @@ private fun rememberPosterRimExpand(
         wasPlaying = isPlaying
         if (started && !seeking) {
             lastPeekTrack = trackKey
-            expand.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 340f))
+            expand.animateTo(1f, spring(dampingRatio = 1f, stiffness = 340f))
             delay(POSTER_START_PEEK_MS)
             if (!seeking) {
                 expand.animateTo(0f, spring(dampingRatio = 0.88f, stiffness = 420f))
@@ -1886,11 +1886,10 @@ internal fun PosterArtwork(
     visualizerTick: (() -> Long)? = null,
     coverLayers: (@Composable () -> Unit)? = null,
 ) {
-    val accent = LocalPlayerAccent.current
-    val ink = if (accent.luminance() < 0.33f) lerp(accent, Color.White, 0.48f) else lerp(accent, Color.White, 0.25f)
-    val timeColor = accent.copy(alpha = 0.65f)
+    val ink = PlayerInk
+    val timeColor = PlayerInk.copy(alpha = 0.65f)
     val measurer = rememberTextMeasurer()
-    val timeStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 11.sp)
+    val timeStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = TABULAR_NUMBERS)
     val endpointLabel = if (durationMs > 0L) measurer.measure(formatTime(durationMs), timeStyle) else null
     var seeking by remember { mutableStateOf(false) }
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -2061,11 +2060,10 @@ private fun PosterArtworkSideways(
     visualizerTick: (() -> Long)? = null,
     coverLayers: @Composable () -> Unit,
 ) {
-    val accent = LocalPlayerAccent.current
-    val ink = if (accent.luminance() < 0.33f) lerp(accent, Color.White, 0.48f) else lerp(accent, Color.White, 0.25f)
-    val timeColor = accent.copy(alpha = 0.72f)
+    val ink = PlayerInk
+    val timeColor = PlayerInk.copy(alpha = 0.72f)
     val measurer = rememberTextMeasurer()
-    val timeStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 10.sp)
+    val timeStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = TABULAR_NUMBERS)
     val endpointLabel = if (durationMs > 0L) measurer.measure(formatTime(durationMs), timeStyle) else null
     var seeking by remember { mutableStateOf(false) }
     val density = androidx.compose.ui.platform.LocalDensity.current

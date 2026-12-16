@@ -1,9 +1,9 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -29,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.draw.clip
 import dev.chrisbanes.haze.HazeState
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -382,16 +381,14 @@ private fun RowScope.PickAction(
     onClick: () -> Unit,
 ) {
     val background = if (accent) {
-        Color.White.copy(alpha = if (enabled) 1f else 0.3f)
+        BrandPalette.Coral.copy(alpha = if (enabled) 1f else 0.3f)
     } else {
-        Color.White.copy(alpha = if (enabled) 0.10f else 0.05f)
+        BrandPalette.Cream.copy(alpha = if (enabled) 0.10f else 0.05f)
     }
-    // The drawer's own base colour, so the label on the solid button reads as
-    // cut out of it rather than as black paint laid over white.
     val foreground = if (accent) {
-        Color(0xFF121212).copy(alpha = if (enabled) 1f else 0.4f)
+        BrandPalette.Teal.copy(alpha = if (enabled) 1f else 0.4f)
     } else {
-        Color.White.copy(alpha = if (enabled) 0.85f else 0.4f)
+        BrandPalette.Cream.copy(alpha = if (enabled) 0.85f else 0.4f)
     }
     Row(
         modifier = modifier

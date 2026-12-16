@@ -9,7 +9,6 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Build
 import androidx.media3.common.Player
-import com.music.bitchord.BuildConfig
 import com.music.bitchord.auth.AuthStore
 import com.music.bitchord.data.scrobbling.ScrobbleRetry
 import com.music.bitchord.data.canvas.SpotifyToken
@@ -160,13 +159,6 @@ enum class ThemeMode(val label: String) {
 enum class KeepScreenOnMode {
     OFF, NOW_PLAYING, ALWAYS
 }
-
-/**
- * How the app's SF Pro Display is set. [DEFAULT] draws each weight one cut
- * lighter and spaces it to Apple Music's own screens; [LEGACY] is the cut the
- * app shipped with before that, every weight its own and spaced tight.
- */
-enum class AppFont { DEFAULT, LEGACY }
 
 /**
  * Which of the equaliser's two tabs is driving the sound.
@@ -603,7 +595,6 @@ object AppSettings {
 
     val playbackSpeed = MutableStateFlow(1.0f)
     val themeMode = MutableStateFlow(ThemeMode.DARK)
-    val appFont = MutableStateFlow(AppFont.DEFAULT)
 
     /** Keep playing similar music once the queue runs out. */
     val autoplay = MutableStateFlow(true)
@@ -1388,9 +1379,6 @@ object AppSettings {
         themeMode.value = runCatching {
             ThemeMode.valueOf(prefs.getString(KEY_THEME, null) ?: "DARK")
         }.getOrDefault(ThemeMode.DARK)
-        appFont.value = runCatching {
-            AppFont.valueOf(prefs.getString(KEY_APP_FONT, null) ?: AppFont.DEFAULT.name)
-        }.getOrDefault(AppFont.DEFAULT)
         autoplay.value = prefs.getBoolean(KEY_AUTOPLAY, true)
         autoplayMode.value = runCatching {
             com.music.bitchord.data.model.AutoplayMode.valueOf(
@@ -2055,11 +2043,6 @@ object AppSettings {
     fun setThemeMode(value: ThemeMode) {
         themeMode.value = value
         prefs.edit().putString(KEY_THEME, value.name).apply()
-    }
-
-    fun setAppFont(value: AppFont) {
-        appFont.value = value
-        prefs.edit().putString(KEY_APP_FONT, value.name).apply()
     }
 
     fun setKeepScreenOn(value: KeepScreenOnMode) {
@@ -3531,7 +3514,6 @@ object AppSettings {
     private const val KEY_EQ_CUSTOM_PRESETS = "equalizer_custom_presets"
     private const val KEY_SPEED = "playback_speed"
     private const val KEY_THEME = "theme_mode"
-    private const val KEY_APP_FONT = "app_font"
     private const val KEY_AUTOPLAY = "autoplay"
     private const val KEY_SHUFFLE_ENABLED = "shuffle_enabled"
     private const val KEY_PLAY_RESETS_SHUFFLE = "play_resets_shuffle"

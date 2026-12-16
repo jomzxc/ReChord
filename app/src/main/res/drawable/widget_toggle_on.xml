@@ -6,10 +6,10 @@
   oval mask as widget_transport_button, so pressing it looks the same.
 -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#40FFFFFF">
+    android:color="#40F4E9D0">
     <item>
         <shape android:shape="oval">
-            <solid android:color="#33FFFFFF" />
+            <solid android:color="#33F4E9D0" />
         </shape>
     </item>
 </ripple>

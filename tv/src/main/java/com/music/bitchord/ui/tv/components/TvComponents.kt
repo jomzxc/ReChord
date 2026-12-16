@@ -1,11 +1,13 @@
 package com.music.bitchord.ui.tv.components
 
+import com.music.bitchord.ui.theme.ArtScrim
+import com.music.bitchord.ui.theme.DarkBrand
+import com.music.bitchord.ui.theme.BrandPalette
 import android.graphics.Bitmap
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -74,7 +76,7 @@ private val cardColorCache = androidx.collection.LruCache<String, Color>(300)
  * the app's shared loader, so the disk cache already holding the cover serves it.
  */
 @Composable
-fun rememberDominantCardColor(artworkUrl: String?, defaultColor: Color = Color(0xFF2C2D31)): Color {
+fun rememberDominantCardColor(artworkUrl: String?, defaultColor: Color = DarkBrand.surface): Color {
     val context = LocalContext.current
     var color by remember(artworkUrl) {
         mutableStateOf(artworkUrl?.let { cardColorCache.get(it) } ?: defaultColor)
@@ -127,7 +129,7 @@ private fun sampleDominantColor(bitmap: Bitmap): Color {
             weight += w
         }
     }
-    if (weight == 0L) return Color(0xFF2C2D31)
+    if (weight == 0L) return DarkBrand.surface
     val hsv = FloatArray(3)
     android.graphics.Color.RGBToHSV((r / weight).toInt(), (g / weight).toInt(), (b / weight).toInt(), hsv)
     hsv[1] = (hsv[1] * 1.3f).coerceIn(0.30f, 0.80f)
@@ -210,10 +212,10 @@ fun TvCard(
                             .padding(8.dp)
                             .size(21.dp)
                             .clip(CircleShape)
-                            .background(Color.Black.copy(alpha = 0.55f)),
+                            .background(ArtScrim.copy(alpha = 0.80f)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        TvMiniEqualizer(isPlaying = true, barColor = Color.White, maxHeight = 9.dp)
+                        TvMiniEqualizer(isPlaying = true, barColor = BrandPalette.Cream, maxHeight = 9.dp)
                     }
                 }
             }
@@ -228,7 +230,7 @@ fun TvCard(
                 Text(
                     text = title,
                     style = TvType.CardTitle.copy(fontWeight = FontWeight.W600),
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
@@ -237,7 +239,7 @@ fun TvCard(
                     Text(
                         text = subtitle,
                         style = TvType.Caption,
-                        color = Color.White.copy(alpha = 0.74f),
+                        color = BrandPalette.Cream.copy(alpha = 0.74f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,
@@ -282,7 +284,7 @@ fun TvButton(
             .tvPlatter(
                 interaction,
                 resting = when {
-                    !enabled -> Color.White.copy(alpha = 0.05f)
+                    !enabled -> BrandPalette.Cream.copy(alpha = 0.05f)
                     isPrimary -> TvGlass.FillStrong
                     else -> TvGlass.Fill
                 },
@@ -317,7 +319,7 @@ fun TvErrorState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(text = "Couldn't Load", style = TvType.Title.copy(fontSize = 19.sp), color = TvGlass.TextPrimary)
+        Text(text = "Couldn't load", style = TvType.Title.copy(fontSize = 19.sp), color = TvGlass.TextPrimary)
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = message,
@@ -327,7 +329,7 @@ fun TvErrorState(
             modifier = Modifier.widthIn(max = 416.dp),
         )
         Spacer(modifier = Modifier.height(19.dp))
-        TvButton(text = "Try Again", onClick = onRetry)
+        TvButton(text = "Try again", onClick = onRetry)
     }
 }
 
@@ -405,7 +407,7 @@ fun TvDialog(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer { alpha = progress }
-                .background(Color(0xF2111113)),
+                .background(TvGlass.Sheet),
             contentAlignment = Alignment.Center,
         ) {
             Column(

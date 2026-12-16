@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -160,7 +161,7 @@ internal fun GlowingAvatar(
                 modifier = Modifier
                     .size(size)
                     .clip(CircleShape)
-                    .border(2.dp, Color.White.copy(alpha = 0.12f), CircleShape),
+                    .border(2.dp, BrandPalette.Cream.copy(alpha = 0.12f), CircleShape),
             )
         } else {
             Box(
@@ -168,7 +169,7 @@ internal fun GlowingAvatar(
                     .size(size)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .border(2.dp, Color.White.copy(alpha = 0.12f), CircleShape),
+                    .border(2.dp, BrandPalette.Cream.copy(alpha = 0.12f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(

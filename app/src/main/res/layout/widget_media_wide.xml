@@ -44,10 +44,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:fontFamily="@font/sf_pro_display_semibold"
+                android:fontFamily="@font/figtree_semibold"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:textColor="#FFFFFFFF"
+                android:textColor="#FFF4E9D0"
                 android:textSize="14sp" />
 
             <TextView
@@ -56,10 +56,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
-                android:fontFamily="@font/sf_pro_display_regular"
+                android:fontFamily="@font/figtree_regular"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:textColor="#B3FFFFFF"
+                android:textColor="#B3F4E9D0"
                 android:textSize="12sp" />
         </LinearLayout>
 

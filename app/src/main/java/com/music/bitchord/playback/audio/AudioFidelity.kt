@@ -98,7 +98,7 @@ object AudioFidelity {
     fun assess(inputs: Inputs): Assessment {
         if (inputs.usbOpening) {
             return Assessment(
-                score = 100, grade = "Checking Output", activeEffects = emptyList(),
+                score = 100, grade = "Checking output", activeEffects = emptyList(),
                 effectsAvailable = inputs.dspAvailable, effectsBypassed = inputs.dspBypassed,
                 deductions = emptyList(), bitPerfectVerified = false,
                 verification = Verification.UNVERIFIED, verificationDetail = "Checking output…",
@@ -211,21 +211,21 @@ object AudioFidelity {
             else -> inputs.transportDescription
         }
         val outputLabel = when {
-            btOnlyModification -> "Bluetooth Wireless"
+            btOnlyModification -> "Bluetooth wireless"
             deductions.isNotEmpty() -> "Modified"
             verified -> verifiedPathLabel
             // Matches the Now Playing line: direct only on a transport of ReChord's own.
             inputs.routeKind == AudioRouting.Kind.USB ->
                 if (inputs.verifiedTransportActive) LABEL_DIRECT_USB else LABEL_USB_AUDIO
-            inputs.directPlaybackActual -> "Direct Output"
-            pcmPreserved && inputs.routeKind == AudioRouting.Kind.WIRED -> "High-Precision Wired"
-            pcmPreserved && inputs.routeKind == AudioRouting.Kind.HDMI -> "High-Precision HDMI"
-            else -> "Standard Output"
+            inputs.directPlaybackActual -> "Direct output"
+            pcmPreserved && inputs.routeKind == AudioRouting.Kind.WIRED -> "High-precision wired"
+            pcmPreserved && inputs.routeKind == AudioRouting.Kind.HDMI -> "High-precision HDMI"
+            else -> "Standard output"
         }
         val grade = when {
             verified -> "Bit-Perfect"
             pcmPreserved -> GRADE_ORIGINAL
-            score == 100 -> "Checking Output"
+            score == 100 -> "Checking output"
             else -> gradeOf(score)
         }
         return Assessment(

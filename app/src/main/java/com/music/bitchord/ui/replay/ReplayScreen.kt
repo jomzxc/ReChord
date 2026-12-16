@@ -1,5 +1,9 @@
 package com.music.bitchord.ui.replay
 
+import com.music.bitchord.ui.theme.brand
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.LightBrand
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -27,7 +31,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material3.Icon
@@ -67,7 +71,6 @@ import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.icons.BitChordIcons
 import com.music.bitchord.ui.player.MeshGradientBackground
 import com.music.bitchord.ui.player.rememberArtworkColors
-import com.music.bitchord.ui.theme.AccentRed
 
 /** Whether the Replay page is being shown in dark mode (vs light). */
 @Composable
@@ -156,20 +159,20 @@ fun ReplayScreen(
                 .background(
                     Brush.verticalGradient(
                         if (dark) listOf(
-                            Color.Black.copy(alpha = 0.30f),
-                            Color.Black.copy(alpha = 0.72f),
-                            Color.Black.copy(alpha = 0.88f),
+                            ArtScrim.copy(alpha = 0.30f),
+                            ArtScrim.copy(alpha = 0.72f),
+                            ArtScrim.copy(alpha = 0.88f),
                         ) else listOf(
-                            Color.White.copy(alpha = 0.25f),
-                            Color.White.copy(alpha = 0.65f),
-                            Color.White.copy(alpha = 0.82f),
+                            LightBrand.bg.copy(alpha = 0.25f),
+                            LightBrand.bg.copy(alpha = 0.65f),
+                            LightBrand.bg.copy(alpha = 0.82f),
                         ),
                     ),
                 ),
         )
 
-        val textColor = if (dark) Color.White else Color.Black
-        val textVariant = if (dark) Color.White.copy(alpha = 0.55f) else Color.Black.copy(alpha = 0.55f)
+        val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
+        val textVariant = if (dark) BrandPalette.Cream.copy(alpha = 0.55f) else BrandPalette.Teal.copy(alpha = 0.55f)
 
         LazyColumn(
             state = listState,
@@ -181,7 +184,7 @@ fun ReplayScreen(
             when {
                 state.loading && summary == null -> item("loading") {
                     Box(Modifier.fillMaxWidth().padding(64.dp), Alignment.Center) {
-                        CircularProgressIndicator(color = textColor.copy(alpha = 0.6f))
+                        ReelLoader(color = textColor.copy(alpha = 0.6f))
                     }
                 }
                 summary == null || summary.isEmpty -> item("empty") { EmptyReplay(state.period, dark) }
@@ -269,7 +272,7 @@ fun ReplayScreen(
 @Composable
 private fun Heading(state: ReplayState, onPeriodChange: (ReplayPeriod) -> Unit, dark: Boolean) {
     val context = LocalContext.current
-    val textColor = if (dark) Color.White else Color.Black
+    val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
     Column(Modifier.padding(horizontal = PAGE_GUTTER + 4.dp)) {
         Spacer(Modifier.height(48.dp))
         Text(
@@ -300,7 +303,7 @@ private fun Heading(state: ReplayState, onPeriodChange: (ReplayPeriod) -> Unit, 
 @Composable
 private fun PeriodPicker(selected: ReplayPeriod, onSelect: (ReplayPeriod) -> Unit, dark: Boolean) {
     val context = LocalContext.current
-    val textColor = if (dark) Color.White else Color.Black
+    val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
     // Four equal shares of the full width, each held to one line. Sized to
     // their labels instead, the chips ran past the edge on a narrow phone and
     // the last was squeezed into whatever was left, one letter to a line.
@@ -323,7 +326,7 @@ private fun PeriodPicker(selected: ReplayPeriod, onSelect: (ReplayPeriod) -> Uni
                 text = period.localizedTab(context),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.W700,
-                color = if (active) if (dark) Color.Black else Color.White else textColor.copy(alpha = 0.75f),
+                color = if (active) if (dark) BrandPalette.Teal else BrandPalette.Cream else textColor.copy(alpha = 0.75f),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -407,7 +410,7 @@ private fun replayChartIndex(summary: ReplaySummary, page: ReplayStoryPage): Int
  */
 @Composable
 private fun ReplayActionRow(icon: ImageVector, label: String, dark: Boolean, onClick: () -> Unit) {
-    val textColor = if (dark) Color.White else Color.Black
+    val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
     Row(
         Modifier
             .padding(horizontal = PAGE_GUTTER + 4.dp, vertical = 18.dp)
@@ -461,7 +464,7 @@ private fun LazyListScope.chart(
 
 @Composable
 private fun SectionTitle(text: String, dark: Boolean) {
-    val textColor = if (dark) Color.White else Color.Black
+    val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
     Text(
         text = text,
         style = MaterialTheme.typography.headlineMedium,
@@ -478,8 +481,8 @@ private fun SectionTitle(text: String, dark: Boolean) {
 
 @Composable
 private fun ReplayChartRow(row: ReplayRow, circular: Boolean, dark: Boolean, onClick: () -> Unit) {
-    val textColor = if (dark) Color.White else Color.Black
-    val textVariant = if (dark) Color.White.copy(alpha = 0.55f) else Color.Black.copy(alpha = 0.55f)
+    val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
+    val textVariant = if (dark) BrandPalette.Cream.copy(alpha = 0.55f) else BrandPalette.Teal.copy(alpha = 0.55f)
     val shape = if (circular) CircleShape else RoundedCornerShape(6.dp)
     Row(
         Modifier
@@ -488,7 +491,7 @@ private fun ReplayChartRow(row: ReplayRow, circular: Boolean, dark: Boolean, onC
             .padding(horizontal = PAGE_GUTTER + 4.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RankBadge(row.rank, AccentRed)
+        RankBadge(row.rank, MaterialTheme.brand.accentStrong)
         if (row.artworkUrl != null) {
             AsyncImage(
                 model = row.artworkUrl.artworkAt(ROW_ART_PX),
@@ -561,7 +564,7 @@ private fun Habits(summary: ReplaySummary, dark: Boolean) {
 
 @Composable
 private fun SectionTitleInline(text: String, dark: Boolean) {
-    val textColor = if (dark) Color.White else Color.Black
+    val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
     Text(
         text = text,
         style = MaterialTheme.typography.headlineMedium,
@@ -573,7 +576,7 @@ private fun SectionTitleInline(text: String, dark: Boolean) {
 
 @Composable
 private fun StatTile(label: String, value: String, dark: Boolean, modifier: Modifier = Modifier) {
-    val textColor = if (dark) Color.White else Color.Black
+    val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
     Column(
         modifier
             .clip(RoundedCornerShape(14.dp))
@@ -598,7 +601,7 @@ private fun StatTile(label: String, value: String, dark: Boolean, modifier: Modi
 
 @Composable
 private fun Note(text: String, dark: Boolean, modifier: Modifier = Modifier) {
-    val textColor = if (dark) Color.White else Color.Black
+    val textColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
@@ -609,8 +612,8 @@ private fun Note(text: String, dark: Boolean, modifier: Modifier = Modifier) {
 
 @Composable
 private fun EmptyReplay(period: ReplayPeriod, dark: Boolean) {
-    val emptyColor = if (dark) Color.White else Color.Black
-    val emptyVariant = if (dark) Color.White.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.4f)
+    val emptyColor = if (dark) BrandPalette.Cream else BrandPalette.Teal
+    val emptyVariant = if (dark) BrandPalette.Cream.copy(alpha = 0.4f) else BrandPalette.Teal.copy(alpha = 0.4f)
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 36.dp, vertical = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -36,11 +37,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -48,7 +47,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -60,8 +58,6 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.delay
-import java.util.Locale
-import kotlin.math.roundToInt
 
 /**
  * Where the music is coming out, and how loud.
@@ -191,7 +187,7 @@ fun AudioOutputOptionRow(
             .fillMaxWidth()
             .alpha(if (enabled) 1f else 0.38f)
             .clip(ROW_SHAPE)
-            .background(Color.White.copy(alpha = if (active) 0.10f else 0.05f))
+            .background(BrandPalette.Cream.copy(alpha = if (active) 0.10f else 0.05f))
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -207,13 +203,13 @@ fun AudioOutputOptionRow(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = if (active) 0.16f else 0.08f)),
+                .background(BrandPalette.Cream.copy(alpha = if (active) 0.16f else 0.08f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = if (active) 1f else 0.7f),
+                tint = BrandPalette.Cream.copy(alpha = if (active) 1f else 0.7f),
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -224,7 +220,7 @@ fun AudioOutputOptionRow(
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                 ),
-                color = Color.White.copy(alpha = if (active) 1f else 0.85f),
+                color = BrandPalette.Cream.copy(alpha = if (active) 1f else 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -232,7 +228,7 @@ fun AudioOutputOptionRow(
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BrandPalette.Cream.copy(alpha = 0.55f),
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -243,7 +239,7 @@ fun AudioOutputOptionRow(
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.35f),
+                tint = BrandPalette.Cream.copy(alpha = 0.35f),
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -264,7 +260,7 @@ private fun CastRow(cast: CastUi, enabled: Boolean = true, onClick: () -> Unit) 
             .fillMaxWidth()
             .alpha(if (enabled) 1f else 0.38f)
             .clip(ROW_SHAPE)
-            .background(Color.White.copy(alpha = if (casting) 0.10f else 0.05f))
+            .background(BrandPalette.Cream.copy(alpha = if (casting) 0.10f else 0.05f))
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -280,13 +276,13 @@ private fun CastRow(cast: CastUi, enabled: Boolean = true, onClick: () -> Unit) 
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = if (casting) 0.16f else 0.08f)),
+                .background(BrandPalette.Cream.copy(alpha = if (casting) 0.16f else 0.08f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = if (casting) Icons.Rounded.CastConnected else Icons.Rounded.Cast,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = if (casting) 1f else 0.7f),
+                tint = BrandPalette.Cream.copy(alpha = if (casting) 1f else 0.7f),
                 modifier = Modifier.size(21.dp),
             )
         }
@@ -297,7 +293,7 @@ private fun CastRow(cast: CastUi, enabled: Boolean = true, onClick: () -> Unit) 
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = if (casting) FontWeight.SemiBold else FontWeight.Normal,
                 ),
-                color = Color.White.copy(alpha = if (casting) 1f else 0.85f),
+                color = BrandPalette.Cream.copy(alpha = if (casting) 1f else 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -311,7 +307,7 @@ private fun CastRow(cast: CastUi, enabled: Boolean = true, onClick: () -> Unit) 
                     },
                 ),
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BrandPalette.Cream.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -319,7 +315,7 @@ private fun CastRow(cast: CastUi, enabled: Boolean = true, onClick: () -> Unit) 
         Icon(
             imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.35f),
+            tint = BrandPalette.Cream.copy(alpha = 0.35f),
             modifier = Modifier.size(20.dp),
         )
     }
@@ -338,7 +334,7 @@ private fun WatchRow(watch: WatchOutputUi, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(ROW_SHAPE)
-            .background(Color.White.copy(alpha = if (active) 0.10f else 0.05f))
+            .background(BrandPalette.Cream.copy(alpha = if (active) 0.10f else 0.05f))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -354,13 +350,13 @@ private fun WatchRow(watch: WatchOutputUi, onClick: () -> Unit) {
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = if (active) 0.16f else 0.08f)),
+                .background(BrandPalette.Cream.copy(alpha = if (active) 0.16f else 0.08f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Rounded.Watch,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = if (active) 1f else 0.7f),
+                tint = BrandPalette.Cream.copy(alpha = if (active) 1f else 0.7f),
                 modifier = Modifier.size(21.dp),
             )
         }
@@ -371,7 +367,7 @@ private fun WatchRow(watch: WatchOutputUi, onClick: () -> Unit) {
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                 ),
-                color = Color.White.copy(alpha = if (active) 1f else 0.85f),
+                color = BrandPalette.Cream.copy(alpha = if (active) 1f else 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -379,7 +375,7 @@ private fun WatchRow(watch: WatchOutputUi, onClick: () -> Unit) {
             Text(
                 text = stringResource(if (active) Res.string.audio_output_playing else Res.string.watch_output_subtitle),
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BrandPalette.Cream.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -388,7 +384,7 @@ private fun WatchRow(watch: WatchOutputUi, onClick: () -> Unit) {
             Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = Color.White,
+                tint = BrandPalette.Cream,
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -411,7 +407,7 @@ private fun OutputRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(ROW_SHAPE)
-            .background(Color.White.copy(alpha = if (active) 0.10f else 0.05f))
+            .background(BrandPalette.Cream.copy(alpha = if (active) 0.10f else 0.05f))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -427,13 +423,13 @@ private fun OutputRow(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = if (active) 0.16f else 0.08f)),
+                .background(BrandPalette.Cream.copy(alpha = if (active) 0.16f else 0.08f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = iconFor(device),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = if (active) 1f else 0.7f),
+                tint = BrandPalette.Cream.copy(alpha = if (active) 1f else 0.7f),
                 modifier = Modifier.size(21.dp),
             )
         }
@@ -444,7 +440,7 @@ private fun OutputRow(
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                 ),
-                color = Color.White.copy(alpha = if (active) 1f else 0.85f),
+                color = BrandPalette.Cream.copy(alpha = if (active) 1f else 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -453,7 +449,7 @@ private fun OutputRow(
                 Text(
                     text = stringResource(Res.string.audio_output_playing),
                     style = MaterialTheme.typography.labelMedium,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BrandPalette.Cream.copy(alpha = 0.55f),
                 )
             }
         }
@@ -461,7 +457,7 @@ private fun OutputRow(
             Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = Color.White,
+                tint = BrandPalette.Cream,
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -518,14 +514,14 @@ private fun VolumeRow(routeKey: Any) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(ROW_SHAPE)
-            .background(Color.White.copy(alpha = 0.05f))
+            .background(BrandPalette.Cream.copy(alpha = 0.05f))
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = if (level > 0f) Icons.AutoMirrored.Rounded.VolumeUp else Icons.AutoMirrored.Rounded.VolumeOff,
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.6f),
+            tint = BrandPalette.Cream.copy(alpha = 0.6f),
             modifier = Modifier.size(20.dp),
         )
         Spacer(Modifier.width(12.dp))

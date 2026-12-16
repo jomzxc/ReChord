@@ -1,10 +1,11 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import android.content.Intent
 import android.graphics.Bitmap
 import androidx.annotation.StringRes
 import androidx.compose.ui.draw.blur
-import com.music.bitchord.data.canvas.CanvasArtwork
 import com.music.bitchord.data.canvas.CanvasRepository
 import com.music.bitchord.data.canvas.CanvasSource
 import com.music.bitchord.ui.screens.SegmentedControl
@@ -25,7 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
@@ -188,7 +188,7 @@ internal fun AndroidLyricsShareSheet(
             Text(
                 text = stringResource(R.string.lyrics_share_description),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.7f),
+                color = BrandPalette.Cream.copy(alpha = 0.7f),
                 textAlign = TextAlign.Start,
                 modifier = Modifier.fillMaxWidth().padding(start = 4.dp),
             )
@@ -237,13 +237,12 @@ internal fun AndroidLyricsShareSheet(
             if (bitmap == null) {
                 Box(
                     modifier = preview
-                        .background(Color.White.copy(alpha = 0.06f)),
+                        .background(BrandPalette.Cream.copy(alpha = 0.06f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(
+                    ReelLoader(
                         modifier = Modifier.size(26.dp),
-                        strokeWidth = 2.5.dp,
-                        color = Color.White.copy(alpha = 0.75f),
+                        color = BrandPalette.Cream.copy(alpha = 0.75f),
                     )
                 }
             } else if (clip != null) {
@@ -256,7 +255,7 @@ internal fun AndroidLyricsShareSheet(
                         modifier = Modifier.matchParentSize().blur(PREVIEW_BLUR),
                     )
                     // As dark as the export's: about the player's own backdrop.
-                    Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = CLIP_SCRIM)))
+                    Box(Modifier.matchParentSize().background(ArtScrim.copy(alpha = CLIP_SCRIM)))
                     CardPreview(painter, bitmap, timeline.takeIf { isVideo }, Modifier.matchParentSize())
                     if (exporting) ExportSpinner()
                 }
@@ -300,7 +299,7 @@ internal fun AndroidLyricsShareSheet(
                 Text(
                     text = stringResource(R.string.lyrics_share_show_logo),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     modifier = Modifier.weight(1f),
                 )
                 // The row is the toggle; the switch only shows its state.
@@ -419,13 +418,12 @@ private fun ExportSpinner() {
         modifier = Modifier
             .size(52.dp)
             .clip(RoundedCornerShape(26.dp))
-            .background(Color.Black.copy(alpha = 0.35f)),
+            .background(ArtScrim.copy(alpha = 0.35f)),
         contentAlignment = Alignment.Center,
     ) {
-        CircularProgressIndicator(
+        ReelLoader(
             modifier = Modifier.size(26.dp),
-            strokeWidth = 2.5.dp,
-            color = Color.White.copy(alpha = 0.85f),
+            color = BrandPalette.Cream.copy(alpha = 0.85f),
         )
     }
 }
@@ -483,5 +481,5 @@ private const val CLIP_SCRIM = 0.4f
 private val PREVIEW_BLUR = 10.dp
 
 /** One fill for the sheet's plain controls: the story button, Save and the logo row. */
-private val PlainFill = Color.White.copy(alpha = 0.10f)
+private val PlainFill = BrandPalette.Cream.copy(alpha = 0.10f)
 private const val LYRICS_FILE_PREFIX = "rechord-lyrics"

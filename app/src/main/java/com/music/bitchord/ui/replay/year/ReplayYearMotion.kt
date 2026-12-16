@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.replay.year
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -220,7 +221,7 @@ fun KineticText(
     style: TextStyle,
     modifier: Modifier = Modifier,
     stagger: Long = 55,
-    color: Color = Color.White,
+    color: Color = BrandPalette.Cream,
     center: Boolean = false,
 ) {
     val clock = LocalSlideClock.current
@@ -265,7 +266,7 @@ fun CountUp(
     duration: Long,
     style: TextStyle,
     modifier: Modifier = Modifier,
-    color: Color = Color.White,
+    color: Color = BrandPalette.Cream,
     format: (Long) -> String,
 ) {
     val clock = LocalSlideClock.current

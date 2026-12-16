@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.brand
+import androidx.compose.material3.FilterChipDefaults
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -136,9 +138,17 @@ private fun <T> Chips(
             selected = option == selected,
             onClick = { onSelect(option) },
             label = { Text(stringResource(label(option))) },
+            colors = brandChipColors(),
         )
     }
 }
+
+/** A chosen chip is filled in the inverse colour, as the segmented control's pill is. */
+@Composable
+internal fun brandChipColors() = FilterChipDefaults.filterChipColors(
+    selectedContainerColor = MaterialTheme.brand.inverse,
+    selectedLabelColor = MaterialTheme.brand.onInverse,
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

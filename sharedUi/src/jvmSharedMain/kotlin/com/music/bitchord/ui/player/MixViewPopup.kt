@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.DarkBrand
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.scaleOut
@@ -8,19 +11,14 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,13 +29,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,7 +42,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -66,14 +61,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -104,8 +95,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 private val PopupShape = RoundedCornerShape(24.dp)
-private val ScrimColor = Color.Black.copy(alpha = 0.6f)
-private val PopupColor = Color(0xFF0D0D0D)
+private val ScrimColor = ArtScrim.copy(alpha = 0.6f)
+private val PopupColor = DarkBrand.surfaceSunken
 private val PopupMaxWidth = 480.dp
 
 /** The decks' geometry: the whole well, each deck, and the gap between them. */
@@ -115,20 +106,20 @@ private val DeckTop = 16.dp
 private val DeckBottomInset = 34.dp
 
 /** The DJ deck palette: lows, mids, highs, the transition frame and the faders. */
-private val LowColor = Color(0xFF2E45E6)
-private val MidColor = Color(0xFFE08B35)
-private val HighColor = Color(0xFFF1DDC4)
+private val LowColor = DarkBrand.border
+private val MidColor = BrandPalette.Butter
+private val HighColor = BrandPalette.Cream
 
 /** One deck's waveform layers, lows outermost. */
 private class WaveColors(val low: Color, val mid: Color, val high: Color)
 
 /** The reference palette, until a cover's own colours are in. */
 private val DefaultWaveColors = WaveColors(LowColor, MidColor, HighColor)
-private val FrameColor = Color(0xFF3A9BDC)
-private val FaderColor = Color(0xFFF2C230)
-private val PanelColor = Color(0xFF1E1E1E)
-private val ChipColor = Color(0xFF2A2A2A)
-private val SecondaryText = Color.White.copy(alpha = 0.55f)
+private val FrameColor = BrandPalette.Mint
+private val FaderColor = BrandPalette.Butter
+private val PanelColor = DarkBrand.bg
+private val ChipColor = DarkBrand.surface
+private val SecondaryText = BrandPalette.Cream.copy(alpha = 0.55f)
 
 /**
  * Where the blend sits across the deck's width. Matches the controller's
@@ -285,8 +276,8 @@ private fun rememberSkeletonSweep(active: Boolean): State<Float> {
 private const val SKELETON_SWEEP_MS = 1400
 
 /** The skeletons' grey on the dark card, and the highlight that sweeps across it. */
-private val SkeletonBase = Color.White.copy(alpha = 0.08f)
-private val SkeletonHighlight = Color.White.copy(alpha = 0.18f)
+private val SkeletonBase = BrandPalette.Cream.copy(alpha = 0.08f)
+private val SkeletonHighlight = BrandPalette.Cream.copy(alpha = 0.18f)
 
 /** The highlight band across [width] at [sweep]: used by waveform skeleton drawing. */
 private fun skeletonBrush(width: Float, sweep: Float): Brush {
@@ -342,7 +333,7 @@ private fun DeckHeader(deck: MixDeck, sweep: State<Float>, modifier: Modifier = 
                 modifier = Modifier
                     .size(46.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(BrandPalette.Cream.copy(alpha = 0.08f)),
             )
         }
         Spacer(Modifier.width(12.dp))
@@ -354,7 +345,7 @@ private fun DeckHeader(deck: MixDeck, sweep: State<Float>, modifier: Modifier = 
             } else {
                 Text(
                     text = deck.title,
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -402,7 +393,7 @@ private fun DeckNumbers(deck: MixDeck) {
         if (deck.bpm > 0) {
             Text(
                 text = stringResource(Res.string.mix_view_bpm, deck.bpm.roundToInt()),
-                color = Color.White,
+                color = BrandPalette.Cream,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
             )
@@ -412,7 +403,7 @@ private fun DeckNumbers(deck: MixDeck) {
             camelotOf(deck.key)?.let { camelot ->
                 Text(
                     text = camelot.code,
-                    color = Color(0xFF151515),
+                    color = DarkBrand.surfaceSunken,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
@@ -465,7 +456,7 @@ private fun MixDecks(view: MixTransitionView, progress: State<Float>, live: Bool
             if (live) {
                 val x = size.width * (BoxStart + (BoxEnd - BoxStart) * progress.value.coerceIn(0f, 1f))
                 drawLine(
-                    color = Color.White.copy(alpha = 0.9f),
+                    color = BrandPalette.Cream.copy(alpha = 0.9f),
                     start = Offset(x, topDeck - 6.dp.toPx()),
                     end = Offset(x, bottomDeck + deckHeight + 6.dp.toPx()),
                     strokeWidth = 1.5.dp.toPx(),
@@ -493,7 +484,7 @@ private fun MixDecks(view: MixTransitionView, progress: State<Float>, live: Bool
                         bars == 1 -> stringResource(Res.string.mix_view_one_bar)
                         else -> stringResource(Res.string.mix_view_bars, bars)
                     },
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                 )
@@ -532,7 +523,7 @@ private fun DrawScope.drawDeck(
         view.beatMarks.forEachIndexed { index, mark ->
             val x = boxLeft + boxWidth * mark
             drawLine(
-                color = Color.White.copy(alpha = if (index % 4 == 0) 0.14f else 0.06f),
+                color = BrandPalette.Cream.copy(alpha = if (index % 4 == 0) 0.14f else 0.06f),
                 start = Offset(x, top),
                 end = Offset(x, floor),
                 strokeWidth = 1.dp.toPx(),
@@ -663,7 +654,7 @@ private fun waveColorsOf(colors: List<Color>): WaveColors {
     val vivid = hsv.maxBy { it[1] * (0.4f + it[2]) }
     // A sleeve with no real colour in it: draw it in greys rather than tint them.
     if (vivid[1] < GREY_SATURATION) {
-        return WaveColors(Color(0xFF7D7D86), Color(0xFFB9B9C2), Color(0xFFF2F2F5))
+        return WaveColors(DarkBrand.border, DarkBrand.textMuted, BrandPalette.Cream)
     }
     val contrast = hsv
         .filter { it !== vivid && it[1] >= GREY_SATURATION }

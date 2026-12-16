@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -107,14 +108,14 @@ fun ThinSlider(
 ) {
     // In the player the defaults follow the current sleeve; outside it the
     // composition local is white, preserving the original generic slider.
-    val activeTint = activeColor ?: LocalPlayerAccent.current.copy(alpha = 0.92f)
-    val inactiveTint = inactiveColor ?: LocalPlayerAccent.current.copy(alpha = 0.26f)
-    val markerTint = markerColor ?: LocalPlayerAccent.current.copy(alpha = 0.5f)
+    val activeTint = activeColor ?: PlayerInk.copy(alpha = 0.92f)
+    val inactiveTint = inactiveColor ?: PlayerInk.copy(alpha = 0.26f)
+    val markerTint = markerColor ?: PlayerInk.copy(alpha = 0.5f)
     var dragging by remember { mutableStateOf(false) }
     val height by animateDpAsState(
         targetValue = if (dragging) activeHeight else idleHeight,
         animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
+            dampingRatio = 1f,
             stiffness = Spring.StiffnessMediumLow,
         ),
         label = "sliderHeight",
@@ -282,7 +283,7 @@ fun ThinSlider(
             exit = fadeOut(tween(durationMillis = MORPH_MS, easing = FastOutSlowInEasing)),
         ) {
             // Outside the dodge, so in plain white rather than its grey ink.
-            MixSheen(height = height, color = if (vibrant) Color.White.copy(alpha = 0.92f) else activeTint)
+            MixSheen(height = height, color = if (vibrant) BrandPalette.Cream.copy(alpha = 0.92f) else activeTint)
         }
     }
 }

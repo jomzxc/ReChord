@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.DarkBrand
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -31,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -198,7 +198,7 @@ internal fun QueueSwipeRow(
     }
 
     val action = actionAt(offset)
-    val tint = if (action == QueueSwipeAction.REMOVE) Color(0xFFE35B67) else MaterialTheme.colorScheme.primary
+    val tint = if (action == QueueSwipeAction.REMOVE) DarkBrand.error else MaterialTheme.colorScheme.primary
     Box(
         modifier = modifier
             .fillMaxWidth()

@@ -9,9 +9,7 @@
 
 package com.music.bitchord.ui.components
 
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -33,7 +31,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -62,7 +60,6 @@ import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBarDefaults
 import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBarScrollConnection
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
-import com.music.bitchord.playback.MusicOnlyPlayback
 import com.music.bitchord.ui.player.PlayerDock
 import com.music.bitchord.ui.player.rememberPlayerSkipMotion
 import com.music.bitchord.ui.player.PlayerPlayPauseGlyph
@@ -460,9 +457,8 @@ private fun GlassNowPlaying(
             }
             if (isLoading) {
                 Box(Modifier.size(glyphSlot), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(
+                    ReelLoader(
                         color = contentColor,
-                        strokeWidth = 2.dp,
                         modifier = Modifier.size(if (isInline) 18.dp else 20.dp),
                     )
                 }
@@ -524,21 +520,14 @@ private val INLINE_SPACING = 14.dp
 private val INLINE_LIFT = 7.dp
 
 /**
- * The accessory's type, measured off Apple's, collapsed and expanded alike:
- * 13pt over 12pt, set looser than the scale's 16 and 14 as SF Pro Text spaces
- * these sizes — the title less so than measured, tuned by eye on device: in
- * Semibold +0.4 read loose and the cut's own spacing tight.
+ * The accessory's type, collapsed and expanded alike: the guide's smallest size,
+ * the title told apart by its weight.
  */
 private val ACCESSORY_TITLE_SIZE = 13.sp
 
-/**
- * W700, which in this app's family draws the Semibold cut (see SFProDisplay):
- * Apple's accessory sets its title in Semibold, and the scale's W600 — the
- * Medium cut — read thin at 13sp.
- */
 private val ACCESSORY_TITLE_WEIGHT = FontWeight.W700
 private val ACCESSORY_TITLE_TRACKING = 0.15.sp
-private val ACCESSORY_ARTIST_SIZE = 12.sp
+private val ACCESSORY_ARTIST_SIZE = 13.sp
 private val ACCESSORY_ARTIST_TRACKING = 0.35.sp
 
 /** The accessory's artwork, about Apple's 30pt at both densities, and its corner. */

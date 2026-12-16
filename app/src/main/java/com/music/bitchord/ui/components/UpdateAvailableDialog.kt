@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -52,7 +53,7 @@ internal val ACTION_HEIGHT = 44.dp
  * blurring the wallpaper *behind* it too leaves nothing for the card to be
  * frosted against, which is what made this read as a grey box before.
  */
-internal val SCRIM_COLOR = Color.Black.copy(alpha = 0.28f)
+internal val SCRIM_COLOR = ArtScrim.copy(alpha = 0.28f)
 
 private val DOWNLOAD_ROW_HEIGHT = 4.dp
 
@@ -195,7 +196,7 @@ fun UpdateAvailableDialog(
                     Text(
                         text = (state as AppUpdateChecker.DownloadState.Failed).message,
                         modifier = Modifier.padding(top = 6.dp),
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
                         color = MaterialTheme.colorScheme.error,
                         textAlign = TextAlign.Center,
                     )
@@ -213,7 +214,7 @@ fun UpdateAvailableDialog(
                             .fillMaxWidth()
                             .padding(top = 12.dp),
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.W600,
                         ),
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),

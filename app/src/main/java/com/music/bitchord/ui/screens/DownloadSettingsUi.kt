@@ -9,6 +9,7 @@
  */
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.brand
 import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
@@ -305,6 +306,7 @@ internal fun DownloadTemplateEditorPage(
                 val token = "{$tag}"
                 FilterChip(
                     selected = token in draft.text,
+                    colors = brandChipColors(),
                     onClick = {
                         val (updated, cursor) = DownloadPathTemplate.insertTagAtCursor(
                             text = draft.text,

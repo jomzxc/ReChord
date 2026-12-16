@@ -1,7 +1,7 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.BrandMotion
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
@@ -39,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -229,7 +230,7 @@ fun FrostedTopBar(
                 AnimatedContent(
                     targetState = trailingTitle,
                     transitionSpec = {
-                        (fadeIn(animationSpec = tween(260)) + slideInHorizontally(animationSpec = tween(260)) { it / 3 }) togetherWith
+                        (fadeIn(animationSpec = tween(BrandMotion.SLOW)) + slideInHorizontally(animationSpec = tween(BrandMotion.SLOW)) { it / 3 }) togetherWith
                             (fadeOut(animationSpec = tween(200)) + slideOutHorizontally(animationSpec = tween(200)) { -it / 3 })
                     },
                     label = "topBarTitleAnimation",
@@ -644,11 +645,9 @@ private fun RefreshPuck(refreshing: Boolean, pullFraction: () -> Float, modifier
         ) {
             val indicatorModifier = Modifier.size(22.dp)
             if (refreshing) {
-                CircularProgressIndicator(
+                ReelLoader(
                     modifier = indicatorModifier,
                     color = MaterialTheme.colorScheme.primary,
-                    strokeWidth = 2.5.dp,
-                    strokeCap = StrokeCap.Round,
                 )
             } else {
                 CircularProgressIndicator(

@@ -5,10 +5,10 @@
   — the same shape the IconButtons in the mini player get for free from Material.
 -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#40FFFFFF">
+    android:color="#40F4E9D0">
     <item android:id="@android:id/mask">
         <shape android:shape="oval">
-            <solid android:color="#FFFFFFFF" />
+            <solid android:color="#FFF4E9D0" />
         </shape>
     </item>
 </ripple>

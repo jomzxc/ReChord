@@ -140,7 +140,7 @@ internal val TAB_ICON_LABEL_GAP = 1.dp
  */
 internal val TAB_ICON_SIZE = 28.dp
 
-/** A tab's label: Apple's 10pt, letter-spaced as SF Pro Text sets it. */
+/** A tab's label: 10sp and loosely spaced, because four labels share the width. */
 @Composable
 internal fun tabLabelStyle(): TextStyle =
     MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.5.sp)
@@ -157,7 +157,7 @@ internal fun tabLabelStyle(): TextStyle =
  * Stiffness 320 puts the whole movement at roughly a third of a second, quick
  * enough that the tap and the arrival feel like one event.
  */
-internal val GlassSpring = spring<Float>(dampingRatio = 0.72f, stiffness = 320f)
+internal val GlassSpring = spring<Float>(dampingRatio = 1f, stiffness = 320f)
 
 /**
  * How far the indicator elongates along its travel, at full stride.

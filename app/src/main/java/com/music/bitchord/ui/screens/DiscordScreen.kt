@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.brand
 import com.music.bitchord.ui.icons.SfIcons
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
@@ -503,9 +504,9 @@ private fun DiscordAccountCard(
                         .clip(CircleShape)
                         .background(
                             when (status) {
-                                DiscordPresenceStatus.IDLE -> MaterialTheme.colorScheme.tertiary
+                                DiscordPresenceStatus.IDLE -> MaterialTheme.brand.warning
                                 DiscordPresenceStatus.DND -> MaterialTheme.colorScheme.error
-                                DiscordPresenceStatus.ONLINE -> MaterialTheme.colorScheme.primary
+                                DiscordPresenceStatus.ONLINE -> MaterialTheme.brand.success
                             },
                         ),
                 )
@@ -605,7 +606,7 @@ private fun RichPresencePreview(
 
     Column(Modifier.fillMaxWidth().padding(16.dp)) {
         Text(
-            text = "$verb $heading".uppercase(Locale.ROOT),
+            text = "$verb $heading",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.W700,
             color = MaterialTheme.colorScheme.onBackground,

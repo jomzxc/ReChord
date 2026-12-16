@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
@@ -59,8 +60,8 @@ fun QrCode(
     content: String,
     modifier: Modifier = Modifier,
     size: Dp = 180.dp,
-    foreground: Color = Color.Black,
-    background: Color = Color.White,
+    foreground: Color = BrandPalette.Teal,
+    background: Color = BrandPalette.Cream,
     quietZone: Dp = 12.dp,
 ) {
     val density = LocalDensity.current

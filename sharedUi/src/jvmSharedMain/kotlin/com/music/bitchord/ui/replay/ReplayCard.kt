@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.replay
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -22,12 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,10 +68,6 @@ import java.util.Locale
  *    is. There is no chip: a contact plate is the one piece of card anatomy
  *    that exists to be *inserted into something*, and on a card that is only
  *    ever looked at it reads as a sticker;
- *  - the **embossing** — a monospaced face, wide tracking, a dark offset shadow
- *    under a pale gradient fill — is how a real card's raised type catches the
- *    light, and it is why those lines read as pressed into the card rather than
- *    printed on it;
  *  - the **logo sits top-right**, opposite what the card is for, so the two
  *    corners of the head each carry one fact and neither is a caption for the
  *    other.
@@ -113,20 +109,9 @@ fun ReplayCreditCard(
             blurRadius = 34.dp,
             animated = false,
         )
-        // Deepened towards the foot, where the embossed lines are: the mesh is
-        // built to be bright and those lines are pale, and without this the
-        // cardholder name lands on whichever blob happened to drift under it.
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0.0f to Color.Black.copy(alpha = 0.18f),
-                        0.55f to Color.Black.copy(alpha = 0.30f),
-                        1.0f to Color.Black.copy(alpha = 0.55f),
-                    ),
-                ),
-        )
+        // A nearly solid teal layer: the artwork still tints the card, and cream
+        // text reads anywhere on it.
+        Box(Modifier.fillMaxSize().background(ArtScrim.copy(alpha = 0.8f)))
 
         Column(Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 16.dp)) {
             // The two things a card says about itself, at the two corners a card
@@ -136,20 +121,18 @@ fun ReplayCreditCard(
             // a card and an advert.
             Row(verticalAlignment = Alignment.Top) {
                 Text(
-                    text = stringResource(Res.string.your_listening_experience).uppercase(Locale.getDefault()),
+                    text = stringResource(Res.string.your_listening_experience),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.W700,
-                    letterSpacing = 1.4.sp,
-                    lineHeight = 13.sp,
-                    color = Color.White.copy(alpha = 0.72f),
+                    color = BrandPalette.Cream.copy(alpha = 0.72f),
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(10.dp))
                 Icon(
                     painter = painterResource(Res.drawable.ic_logo),
                     contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(width = 34.dp, height = 22.dp),
+                    tint = BrandPalette.Cream,
+                    modifier = Modifier.size(width = 26.dp, height = 26.dp),
                 )
             }
 
@@ -168,11 +151,10 @@ fun ReplayCreditCard(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = label.uppercase(Locale.ROOT),
+                text = label,
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.W700,
-                letterSpacing = 1.8.sp,
-                color = Color.White.copy(alpha = 0.65f),
+                color = BrandPalette.Cream.copy(alpha = 0.65f),
             )
 
             // Weighted either side rather than pinned to the foot, so the figure
@@ -182,15 +164,14 @@ fun ReplayCreditCard(
             Row(verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
                     Embossed(
-                        text = holder.ifBlank { stringResource(Res.string.default_replay_holder) }
-                            .uppercase(Locale.getDefault()),
+                        text = holder.ifBlank { stringResource(Res.string.default_replay_holder) },
                         size = 13.sp,
                     )
                     if (detail != null) {
                         Text(
                             text = detail,
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color.White.copy(alpha = 0.6f),
+                            color = BrandPalette.Cream.copy(alpha = 0.6f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -200,21 +181,18 @@ fun ReplayCreditCard(
                     Spacer(Modifier.width(10.dp))
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = stringResource(Res.string.member_since).uppercase(Locale.getDefault()),
+                            text = stringResource(Res.string.member_since),
                             style = MaterialTheme.typography.labelSmall,
-                            fontSize = 7.sp,
-                            lineHeight = 8.sp,
-                            letterSpacing = 0.8.sp,
-                            color = Color.White.copy(alpha = 0.55f),
+                            color = BrandPalette.Cream.copy(alpha = 0.55f),
                             // Both lines to the right edge, not just the block.
                             // Column alignment places the text *box*; inside it
                             // the two lines still set from the left, which left
-                            // "MEMBER / SINCE" hanging a few pixels off the date
+                            // "Member / since" hanging a few pixels off the date
                             // under it — the one misalignment on the card that
                             // catches the eye every time.
                             textAlign = TextAlign.End,
                         )
-                        Embossed(text = memberSince, size = 12.sp)
+                        Embossed(text = memberSince, size = 13.sp)
                     }
                 }
             }
@@ -222,27 +200,12 @@ fun ReplayCreditCard(
     }
 }
 
-/**
- * A line pressed into the card rather than printed on it.
- *
- * Monospaced and widely tracked because that is what a card embosser produces —
- * fixed-pitch dies on a fixed-pitch wheel — and it is more of the recognition
- * than the shadow is. The shadow supplies the rest: dark, offset down, under a
- * fill that is brightest at the top edge, which is a raised surface lit from
- * above.
- */
+/** The holder and the date: the card's own two lines. */
 @Composable
 private fun Embossed(text: String, size: TextUnit) {
     Text(
         text = text,
-        style = TextStyle(
-            fontFamily = FontFamily.Monospace,
-            fontWeight = FontWeight.W600,
-            fontSize = size,
-            letterSpacing = 1.6.sp,
-            brush = PolishedInk,
-            shadow = EmbossShadow,
-        ),
+        style = MaterialTheme.typography.titleSmall.copy(fontSize = size, color = BrandPalette.Cream),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -262,7 +225,7 @@ fun RankBadge(rank: Int, accent: Color, modifier: Modifier = Modifier) {
             MaterialTheme.typography.titleMedium
         },
         fontWeight = FontWeight.W800,
-        color = if (rank == 1) accent else Color.White.copy(alpha = 0.45f),
+        color = if (rank == 1) accent else BrandPalette.Cream.copy(alpha = 0.45f),
         modifier = modifier.width(28.dp),
     )
 }
@@ -274,32 +237,28 @@ fun RankBadge(rank: Int, accent: Color, modifier: Modifier = Modifier) {
  */
 @Composable
 fun InitialTile(text: String, size: Dp, shape: Shape) {
-    val hue = (text.hashCode().toFloat() % 360f + 360f) % 360f
-    val color = Color.hsl(hue, 0.55f, 0.45f)
+    val color = if (text.hashCode() % 2 == 0) BrandPalette.Mint else BrandPalette.Butter
     Box(
         Modifier
             .size(size)
             .clip(shape)
-            .background(Brush.linearGradient(listOf(color, color.copy(alpha = 0.55f)))),
+            .background(color),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text.take(1).uppercase(Locale.ROOT),
             style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.W800,
-            color = Color.White,
+            color = BrandPalette.Teal,
         )
     }
 }
 
-/** The fill on every raised line: bright along the top edge, cooler below. */
-private val PolishedInk = Brush.verticalGradient(
-    listOf(Color(0xFFFFFFFF), Color(0xFFF3F4F8), Color(0xFFC9CCD6)),
-)
+/** The fill on every raised line. */
+private val PolishedInk = SolidColor(BrandPalette.Cream)
 
 /** What makes the fill above read as raised rather than merely pale. */
 private val EmbossShadow = Shadow(
-    color = Color(0x99000000),
+    color = ArtScrim.copy(alpha = 0.6f),
     offset = Offset(0f, 2.5f),
     blurRadius = 4f,
 )

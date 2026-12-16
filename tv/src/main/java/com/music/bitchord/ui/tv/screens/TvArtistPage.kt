@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.tv.screens
 
+import com.music.bitchord.ui.theme.ArtScrim
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -21,9 +23,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,7 +59,6 @@ import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.ui.tv.components.ProvideTvComfortScrolling
 import com.music.bitchord.ui.tv.components.TvActivityIndicator
 import com.music.bitchord.ui.tv.components.TvArtwork
-import com.music.bitchord.ui.tv.components.TvButton
 import com.music.bitchord.ui.tv.components.TvChromeScrollEffect
 import com.music.bitchord.ui.tv.components.TvErrorState
 import com.music.bitchord.ui.tv.components.TvLockup
@@ -69,7 +67,6 @@ import com.music.bitchord.ui.tv.components.TvShelf
 import com.music.bitchord.ui.tv.components.TvShelfTitle
 import com.music.bitchord.ui.tv.components.TvSongRow
 import com.music.bitchord.ui.tv.components.tvClick
-import com.music.bitchord.ui.tv.components.tvInitialFocus
 import com.music.bitchord.ui.tv.components.tvLift
 import com.music.bitchord.ui.tv.components.tvPlatter
 import com.music.bitchord.ui.tv.theme.TvDimensions
@@ -164,7 +161,7 @@ internal fun TvArtistContent(
                 if (topRelease != null) {
                     item(key = "latest", contentType = "latest") {
                         Column {
-                            TvShelfTitle(title = "Latest Release")
+                            TvShelfTitle(title = "Latest release")
                             TvLatestRelease(
                                 item = topRelease,
                                 onClick = { openShelfItem(topRelease, { onPlay(listOf(it), 0) }, onNavigateToDetail) },
@@ -183,7 +180,7 @@ internal fun TvArtistContent(
                         val top = remember(songs) { songs.take(MaxTopSongs) }
                         val columns = remember(top) { top.chunked(SongsPerColumn) }
                         Column {
-                            TvShelfTitle(title = "Top Songs")
+                            TvShelfTitle(title = "Top songs")
                             TvRow(
                                 items = columns,
                                 key = { it.first().videoId },
@@ -319,21 +316,20 @@ private fun TvArtistHero(
                 Text(
                     text = name,
                     style = TvType.LargeTitle.copy(fontSize = 39.sp, lineHeight = 44.sp, fontWeight = FontWeight.W800),
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
             if (stats.isNotBlank()) {
                 Spacer(Modifier.height(5.dp))
-                Text(text = stats, style = TvType.Callout, color = Color.White.copy(alpha = 0.72f), maxLines = 1)
+                Text(text = stats, style = TvType.Callout, color = BrandPalette.Cream.copy(alpha = 0.72f), maxLines = 1)
             }
             Spacer(Modifier.height(16.dp))
             TvActionRow(
                 canPlay = canPlay,
                 onPlay = onPlay,
                 onShuffle = onShuffle,
-                playColor = appleArt?.keyColor?.let { Color(it) },
                 subscribed = subscribed,
                 onToggleSubscription = onToggleSubscription,
                 onFocused = onActionsFocused,
@@ -348,7 +344,7 @@ private val HeroFoot = Brush.verticalGradient(
 )
 
 private val HeroSide = Brush.horizontalGradient(
-    0f to Color.Black.copy(alpha = 0.45f),
+    0f to ArtScrim.copy(alpha = 0.75f),
     0.55f to Color.Transparent,
 )
 

@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.tv.auth
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -13,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -36,7 +36,7 @@ fun TvQrCodeView(
         modifier = modifier
             .size(size)
             .clip(RoundedCornerShape(13.dp))
-            .background(Color.White)
+            .background(BrandPalette.Cream)
             .padding(10.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -51,7 +51,7 @@ fun TvQrCodeView(
                             val x = (c + quietZone) * cellSize
                             val y = (r + quietZone) * cellSize
                             drawRect(
-                                color = Color(0xFF08080B),
+                                color = BrandPalette.Teal,
                                 topLeft = Offset(x, y),
                                 size = Size(cellSize + 0.5f, cellSize + 0.5f),
                             )

@@ -1,16 +1,10 @@
 package com.music.bitchord.ui.tv.dialogs
 
+import com.music.bitchord.ui.theme.BrandPalette
 import android.view.KeyEvent
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -28,19 +22,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.GraphicEq
-import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -72,8 +60,7 @@ import com.music.bitchord.ui.tv.theme.TvGlass
 import com.music.bitchord.ui.tv.theme.TvType
 import androidx.compose.foundation.layout.heightIn
 import com.music.bitchord.ui.tv.theme.AppleSpringPreset
-import com.music.bitchord.ui.tv.theme.TvSFProDisplay
-import com.music.bitchord.ui.tv.theme.TvThemeColors
+import com.music.bitchord.ui.tv.theme.TvTextFamily
 import com.music.bitchord.ui.tv.theme.appleSpring
 import java.util.Locale
 import kotlin.math.abs
@@ -102,20 +89,20 @@ fun TvEqualizerDialog(
         listOf(
             EqualizerPreset.FLAT to "Flat",
             EqualizerPreset.ACOUSTIC to "Acoustic",
-            EqualizerPreset.BASS_BOOST to "Bass Booster",
-            EqualizerPreset.BASS_CUT to "Bass Reducer",
+            EqualizerPreset.BASS_BOOST to "Bass booster",
+            EqualizerPreset.BASS_CUT to "Bass reducer",
             EqualizerPreset.CLASSICAL to "Classical",
             EqualizerPreset.ELECTRONIC to "Electronic",
             EqualizerPreset.HIP_HOP to "Hip-Hop",
             EqualizerPreset.JAZZ to "Jazz",
             EqualizerPreset.LOUDNESS to "Loudness",
             EqualizerPreset.ROCK to "Rock",
-            EqualizerPreset.SPOKEN_WORD to "Spoken Word",
-            EqualizerPreset.TREBLE_BOOST to "Treble Booster",
-            EqualizerPreset.TREBLE_CUT to "Treble Reducer",
-            EqualizerPreset.VOCAL to "Vocal Booster",
-            EqualizerPreset.SMALL_SPEAKERS to "Small Speakers",
-            EqualizerPreset.LATE_NIGHT to "Late Night",
+            EqualizerPreset.SPOKEN_WORD to "Spoken word",
+            EqualizerPreset.TREBLE_BOOST to "Treble booster",
+            EqualizerPreset.TREBLE_CUT to "Treble reducer",
+            EqualizerPreset.VOCAL to "Vocal booster",
+            EqualizerPreset.SMALL_SPEAKERS to "Small speakers",
+            EqualizerPreset.LATE_NIGHT to "Late night",
         )
     }
 
@@ -170,7 +157,7 @@ fun TvEqualizerDialog(
                 )
                 Spacer(modifier = Modifier.height(14.dp))
                 TvButton(
-                    text = "Reset All",
+                    text = "Reset all",
                     onClick = {
                         AppSettings.setEqualizerBands(List(EqLayout.MANUAL_COUNT) { 0f })
                         AppSettings.setEqualizerPreset(EqualizerPreset.FLAT)
@@ -241,7 +228,7 @@ private fun TvBandFader(
                 scaleY = faderScale
             }
             .clip(RoundedCornerShape(10.dp))
-            .background(if (isFocused) Color.White.copy(alpha = 0.12f) else Color.Transparent)
+            .background(if (isFocused) BrandPalette.Cream.copy(alpha = 0.12f) else Color.Transparent)
             .focusable(interactionSource = interactionSource)
             .onKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
@@ -276,8 +263,8 @@ private fun TvBandFader(
             text = formattedGain,
             fontSize = 11.sp,
             fontWeight = if (isFocused) FontWeight.Bold else FontWeight.Medium,
-            fontFamily = TvSFProDisplay,
-            color = if (isFocused) Color.White else if (abs(gainDb) >= 0.5f) Color.White else Color.White.copy(alpha = 0.5f),
+            fontFamily = TvTextFamily,
+            color = if (isFocused) BrandPalette.Cream else if (abs(gainDb) >= 0.5f) BrandPalette.Cream else BrandPalette.Cream.copy(alpha = 0.5f),
             textAlign = TextAlign.Center,
         )
 
@@ -299,7 +286,7 @@ private fun TvBandFader(
 
                 // 1. Background Groove
                 drawRoundRect(
-                    color = Color.White.copy(alpha = 0.15f),
+                    color = BrandPalette.Cream.copy(alpha = 0.15f),
                     topLeft = Offset(centerX - trackRadius, topY),
                     size = Size(trackWidth, trackHeight),
                     cornerRadius = CornerRadius(trackRadius, trackRadius),
@@ -307,7 +294,7 @@ private fun TvBandFader(
 
                 // 2. Center 0dB Reference Tick
                 drawLine(
-                    color = Color.White.copy(alpha = 0.40f),
+                    color = BrandPalette.Cream.copy(alpha = 0.40f),
                     start = Offset(centerX - 6.dp.toPx(), centerY),
                     end = Offset(centerX + 6.dp.toPx(), centerY),
                     strokeWidth = 1.5.dp.toPx(),
@@ -323,7 +310,7 @@ private fun TvBandFader(
                 val fillHeight = kotlin.math.max(fillBottom - fillTop, 2.dp.toPx())
 
                 drawRoundRect(
-                    color = if (isFocused) Color.White else Color.White.copy(alpha = 0.85f),
+                    color = if (isFocused) BrandPalette.Cream else BrandPalette.Cream.copy(alpha = 0.85f),
                     topLeft = Offset(centerX - trackRadius, fillTop),
                     size = Size(trackWidth, fillHeight),
                     cornerRadius = CornerRadius(trackRadius, trackRadius),
@@ -332,7 +319,7 @@ private fun TvBandFader(
                 // 5. White Fader Thumb Knob
                 val knobRadius = if (isFocused) 8.dp.toPx() else 6.dp.toPx()
                 drawCircle(
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     radius = knobRadius,
                     center = Offset(centerX, knobY),
                 )
@@ -340,7 +327,7 @@ private fun TvBandFader(
                 // Subtle inner shadow ring
                 if (isFocused) {
                     drawCircle(
-                        color = Color.Black.copy(alpha = 0.25f),
+                        color = BrandPalette.Teal.copy(alpha = 0.40f),
                         radius = knobRadius * 0.4f,
                         center = Offset(centerX, knobY),
                     )
@@ -358,8 +345,8 @@ private fun TvBandFader(
             text = freqLabel,
             fontSize = 11.sp,
             fontWeight = if (isFocused) FontWeight.Bold else FontWeight.Normal,
-            fontFamily = TvSFProDisplay,
-            color = if (isFocused) Color.White else Color.White.copy(alpha = 0.65f),
+            fontFamily = TvTextFamily,
+            color = if (isFocused) BrandPalette.Cream else BrandPalette.Cream.copy(alpha = 0.65f),
             textAlign = TextAlign.Center,
         )
     }

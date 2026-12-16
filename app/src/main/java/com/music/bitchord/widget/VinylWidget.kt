@@ -53,6 +53,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.music.bitchord.MainActivity
+import com.music.bitchord.ui.theme.BrandPalette
 import com.music.bitchord.R
 import com.music.bitchord.playback.PlayerDeepLink
 import kotlinx.coroutines.flow.Flow
@@ -113,7 +114,7 @@ private fun Turntable(model: VinylWidgetModel) {
     val context = LocalContext.current
     val size = LocalSize.current
     val spec = VinylWidgetSpec.of(size.width.value, size.height.value, context.resources.configuration.fontScale)
-    val ink = if (TurntablePlinth.darkInk(model.style)) Color(0xFF17181B) else Color.White
+    val ink = if (TurntablePlinth.darkInk(model.style)) BrandPalette.Teal else BrandPalette.Cream
     val ui = DeckUi(context, model, spec, ink)
     Box(GlanceModifier.fillMaxSize().clickable(ui.open)) {
         Image(

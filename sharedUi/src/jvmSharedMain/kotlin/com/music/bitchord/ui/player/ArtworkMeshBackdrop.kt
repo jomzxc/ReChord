@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloat
@@ -596,8 +597,8 @@ internal fun ArtworkMeshBackdrop(
         drawRect(
             brush = Brush.verticalGradient(
                 colors = listOf(
-                    Color.Black.copy(alpha = 0.08f),
-                    Color.Black.copy(alpha = 0.32f),
+                    ArtScrim.copy(alpha = 0.08f),
+                    ArtScrim.copy(alpha = 0.32f),
                 ),
             ),
         )
@@ -650,13 +651,13 @@ private fun DrawScope.drawMesh(mesh: ArtworkMesh, seamY: Float, alpha: Float) {
 
 /** The shade over the blurred cover, deepening toward the controls at the foot. */
 private val FullArtworkScrim = Brush.verticalGradient(
-    0f to Color.Black.copy(alpha = 0.34f),
-    0.55f to Color.Black.copy(alpha = 0.48f),
-    1f to Color.Black.copy(alpha = 0.64f),
+    0f to ArtScrim.copy(alpha = 0.34f),
+    0.55f to ArtScrim.copy(alpha = 0.48f),
+    1f to ArtScrim.copy(alpha = 0.64f),
 )
 
 /** Drawn only until an artwork has been read — never a colour anyone chose. */
-private val FallbackBackdrop = Color(0xFF121212)
+private val FallbackBackdrop = ArtScrim
 
 /** A screen cannot recover detail discarded here; small is the performance feature. */
 private const val FULL_BLUR_SOURCE_PX = 64

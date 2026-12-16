@@ -415,12 +415,12 @@ private fun Seed.toPalette(dark: Boolean): ArtworkPalette {
                 saturation = { adaptedArtworkSaturation(it, minimum = 0.55f, maximum = 1f) },
                 lightness = { it.coerceIn(0.62f, 0.78f) },
             ).liftLuminance(DARK_ACCENT_MIN_LUMINANCE),
-            onBackground = Color.White,
+            onBackground = BrandPalette.Cream,
             onBackgroundVariant = dominant.withHsl(
                 saturation = { adaptedArtworkSaturation(it, minimum = 0.22f, maximum = 0.52f) },
                 lightness = { 0.84f },
             ),
-            divider = Color.White.copy(alpha = 0.12f),
+            divider = BrandPalette.Cream.copy(alpha = 0.12f),
         )
     } else {
         ArtworkPalette(
@@ -440,12 +440,12 @@ private fun Seed.toPalette(dark: Boolean): ArtworkPalette {
                 saturation = { adaptedArtworkSaturation(it, minimum = 0.55f, maximum = 1f) },
                 lightness = { it.coerceIn(0.30f, 0.44f) },
             ),
-            onBackground = Color.Black,
+            onBackground = BrandPalette.Teal,
             onBackgroundVariant = dominant.withHsl(
                 saturation = { adaptedArtworkSaturation(it, minimum = 0.22f, maximum = 0.55f) },
                 lightness = { 0.30f },
             ),
-            divider = Color.Black.copy(alpha = 0.10f),
+            divider = BrandPalette.Teal.copy(alpha = 0.10f),
         )
     }
 }

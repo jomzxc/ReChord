@@ -5,6 +5,7 @@
  */
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.DarkBrand
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -37,7 +38,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.ui.player.PlayerSettings
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -111,7 +111,7 @@ fun ProvideShimmerClock(active: Boolean = true, content: @Composable () -> Unit)
 @Composable
 fun ShimmerBox(modifier: Modifier = Modifier, shape: Shape = BlockShape) {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val base = if (dark) Color(0xFF1C1C1E) else MaterialTheme.colorScheme.surfaceVariant
+    val base = if (dark) DarkBrand.surface else MaterialTheme.colorScheme.surfaceVariant
     val reduceMotion = LocalShimmerReduced.current
         ?: PlayerSettings.reduceAnimation.collectAsStateWithLifecycle().value
     if (reduceMotion) {

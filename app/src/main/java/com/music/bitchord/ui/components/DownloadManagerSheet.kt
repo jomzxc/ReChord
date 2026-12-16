@@ -1,5 +1,9 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.BrandMotion
+import com.music.bitchord.ui.theme.brand
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
@@ -92,7 +96,7 @@ fun TopBarDownloadButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     // reads as a stutter rather than as progress.
     val progress by animateFloatAsState(
         targetValue = session.fraction,
-        animationSpec = tween(300),
+        animationSpec = tween(BrandMotion.SLOW),
         label = "downloadRingProgress",
     )
     val failed = session.failed > 0
@@ -112,7 +116,7 @@ fun TopBarDownloadButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         // new width. Siblings move with the expanding slot and make room rather
         // than jumping directly to their final positions.
         enter = expandHorizontally(
-            animationSpec = tween(260),
+            animationSpec = tween(BrandMotion.SLOW),
             expandFrom = Alignment.End,
         ) + fadeIn(
             animationSpec = tween(durationMillis = 160, delayMillis = 100),
@@ -271,7 +275,7 @@ fun DownloadManagerPage(
                             .fillMaxWidth()
                             .padding(horizontal = 20.dp)
                             .height(3.dp),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = MaterialTheme.brand.accentStrong,
                         trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
                         strokeCap = StrokeCap.Round,
                         gapSize = 0.dp,
@@ -328,7 +332,7 @@ private fun DownloadManagerRow(
                     modifier = Modifier
                         .size(ART_SIZE)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color.Black.copy(alpha = 0.45f)),
+                        .background(ArtScrim.copy(alpha = 0.45f)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -341,7 +345,7 @@ private fun DownloadManagerRow(
                         tint = if (failed != null) {
                             MaterialTheme.colorScheme.error
                         } else {
-                            Color.White
+                            BrandPalette.Cream
                         },
                         modifier = Modifier.size(20.dp),
                     )
@@ -379,7 +383,7 @@ private fun DownloadManagerRow(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(3.dp),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = MaterialTheme.brand.accentStrong,
                         trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
                         strokeCap = StrokeCap.Round,
                         gapSize = 0.dp,

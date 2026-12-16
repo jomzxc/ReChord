@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.brand
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
@@ -7,7 +10,6 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,7 +36,6 @@ import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DownloadDone
@@ -51,7 +52,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -84,7 +85,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -95,8 +95,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
 import com.music.bitchord.data.LocalArtwork
 import com.music.bitchord.ui.graphics.rememberCompactArtworkRequest
 import kotlinx.coroutines.Dispatchers
@@ -112,8 +110,6 @@ import com.music.bitchord.data.LocalGroups
 import com.music.bitchord.data.LocalStorageVolumes
 import com.music.bitchord.data.OfflinePlaylists
 import com.music.bitchord.data.model.BrowseType
-import com.music.bitchord.data.model.CARD_ART_PX
-import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.model.playingRowMatcher
@@ -653,26 +649,23 @@ internal fun LazyListScope.localFolderItems(
         val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
         val useGlass = LocalLiquidGlassEnabled.current && isGlassSupported() && !reduceDynamicBlur
         val isLight = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+        val tabsTrack = MaterialTheme.brand.surfaceSunken.copy(alpha = 0.6f)
         val glassRim = if (useGlass) Modifier.liquidGlassRim(CircleShape) else Modifier
-        val restingGlassModifier = remember(useGlass, isLight, glassRim) {
+        val glassEdge = GLASS_EDGE_COLOR
+        val restingGlassModifier = remember(useGlass, tabsTrack, glassRim, glassEdge) {
             if (useGlass) {
-                val trackBg = if (isLight) {
-                    Color(0xFF767680).copy(alpha = 0.14f)
-                } else {
-                    Color(0xFF141414).copy(alpha = 0.58f)
-                }
                 Modifier
                     .clip(CircleShape)
-                    .background(trackBg, CircleShape)
+                    .background(tabsTrack, CircleShape)
                     .then(glassRim)
-                    .border(GLASS_EDGE_WIDTH, GLASS_EDGE_COLOR, CircleShape)
+                    .border(GLASS_EDGE_WIDTH, glassEdge, CircleShape)
             } else {
                 Modifier
             }
         }
         val restingPillColor = when {
             !useGlass -> null
-            isLight -> Color.White
+            isLight -> MaterialTheme.brand.surface
             else -> glassIndicatorColor()
         }
         Column {
@@ -1098,9 +1091,8 @@ internal fun LocalScanProgressBanner(
             ) {
                 when (progress.phase) {
                     LocalLibraryIndex.ScanPhase.DISCOVERING -> {
-                        CircularProgressIndicator(
+                        ReelLoader(
                             modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp,
                             color = palette.onBackground,
                         )
                         Spacer(Modifier.width(10.dp))
@@ -1119,9 +1111,8 @@ internal fun LocalScanProgressBanner(
                         )
                     }
                     LocalLibraryIndex.ScanPhase.INDEXING -> {
-                        CircularProgressIndicator(
+                        ReelLoader(
                             modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp,
                             color = palette.onBackground,
                         )
                         Spacer(Modifier.width(10.dp))
@@ -1140,9 +1131,8 @@ internal fun LocalScanProgressBanner(
                         )
                     }
                     LocalLibraryIndex.ScanPhase.BUILDING_INDEX -> {
-                        CircularProgressIndicator(
+                        ReelLoader(
                             modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp,
                             color = palette.onBackground,
                         )
                         Spacer(Modifier.width(10.dp))
@@ -1160,7 +1150,7 @@ internal fun LocalScanProgressBanner(
                         Icon(
                             imageVector = Icons.Rounded.ErrorOutline,
                             contentDescription = null,
-                            tint = com.music.bitchord.ui.theme.AccentRed,
+                            tint = MaterialTheme.brand.error,
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(Modifier.width(10.dp))
@@ -1187,7 +1177,7 @@ internal fun LocalScanProgressBanner(
                             Icon(
                                 imageVector = Icons.Rounded.ErrorOutline,
                                 contentDescription = null,
-                                tint = com.music.bitchord.ui.theme.AccentRed,
+                                tint = MaterialTheme.brand.error,
                                 modifier = Modifier.size(18.dp),
                             )
                             Spacer(Modifier.width(10.dp))
@@ -1274,9 +1264,8 @@ internal fun LocalBackgroundStatusLine(
             .padding(horizontal = PAGE_GUTTER, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CircularProgressIndicator(
+        ReelLoader(
             modifier = Modifier.size(12.dp),
-            strokeWidth = 1.5.dp,
             color = palette.onBackgroundVariant,
         )
         Spacer(Modifier.width(8.dp))
@@ -1793,13 +1782,13 @@ private fun AlbumGridCard(
                 isLikedOffline -> Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Brush.linearGradient(listOf(Color(0xFFE91E63), Color(0xFF8E24AA)))),
+                        .background(BrandPalette.Butter),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Favorite,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = BrandPalette.Teal,
                         modifier = Modifier.size(44.dp),
                     )
                 }
@@ -1885,13 +1874,13 @@ private fun AlbumRow(
                 isLikedOffline -> Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Brush.linearGradient(listOf(Color(0xFFE91E63), Color(0xFF8E24AA)))),
+                        .background(BrandPalette.Butter),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Favorite,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = BrandPalette.Teal,
                         modifier = Modifier.size(24.dp),
                     )
                 }
@@ -1982,7 +1971,7 @@ private fun GridCardCornerAction(
             modifier = modifier
                 .size(28.dp)
                 .clip(CircleShape)
-                .background(Color.Black.copy(alpha = 0.45f))
+                .background(ArtScrim.copy(alpha = 0.45f))
                 .menuAnchor()
                 .clickable(onClick = onMore),
             contentAlignment = Alignment.Center,
@@ -1990,7 +1979,7 @@ private fun GridCardCornerAction(
             Icon(
                 imageVector = Icons.Rounded.MoreVert,
                 contentDescription = stringResource(R.string.local_more_actions),
-                tint = Color.White,
+                tint = BrandPalette.Cream,
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -2132,7 +2121,7 @@ internal fun LocalFolderSelectionBar(
             SelectionAction(
                 icon = Icons.Rounded.Delete,
                 label = stringResource(R.string.cached_song_remove),
-                color = DESTRUCTIVE,
+                color = MaterialTheme.brand.error,
                 enabled = count > 0,
                 onClick = { remove(chosen()) },
             )
@@ -2141,7 +2130,7 @@ internal fun LocalFolderSelectionBar(
             SelectionAction(
                 icon = Icons.Rounded.Delete,
                 label = stringResource(R.string.delete),
-                color = DESTRUCTIVE,
+                color = MaterialTheme.brand.error,
                 enabled = count > 0,
                 onClick = { delete(chosen()) },
             )
@@ -2203,7 +2192,7 @@ internal fun LocalFolderSelectionBar(
                     }
                     folder.onDeleteFromDevice?.let { del ->
                         androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(stringResource(R.string.local_delete_from_device), color = DESTRUCTIVE) },
+                            text = { Text(stringResource(R.string.local_delete_from_device), color = MaterialTheme.brand.error) },
                             onClick = { overflowOpen = false; del(chosen()) },
                         )
                     }
@@ -2246,9 +2235,8 @@ private fun RowDownloadButton(song: Song, palette: ArtworkPalette, onDownload: (
         contentAlignment = Alignment.Center,
     ) {
         when (state) {
-            is DownloadState.Queued -> CircularProgressIndicator(
+            is DownloadState.Queued -> ReelLoader(
                 modifier = Modifier.size(18.dp),
-                strokeWidth = 2.dp,
                 color = palette.accent,
             )
             is DownloadState.Running -> if (state.fraction > 0f) {
@@ -2259,9 +2247,8 @@ private fun RowDownloadButton(song: Song, palette: ArtworkPalette, onDownload: (
                     color = palette.accent,
                 )
             } else {
-                CircularProgressIndicator(
+                ReelLoader(
                     modifier = Modifier.size(18.dp),
-                    strokeWidth = 2.dp,
                     color = palette.accent,
                 )
             }
@@ -2290,7 +2277,6 @@ private fun SelectionAction(icon: ImageVector, label: String, color: Color, enab
     }
 }
 
-private val DESTRUCTIVE = Color(0xFFFF453A)
 
 @Composable
 internal fun LocalMusicSort.localizedLabel(): String = when (this) {

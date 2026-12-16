@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.brand
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -26,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -77,10 +77,10 @@ fun PillSegmentedControl(
     val density = LocalDensity.current
     val style = MaterialTheme.typography.labelMedium
     val measurer = rememberTextMeasurer()
-    val light = MaterialTheme.colorScheme.surface.luminance() > 0.5f
-    val resolvedTrackColor = trackColor ?: TRACK_FILL.copy(alpha = if (light) LIGHT_TRACK_ALPHA else DARK_TRACK_ALPHA)
-    val resolvedPillColor = pillColor ?: if (light) Color.White else DARK_PILL
-    val labelColor = if (light) Color.Black else Color.White
+    val resolvedTrackColor = trackColor ?: MaterialTheme.brand.border.copy(alpha = TRACK_ALPHA)
+    val resolvedPillColor = pillColor ?: MaterialTheme.brand.inverse
+    val labelColor = MaterialTheme.brand.text
+    val selectedLabelColor = if (pillColor == null) MaterialTheme.brand.onInverse else labelColor
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val selected = selectedIndex.takeIf { it in options.indices }
 
@@ -204,7 +204,11 @@ fun PillSegmentedControl(
                         Text(
                             text = label,
                             style = style,
-                            color = if (index in disabled) labelColor.copy(alpha = DISABLED_LABEL_ALPHA) else labelColor,
+                            color = when (index) {
+                                in disabled -> labelColor.copy(alpha = DISABLED_LABEL_ALPHA)
+                                selected -> selectedLabelColor
+                                else -> labelColor
+                            },
                             maxLines = 1,
                             softWrap = false,
                         )
@@ -224,18 +228,13 @@ private fun Modifier.atX(x: Float): Modifier = layout { measurable, constraints 
 private val TrackShape = SquirclePillShape()
 private val PillShape = SquirclePillShape()
 
-/** Apple's tertiary fill: a grey at a quarter on dark and an eighth on light. */
-private val TRACK_FILL = Color(0xFF767680)
-private const val DARK_TRACK_ALPHA = 0.24f
-private const val LIGHT_TRACK_ALPHA = 0.12f
-
-/** The selected segment on dark, Apple's lifted grey; on light it is white. */
-private val DARK_PILL = Color(0xFF636366)
+/** The track: the border colour let through, so it holds on a page and on a cover's colour alike. */
+private const val TRACK_ALPHA = 0.2f
 
 private val TRACK_PADDING = 4.dp
 /** Air either side of a label: past this a segment reads as a word, not a cramped tab. */
 private val LABEL_PADDING = 18.dp
 private val LABEL_VERTICAL_PADDING = 9.dp
 private val EDGE_FADE = 28.dp
-private const val PILL_DAMPING = 0.8f
+private const val PILL_DAMPING = 1f
 private const val DISABLED_LABEL_ALPHA = 0.3f

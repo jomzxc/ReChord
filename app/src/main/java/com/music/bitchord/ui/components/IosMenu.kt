@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.DarkBrand
+import com.music.bitchord.ui.theme.LightBrand
+import com.music.bitchord.ui.theme.ArtScrim
 import android.provider.Settings
 import com.music.bitchord.ui.player.PlayerBackHandler
 import com.music.bitchord.ui.player.additiveChrome
@@ -83,8 +86,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
 
 /**
- * The colours of an iOS-style menu panel: a charcoal or frost slab with its
- * own label greys, rather than the theme's surface roles — the panel floats
+ * The colours of an iOS-style menu panel: a raised slab with its
+ * own label colours, rather than the theme's surface roles — the panel floats
  * over artwork as often as over a page, and the theme's containers were tuned
  * for neither.
  */
@@ -102,30 +105,30 @@ data class IosMenuColors(
 
 private val DarkMenu = IosMenuColors(
     dark = true,
-    fill = Color(0xFF1C1C1E),
-    rim = Color.White.copy(alpha = 0.10f),
+    fill = DarkBrand.surface,
+    rim = DarkBrand.line,
     // Below full strength for [additiveChrome], which both panels draw their
     // rows through here: solid white would stay solid white under it.
-    label = Color.White.copy(alpha = 0.75f),
-    secondaryLabel = Color.White.copy(alpha = 0.60f),
-    separator = Color.White.copy(alpha = 0.10f),
-    pressed = Color.White.copy(alpha = 0.10f),
+    label = DarkBrand.text.copy(alpha = 0.75f),
+    secondaryLabel = DarkBrand.text.copy(alpha = 0.60f),
+    separator = DarkBrand.line,
+    pressed = DarkBrand.text.copy(alpha = 0.10f),
 )
 
 /** [DarkMenu] with "Disable blend effects" on: the rows laid over the frost at full strength again. */
 private val PlainDarkMenu = DarkMenu.copy(
-    label = Color.White,
-    secondaryLabel = Color.White.copy(alpha = 0.70f),
+    label = DarkBrand.text,
+    secondaryLabel = DarkBrand.text.copy(alpha = 0.70f),
 )
 
 private val LightMenu = IosMenuColors(
     dark = false,
-    fill = Color(0xFFF6F6F7),
-    rim = Color.Black.copy(alpha = 0.06f),
-    label = Color(0xFF1A1A1A),
-    secondaryLabel = Color(0xFF1A1A1A).copy(alpha = 0.55f),
-    separator = Color.Black.copy(alpha = 0.09f),
-    pressed = Color.Black.copy(alpha = 0.07f),
+    fill = LightBrand.surface,
+    rim = LightBrand.line,
+    label = LightBrand.text,
+    secondaryLabel = LightBrand.textMuted,
+    separator = LightBrand.line,
+    pressed = LightBrand.surfaceSunken,
 )
 
 /** The panel colours for the theme in force. */
@@ -306,7 +309,7 @@ fun RowScope.IosMenuQuickAction(
         Text(
             text = label,
             color = color,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             lineHeight = 15.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
@@ -499,7 +502,7 @@ fun <T : Any> IosMenuPopover(
 
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
-    val scrim = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
+    val scrim = ArtScrim.copy(alpha = if (dark) 0.30f else 0.14f)
     val insets = WindowInsets.safeDrawing
     var overlayOffset by remember { mutableStateOf(Offset.Zero) }
 

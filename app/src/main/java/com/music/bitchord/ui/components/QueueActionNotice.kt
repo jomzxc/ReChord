@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.brand
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -62,9 +64,10 @@ fun QueueActionNoticeHost(
         modifier = modifier.fillMaxWidth(),
     ) { current ->
         if (current != null) {
+            val ink = if (hazeState != null) BrandPalette.Cream else MaterialTheme.brand.onInverse
             Surface(
-                color = if (hazeState != null) Color.Transparent else Color(0xFF282828),
-                contentColor = Color.White,
+                color = if (hazeState != null) Color.Transparent else MaterialTheme.brand.inverse,
+                contentColor = ink,
                 shape = RoundedCornerShape(if (hazeState != null) 16.dp else 5.dp),
                 shadowElevation = if (hazeState != null) 0.dp else 4.dp,
                 modifier = Modifier
@@ -84,12 +87,12 @@ fun QueueActionNoticeHost(
                     Text(
                         text = current.message,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White.copy(alpha = if (hazeState != null) 0.75f else 1f),
+                        color = ink.copy(alpha = if (hazeState != null) 0.75f else 1f),
                         modifier = Modifier.weight(1f).padding(vertical = 16.dp),
                     )
                     if (actionLabel != null && onAction != null) {
                         TextButton(onClick = onAction) {
-                            Text(actionLabel, color = Color.White)
+                            Text(actionLabel, color = ink)
                         }
                     }
                 }

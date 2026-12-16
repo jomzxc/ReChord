@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.replay
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.DarkBrand
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -78,7 +81,6 @@ import com.music.bitchord.data.stats.ReplaySummary
 import com.music.bitchord.ui.player.MeshGradientBackground
 import com.music.bitchord.ui.player.MeshPalette
 import com.music.bitchord.ui.player.rememberArtworkColors
-import com.music.bitchord.ui.theme.AccentRed
 import kotlinx.coroutines.launch
 
 /**
@@ -225,7 +227,7 @@ fun ReplayStories(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(ArtScrim)
             .statusBarsPadding()
             .navigationBarsPadding()
             .windowInsetsPadding(com.music.bitchord.ui.components.horizontalSafeInsets),
@@ -300,7 +302,7 @@ private fun Stage(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF17171A))
+            .background(ArtScrim)
             .pointerInput(Unit) {
                 detectTapGestures(
                     onPress = {
@@ -343,9 +345,9 @@ private fun Stage(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0.0f to Color.Black.copy(alpha = 0.45f),
-                        0.35f to Color.Black.copy(alpha = 0.10f),
-                        1.0f to Color.Black.copy(alpha = 0.34f),
+                        0.0f to ArtScrim.copy(alpha = 0.45f),
+                        0.35f to ArtScrim.copy(alpha = 0.10f),
+                        1.0f to ArtScrim.copy(alpha = 0.34f),
                     ),
                 ),
         )
@@ -389,7 +391,7 @@ private fun StoryChrome(
             Icon(
                 imageVector = Icons.Rounded.Close,
                 contentDescription = stringResource(R.string.close_replay),
-                tint = Color.White,
+                tint = BrandPalette.Cream,
                 modifier = Modifier
                     .size(30.dp)
                     .clip(CircleShape)
@@ -423,22 +425,22 @@ private fun StoryChrome(
                 },
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.W700,
-                color = Color.White,
+                color = BrandPalette.Cream,
                 modifier = Modifier.weight(1f),
             )
             // The mark and the word together, the way the card carries it.
             Icon(
                 painter = painterResource(R.drawable.ic_logo),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.9f),
-                modifier = Modifier.size(width = 26.dp, height = 17.dp),
+                tint = BrandPalette.Cream.copy(alpha = 0.9f),
+                modifier = Modifier.size(width = 22.dp, height = 22.dp),
             )
             Spacer(Modifier.width(7.dp))
             Text(
-                text = "ReChord",
+                text = "ReChorded",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.W700,
-                color = Color.White.copy(alpha = 0.9f),
+                color = BrandPalette.Cream.copy(alpha = 0.9f),
             )
         }
     }
@@ -450,13 +452,13 @@ internal fun Segment(fraction: Float, modifier: Modifier = Modifier) {
         modifier
             .height(2.5.dp)
             .clip(RoundedCornerShape(2.dp))
-            .background(Color.White.copy(alpha = 0.28f)),
+            .background(BrandPalette.Cream.copy(alpha = 0.28f)),
     ) {
         Box(
             Modifier
                 .fillMaxWidth(fraction.coerceIn(0f, 1f))
                 .height(2.5.dp)
-                .background(Color.White),
+                .background(BrandPalette.Cream),
         )
     }
 }
@@ -504,14 +506,14 @@ private fun StoryPage(
                 Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.18f))
+                    .background(BrandPalette.Cream.copy(alpha = 0.18f))
                     .clickable { onShare(page) },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Rounded.IosShare,
                     contentDescription = stringResource(R.string.share_my_replay),
-                    tint = Color.White,
+                    tint = BrandPalette.Cream,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -535,7 +537,7 @@ private fun Headline(parts: List<HeadlineRun>) {
                 withStyle(
                     SpanStyle(
                         fontWeight = if (run.bold) FontWeight.W800 else FontWeight.W600,
-                        color = if (run.bold) Color.White else Color.White.copy(alpha = 0.62f),
+                        color = if (run.bold) BrandPalette.Cream else BrandPalette.Cream.copy(alpha = 0.62f),
                     ),
                 ) { append(run.text) }
             }
@@ -558,7 +560,7 @@ private fun ColumnScope.Intro(summary: ReplaySummary, headline: List<HeadlineRun
     Text(
         text = stringResource(R.string.replay_private_counting),
         style = MaterialTheme.typography.bodyMedium,
-        color = Color.White.copy(alpha = 0.5f),
+        color = BrandPalette.Cream.copy(alpha = 0.5f),
     )
 }
 
@@ -600,7 +602,7 @@ private fun ColumnScope.Minutes(summary: ReplaySummary, headline: List<HeadlineR
             }
         },
         style = MaterialTheme.typography.bodyLarge,
-        color = Color.White.copy(alpha = 0.62f),
+        color = BrandPalette.Cream.copy(alpha = 0.62f),
     )
 }
 
@@ -633,7 +635,7 @@ private fun ColumnScope.Leaderboard(
                 fontSize = 26.sp,
                 lineHeight = 30.sp,
                 fontWeight = FontWeight.W800,
-                color = Color.White,
+                color = BrandPalette.Cream,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -641,7 +643,7 @@ private fun ColumnScope.Leaderboard(
                 Text(
                     text = it,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Color.White.copy(alpha = 0.7f),
+                    color = BrandPalette.Cream.copy(alpha = 0.7f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -654,7 +656,7 @@ private fun ColumnScope.Leaderboard(
                     grouped(lead.plays.toLong()),
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BrandPalette.Cream.copy(alpha = 0.55f),
             )
         }
     }
@@ -664,14 +666,14 @@ private fun ColumnScope.Leaderboard(
             Modifier.fillMaxWidth().padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            RankBadge(row.rank, AccentRed)
+            RankBadge(row.rank, DarkBrand.accentStrong)
             Cover(row.artworkUrl, row.title, 36.dp, shape, ROW_ART_PX)
             Spacer(Modifier.width(12.dp))
             Text(
                 text = row.title,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.W600,
-                color = Color.White.copy(alpha = 0.92f),
+                color = BrandPalette.Cream.copy(alpha = 0.92f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -679,7 +681,7 @@ private fun ColumnScope.Leaderboard(
             Text(
                 text = formatListening(context, row.ms),
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.5f),
+                color = BrandPalette.Cream.copy(alpha = 0.5f),
             )
         }
     }
@@ -698,14 +700,14 @@ private fun ColumnScope.Genres(summary: ReplaySummary, headline: List<HeadlineRu
         fontSize = 60.sp,
         lineHeight = 62.sp,
         fontWeight = FontWeight.W800,
-        color = Color.White,
+        color = BrandPalette.Cream,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
     )
     Text(
         text = formatListening(context, lead.ms),
         style = MaterialTheme.typography.titleMedium,
-        color = Color.White.copy(alpha = 0.6f),
+        color = BrandPalette.Cream.copy(alpha = 0.6f),
     )
     Spacer(Modifier.height(22.dp))
     rows.drop(1).forEach { row ->
@@ -713,18 +715,18 @@ private fun ColumnScope.Genres(summary: ReplaySummary, headline: List<HeadlineRu
             Modifier.fillMaxWidth().padding(vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            RankBadge(row.rank, AccentRed)
+            RankBadge(row.rank, DarkBrand.accentStrong)
             Text(
                 text = row.title,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.W600,
-                color = Color.White.copy(alpha = 0.85f),
+                color = BrandPalette.Cream.copy(alpha = 0.85f),
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = formatListening(context, row.ms),
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.45f),
+                color = BrandPalette.Cream.copy(alpha = 0.45f),
             )
         }
     }
@@ -758,12 +760,12 @@ private fun BigStat(value: String, label: String) {
             text = value,
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.W800,
-            color = Color.White,
+            color = BrandPalette.Cream,
         )
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White.copy(alpha = 0.58f),
+            color = BrandPalette.Cream.copy(alpha = 0.58f),
         )
     }
 }
@@ -781,7 +783,7 @@ private fun ColumnScope.Recap(summary: ReplaySummary, headline: List<HeadlineRun
     Text(
         text = stringResource(R.string.tap_share_for_picture),
         style = MaterialTheme.typography.bodyLarge,
-        color = Color.White.copy(alpha = 0.55f),
+        color = BrandPalette.Cream.copy(alpha = 0.55f),
     )
 }
 
@@ -794,14 +796,14 @@ private fun RecapLine(label: String, value: String) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White.copy(alpha = 0.5f),
+            color = BrandPalette.Cream.copy(alpha = 0.5f),
             modifier = Modifier.width(96.dp),
         )
         Text(
             text = value,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.W700,
-            color = Color.White,
+            color = BrandPalette.Cream,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -833,7 +835,7 @@ internal fun Cover(
             modifier = base,
         )
         fallbackText.isNotBlank() -> Box(base) { InitialTile(fallbackText, size, shape) }
-        else -> Box(base.background(Color.White.copy(alpha = 0.10f)))
+        else -> Box(base.background(BrandPalette.Cream.copy(alpha = 0.10f)))
     }
 }
 

@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.tv.screens
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.media3.session.MediaController
@@ -112,7 +112,7 @@ private fun TvMoodGrid(
                         .fillMaxWidth()
                         .aspectRatio(MOOD_CARD_ASPECT)
                         .clip(RoundedCornerShape(13.dp))
-                        .background(Color.White.copy(alpha = 0.06f)),
+                        .background(BrandPalette.Cream.copy(alpha = 0.06f)),
                 )
             }
             is UiState.Error -> item(span = { GridItemSpan(maxLineSpan) }) {

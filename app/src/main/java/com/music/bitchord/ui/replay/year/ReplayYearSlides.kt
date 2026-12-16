@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.replay.year
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.brandTypography
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +15,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -28,7 +30,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -49,17 +50,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
 import com.music.bitchord.R
+import com.music.bitchord.ui.theme.Outfit
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.data.model.CARD_ART_PX
 import com.music.bitchord.data.model.HEADER_ART_PX
@@ -132,9 +131,14 @@ fun YearSlideContent(slide: YearSlide, year: ReplayYear, palette: MeshPalette) {
 
 // ── Type ────────────────────────────────────────────────────────────────────
 
-private val Setup = TextStyle(fontSize = 30.sp, lineHeight = 34.sp, letterSpacing = (-0.5).sp)
-private val Huge = TextStyle(fontWeight = FontWeight.W900, letterSpacing = (-3).sp, color = Color.White)
-private val Detail = TextStyle(fontSize = 19.sp, lineHeight = 24.sp, fontWeight = FontWeight.W600, color = Color.White)
+/** The brand faces for the app's language: the phone's own in Vietnamese, see [brandTypography]. */
+private val BrandType = brandTypography(java.util.Locale.getDefault().language)
+private val TitleFace = BrandType.titleLarge.fontFamily
+private val TextFace = BrandType.bodyLarge.fontFamily
+
+private val Setup = TextStyle(fontFamily = TitleFace, fontSize = 30.sp, lineHeight = 34.sp, letterSpacing = (-0.5).sp)
+private val Huge = TextStyle(fontFamily = TitleFace, fontWeight = FontWeight.W900, letterSpacing = (-3).sp, color = BrandPalette.Cream)
+private val Detail = TextStyle(fontFamily = TextFace, fontSize = 19.sp, lineHeight = 24.sp, fontWeight = FontWeight.W600, color = BrandPalette.Cream)
 
 private fun huge(size: TextUnit) = Huge.copy(fontSize = size, lineHeight = size * 0.95f)
 
@@ -169,8 +173,8 @@ private fun ColumnScope.Opener(year: ReplayYear, accent: Color, confetti: List<C
                 .matchParentSize()
                 .background(
                     Brush.radialGradient(
-                        0f to Color.Black.copy(alpha = 0.68f),
-                        0.7f to Color.Black.copy(alpha = 0.3f),
+                        0f to ArtScrim.copy(alpha = 0.68f),
+                        0.7f to ArtScrim.copy(alpha = 0.3f),
                         1f to Color.Transparent,
                     ),
                 ),
@@ -181,10 +185,10 @@ private fun ColumnScope.Opener(year: ReplayYear, accent: Color, confetti: List<C
                 Text(
                     text = digit.toString(),
                     style = huge(112.sp).copy(
-                        fontFamily = YearDigits,
+                        fontFamily = Outfit,
                         shadow = Shadow(Color.Black.copy(alpha = 0.6f), Offset(0f, 6f), blurRadius = 28f),
                     ),
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     modifier = Modifier.slam(clock, start = 380L + index * 190L, from = 3.2f),
                 )
             }
@@ -195,7 +199,7 @@ private fun ColumnScope.Opener(year: ReplayYear, accent: Color, confetti: List<C
     Text(
         stringResource(R.string.replay_year_opener_detail),
         style = Detail.copy(fontWeight = FontWeight.W500),
-        color = Color.White.copy(alpha = 0.8f),
+        color = BrandPalette.Cream.copy(alpha = 0.8f),
         modifier = Modifier.enter(clock, reveal + 300),
     )
     Spacer(Modifier.height(8.dp))
@@ -311,13 +315,6 @@ private fun CoverWall(year: ReplayYear, start: Long, modifier: Modifier) {
         }
     }
 }
-
-/**
- * SF Pro's Heavy cut, for the year alone. The app's own family stops at Bold
- * (its W900 falls back to that), which is too light for the one word the
- * story opens on.
- */
-private val YearDigits = FontFamily(Font(R.font.sf_pro_display_heavy, FontWeight.W900))
 
 private val WALL_COVER = 96.dp
 private val WALL_GAP = 10.dp
@@ -450,8 +447,8 @@ private fun YearGrid(year: ReplayYear, busiest: String, accent: Color, reveal: L
             monthLabels.forEachIndexed { m, label ->
                 Text(
                     label,
-                    style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.W700),
-                    color = Color.White.copy(alpha = 0.6f),
+                    style = TextStyle(fontFamily = TextFace, fontSize = 10.sp, fontWeight = FontWeight.W700),
+                    color = BrandPalette.Cream.copy(alpha = 0.6f),
                     modifier = Modifier.weight(1f).enter(clock, 200L + m * 70L, fromY = 0.dp, fromX = (-12).dp),
                 )
             }
@@ -476,7 +473,7 @@ private fun YearGrid(year: ReplayYear, busiest: String, accent: Color, reveal: L
                             val x = d * cell
                             val lit = if (v > 0f) 0.25f + 0.75f * v else 0.08f
                             drawRoundRect(
-                                color = (if (v > 0f) accent else Color.White).copy(alpha = lit * rowIn),
+                                color = (if (v > 0f) accent else BrandPalette.Cream).copy(alpha = lit * rowIn),
                                 topLeft = Offset(x, y),
                                 size = Size(box, box),
                                 cornerRadius = CornerRadius(box * 0.28f),
@@ -489,7 +486,7 @@ private fun YearGrid(year: ReplayYear, busiest: String, accent: Color, reveal: L
                         val cx = d * cell + box / 2f
                         val cy = m * rowH + rowH / 2f
                         drawRoundRect(
-                            color = Color.White,
+                            color = BrandPalette.Cream,
                             topLeft = Offset(cx - box / 2f, cy - box / 2f),
                             size = Size(box, box),
                             cornerRadius = CornerRadius(box * 0.28f),
@@ -497,7 +494,7 @@ private fun YearGrid(year: ReplayYear, busiest: String, accent: Color, reveal: L
                         val ring = if (clock.reduceMotion) 0f else easeOutCubic(p)
                         if (ring in 0.01f..0.99f) {
                             drawCircle(
-                                color = Color.White.copy(alpha = 1f - ring),
+                                color = BrandPalette.Cream.copy(alpha = 1f - ring),
                                 radius = box * (1f + ring * 6f),
                                 center = Offset(cx, cy),
                                 style = Stroke(width = 2.dp.toPx()),
@@ -547,7 +544,7 @@ private fun ColumnScope.Clock(year: ReplayYear, accent: Color) {
                         center.y + sin(angle) * (inner + length * pulse),
                     )
                     drawLine(
-                        color = if (isPeak && t > reveal) accent else Color.White.copy(alpha = 0.55f),
+                        color = if (isPeak && t > reveal) accent else BrandPalette.Cream.copy(alpha = 0.55f),
                         start = start,
                         end = end,
                         strokeWidth = (if (isPeak) 9.dp else 5.dp).toPx(),
@@ -615,7 +612,7 @@ private fun ColumnScope.Genres(year: ReplayYear, accent: Color) {
                 // width of the card rather than running off its edge.
                 BasicText(
                     genre.title.replaceFirstChar { it.titlecase() },
-                    style = huge(size).copy(lineHeight = 0.95.em, color = if (index == 0) accent else Color.White),
+                    style = huge(size).copy(lineHeight = 0.95.em, color = if (index == 0) accent else BrandPalette.Cream),
                     maxLines = 1,
                     softWrap = false,
                     autoSize = TextAutoSize.StepBased(minFontSize = size * 0.45f, maxFontSize = size, stepSize = 1.sp),
@@ -646,7 +643,7 @@ private fun ColumnScope.ArtistReveal(year: ReplayYear, accent: Color, confetti: 
                 style = huge(34.sp).copy(letterSpacing = (-1).sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = Color.White.copy(alpha = 0.9f),
+                color = BrandPalette.Cream.copy(alpha = 0.9f),
                 modifier = Modifier.graphicsLayer {
                     val t = clock.elapsed()
                     val p = window(t, from, step.coerceAtLeast(1))
@@ -705,10 +702,10 @@ private fun ColumnScope.SongReveal(year: ReplayYear, accent: Color, confetti: Li
                         rotationZ = sin(t / 260f) * 3f
                     }
                 }
-                .background(Color.White.copy(alpha = 0.14f), RoundedCornerShape(10.dp)),
+                .background(BrandPalette.Cream.copy(alpha = 0.14f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center,
         ) {
-            Text("?", style = huge(110.sp), color = Color.White.copy(alpha = 0.75f))
+            Text("?", style = huge(110.sp), color = BrandPalette.Cream.copy(alpha = 0.75f))
         }
         OrbitRings(start = reveal, color = accent, modifier = Modifier.size(320.dp))
         Burst(at = reveal + 300, colors = confetti, modifier = Modifier.size(360.dp), seed = 11)
@@ -779,7 +776,7 @@ private fun ColumnScope.RankList(title: String, rows: List<ReplayRow>, circular:
             Text(
                 "${row.rank}",
                 style = huge(if (lead) 46.sp else 32.sp).copy(letterSpacing = (-1).sp),
-                color = if (lead) accent else Color.White.copy(alpha = 0.85f),
+                color = if (lead) accent else BrandPalette.Cream.copy(alpha = 0.85f),
                 modifier = Modifier.width(44.dp),
             )
             Cover(
@@ -795,16 +792,16 @@ private fun ColumnScope.RankList(title: String, rows: List<ReplayRow>, circular:
             Column(Modifier.weight(1f)) {
                 Text(
                     row.title,
-                    style = TextStyle(fontSize = if (lead) 24.sp else 19.sp, fontWeight = FontWeight.W800),
-                    color = Color.White,
+                    style = TextStyle(fontFamily = TextFace, fontSize = if (lead) 24.sp else 19.sp, fontWeight = FontWeight.W800),
+                    color = BrandPalette.Cream,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 row.subtitle?.takeIf { it.isNotBlank() }?.let {
                     Text(
                         it,
-                        style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.W500),
-                        color = Color.White.copy(alpha = 0.7f),
+                        style = TextStyle(fontFamily = TextFace, fontSize = 14.sp, fontWeight = FontWeight.W500),
+                        color = BrandPalette.Cream.copy(alpha = 0.7f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -849,7 +846,7 @@ private fun ColumnScope.Months(year: ReplayYear, accent: Color) {
                         .graphicsLayer { rotationZ = if (index % 2 == 0) -2f else 2f },
                 ) {
                     Text(
-                        top.month.month.getDisplayName(DateTextStyle.SHORT, java.util.Locale.getDefault()).uppercase(),
+                        top.month.month.getDisplayName(DateTextStyle.SHORT, java.util.Locale.getDefault()),
                         style = huge(28.sp).copy(letterSpacing = 0.sp),
                         color = accent,
                     )
@@ -858,8 +855,8 @@ private fun ColumnScope.Months(year: ReplayYear, accent: Color) {
                     Spacer(Modifier.height(6.dp))
                     Text(
                         top.song.song.title,
-                        style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.W700),
-                        color = Color.White,
+                        style = TextStyle(fontFamily = TextFace, fontSize = 15.sp, fontWeight = FontWeight.W700),
+                        color = BrandPalette.Cream,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -893,7 +890,7 @@ private fun ColumnScope.Discovery(year: ReplayYear, accent: Color) {
                 start = start,
                 duration = 1_300,
                 style = huge(80.sp),
-                color = if (index == 0) accent else Color.White,
+                color = if (index == 0) accent else BrandPalette.Cream,
                 format = ::grouped,
             )
             Spacer(Modifier.width(10.dp))
@@ -963,8 +960,8 @@ private fun SummaryColumn(title: String, names: List<String>, start: Long, accen
     Column(modifier) {
         Text(
             title,
-            style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.W700),
-            color = Color.White.copy(alpha = 0.7f),
+            style = TextStyle(fontFamily = TextFace, fontSize = 14.sp, fontWeight = FontWeight.W700),
+            color = BrandPalette.Cream.copy(alpha = 0.7f),
             modifier = Modifier.enter(clock, start),
         )
         Spacer(Modifier.height(6.dp))
@@ -972,14 +969,14 @@ private fun SummaryColumn(title: String, names: List<String>, start: Long, accen
             Row(Modifier.padding(vertical = 3.dp).enter(clock, start + 120L + index * 110L, fromY = 18.dp)) {
                 Text(
                     "${index + 1}",
-                    style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.W900),
+                    style = TextStyle(fontFamily = TextFace, fontSize = 17.sp, fontWeight = FontWeight.W900),
                     color = accent,
                     modifier = Modifier.width(20.dp),
                 )
                 Text(
                     name,
-                    style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.W700),
-                    color = Color.White,
+                    style = TextStyle(fontFamily = TextFace, fontSize = 17.sp, fontWeight = FontWeight.W700),
+                    color = BrandPalette.Cream,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -992,7 +989,7 @@ private fun SummaryColumn(title: String, names: List<String>, start: Long, accen
 private fun SummaryStat(label: String, value: String, start: Long, modifier: Modifier) {
     val clock = LocalSlideClock.current
     Column(modifier.enter(clock, start, fromScale = 0.7f)) {
-        Text(label, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.W700), color = Color.White.copy(alpha = 0.7f))
+        Text(label, style = TextStyle(fontFamily = TextFace, fontSize = 14.sp, fontWeight = FontWeight.W700), color = BrandPalette.Cream.copy(alpha = 0.7f))
         Text(value, style = huge(30.sp).copy(letterSpacing = (-0.8).sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -1009,7 +1006,7 @@ internal fun accentOf(palette: MeshPalette): Color {
     val best = palette.colors.maxByOrNull { color ->
         ColorUtils.colorToHSL(color.toArgb(), hsl)
         hsl[1] * (1f - kotlin.math.abs(hsl[2] - 0.5f))
-    } ?: return Color.White
+    } ?: return BrandPalette.Cream
     ColorUtils.colorToHSL(best.toArgb(), hsl)
     hsl[1] = hsl[1].coerceAtLeast(0.55f)
     hsl[2] = 0.72f
@@ -1023,7 +1020,7 @@ private fun confettiOf(palette: MeshPalette): List<Color> {
         hsl[1] = hsl[1].coerceAtLeast(0.6f)
         hsl[2] = 0.68f
         Color(ColorUtils.HSLToColor(hsl))
-    } + Color.White
+    } + BrandPalette.Cream
 }
 
 // ── Timings shared by an animation and its haptics ──────────────────────────

@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.creamInk
+import com.music.bitchord.ui.theme.scrimInk
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -150,7 +152,7 @@ private fun layoutCard(
     // two of these cards still read as one family. Nothing else goes above
     // the passage: the picture is the verse, not a caption for it.
     if (showLogo) {
-        val brand = type.heading(46f, 0xE6FFFFFF.toInt()).apply {
+        val brand = type.heading(46f, creamInk(0xE6)).apply {
             textAlign = Paint.Align.RIGHT
         }
         canvas.drawText(BRAND, CARD_W - CARD_MARGIN, HEADER_BASELINE, brand)
@@ -168,9 +170,9 @@ private fun layoutCard(
     drawArtwork(canvas, cover, card.song.title, CARD_MARGIN, thumbY, FOOTER_THUMB, false)
     val textX = CARD_MARGIN + FOOTER_THUMB + 34f
     val room = CARD_W - CARD_MARGIN - textX
-    val title = type.body(50f, Color.WHITE, bold = true)
+    val title = type.body(50f, creamInk(0xFF), bold = true)
     canvas.drawText(ellipsised(card.song.title, title, room), textX, thumbY + 74f, title)
-    val artist = type.body(42f, 0x99FFFFFF.toInt())
+    val artist = type.body(42f, creamInk(0x99))
     canvas.drawText(ellipsised(card.song.artist, artist, room), textX, thumbY + 132f, artist)
 
     // ── The passage ─────────────────────────────────────────────────────────
@@ -213,19 +215,19 @@ private fun layoutStory(
     // blur, so a light grey veil — lighter than the frame, as Apple's is — and
     // a hairline rim read as the same material.
     val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-    fill.color = 0x12000000
+    fill.color = scrimInk(0x12)
     canvas.drawRoundRect(panel, STORY_RADIUS, STORY_RADIUS, fill)
-    fill.color = 0x1FFFFFFF
+    fill.color = creamInk(0x1F)
     canvas.drawRoundRect(panel, STORY_RADIUS, STORY_RADIUS, fill)
     val rim = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 2f
-        color = 0x1FFFFFFF
+        color = creamInk(0x1F)
     }
     val bandTop = panel.bottom - bandH
     canvas.save()
     canvas.clipPath(Path().apply { addRoundRect(panel, STORY_RADIUS, STORY_RADIUS, Path.Direction.CW) })
-    fill.color = 0x1AFFFFFF
+    fill.color = creamInk(0x1A)
     canvas.drawRect(panel.left, bandTop, panel.right, panel.bottom, fill)
     canvas.restore()
     canvas.drawRoundRect(panel, STORY_RADIUS, STORY_RADIUS, rim)
@@ -239,8 +241,8 @@ private fun layoutStory(
     val room = left + STORY_PANEL_W - STORY_PAD - textX
     // Title and artist at one size and nearly one brightness, as in Apple's:
     // the credit is read, not skimmed past.
-    val title = type.body(36f, Color.WHITE, bold = true)
-    val artist = type.body(36f, 0xE6FFFFFF.toInt())
+    val title = type.body(36f, creamInk(0xFF), bold = true)
+    val artist = type.body(36f, creamInk(0xE6))
     val lines = if (showLogo) 3 else 2
     // The credit's lines, centred as a block on the sleeve beside them.
     val lineH = 44f
@@ -250,13 +252,13 @@ private fun layoutStory(
     canvas.drawText(ellipsised(card.song.artist, artist, room), textX, baseline, artist)
     if (showLogo) {
         baseline += lineH
-        val brand = type.body(30f, 0x99FFFFFF.toInt(), bold = true)
+        val brand = type.body(30f, creamInk(0x99), bold = true)
         val mark = runCatching { ResourcesCompat.getDrawable(context.resources, R.drawable.ic_logo, null) }.getOrNull()
         var brandX = textX
         if (mark != null) {
             val markH = 22f
             val markW = markH * mark.intrinsicWidth / mark.intrinsicHeight.coerceAtLeast(1)
-            mark.setTint(0x99FFFFFF.toInt())
+            mark.setTint(creamInk(0x99))
             mark.setBounds(
                 brandX.toInt(), (baseline - markH).toInt(),
                 (brandX + markW).toInt(), baseline.toInt(),
@@ -498,7 +500,7 @@ internal fun renderLyricsShareBackdrop(card: LyricsShareRequest, height: Int): B
  * layer can keep).
  */
 private fun drawPlayerBackdrop(canvas: Canvas, backdrop: ImageBitmap?, height: Float) {
-    canvas.drawColor(Color.BLACK)
+    canvas.drawColor(scrimInk(0xFF))
     val source = backdrop?.asAndroidBitmap() ?: return
     // A software canvas can't draw a hardware bitmap, which is what a layer gives.
     val image = if (source.config == Bitmap.Config.HARDWARE) {
@@ -566,7 +568,7 @@ private fun fittestPlan(
 /**
  * The rows at one [size], set in the face the lyrics panel draws with.
  *
- * SF Pro Display Heavy with the panel's tight tracking and its line advance,
+ * The brand's title face with the panel's tight tracking and its line advance,
  * carried over as the same ratios the panel's 34sp headline uses — so the card
  * reads as a still of that panel rather than as a different app quoting it.
  * Compose's tracking is absolute and `Paint`'s is a fraction of the size, hence
@@ -574,7 +576,7 @@ private fun fittestPlan(
  * the panel hangs underneath them.
  */
 private fun planAt(type: Fonts, lines: List<LyricsShareLine>, size: Float, width: Float): Plan {
-    val primary = type.heading(size, Color.WHITE).apply { letterSpacing = TRACKING }
+    val primary = type.heading(size, creamInk(0xFF)).apply { letterSpacing = TRACKING }
     val subSize = (size * SUB_RATIO).coerceAtLeast(SUB_FLOOR)
     val secondary = type.heading(subSize, SUB_COLOR).apply { letterSpacing = SUB_TRACKING }
 
@@ -586,7 +588,7 @@ private fun planAt(type: Fonts, lines: List<LyricsShareLine>, size: Float, width
             // and a dim grey. Keep its row compact so the marker follows the
             // preceding lyric closely; the regular gap on the next lyric line
             // provides the separation below it.
-            val marker = type.body(size * 0.65f, 0x66FFFFFF.toInt())
+            val marker = type.body(size * 0.65f, creamInk(0x66))
             val markerHeight = marker.descent() - marker.ascent()
             rows += Row("(...)", marker, markerHeight, 0f, isGap = true, line = index)
             return@forEachIndexed
@@ -676,7 +678,7 @@ private const val CARD_MARGIN = 72f
 private const val CARD_CONTENT_W = CARD_W - CARD_MARGIN * 2
 
 private const val LOGO_GAP = 20f
-private const val BRAND = "ReChord"
+private const val BRAND = "ReChorded"
 
 /** Baseline of the mark at the top right, and just under it where the gap starts. */
 private const val HEADER_BASELINE = 132f
@@ -764,4 +766,4 @@ private const val SUB_LEAD = 25f / 20f
 
 /** The sub-line against the words above it, and the white it is drawn in. */
 private const val SUB_RATIO = 20f / 34f
-private val SUB_COLOR = 0xD9FFFFFF.toInt()
+private val SUB_COLOR = creamInk(0xD9)

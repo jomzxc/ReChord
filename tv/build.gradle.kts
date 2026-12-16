@@ -1,5 +1,4 @@
 import java.util.Properties
-import java.io.FileInputStream
 
 plugins {
     id("com.android.application")
@@ -142,11 +141,11 @@ android {
             dimension = "env"
             applicationId = "${rootProject.extra["rechordPreviewId"]}.tv"
             manifestPlaceholders["appLabel"] = "${rootProject.extra["rechordAppName"]} TV Dev"
-            resValue("string", "app_name", "ReChord TV")
+            resValue("string", "app_name", "ReChorded TV")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "ReChord TV")
+            resValue("string", "app_name", "ReChorded TV")
         }
     }
 
@@ -360,12 +359,6 @@ dependencies {
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
     // The shared app sources register SvgDecoder (artist signatures).
     implementation("io.coil-kt.coil3:coil-svg:3.0.4")
-    // SF Symbols as Compose vectors: the shared app sources draw their menus and
-    // settings with them. Without its own dependencies, for the reason given in
-    // app/build.gradle.kts.
-    implementation("com.github.cosmictaserdev-creator.Jetpack_SF_Symbols:sfsymbols-android:1.1.1") {
-        isTransitive = false
-    }
     implementation("androidx.palette:palette-ktx:1.0.0")
 
     // ---- Frosted glass / progressive blur (Telegram-style bars) ----

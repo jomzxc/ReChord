@@ -389,12 +389,12 @@ private fun TonePad(
     // settle rather than arrive and stop dead.
     val animatedX by animateFloatAsState(
         targetValue = x.toFloat(),
-        animationSpec = spring(dampingRatio = 0.75f, stiffness = Spring.StiffnessHigh),
+        animationSpec = spring(dampingRatio = 1f, stiffness = Spring.StiffnessHigh),
         label = "tonePadX",
     )
     val animatedY by animateFloatAsState(
         targetValue = y.toFloat(),
-        animationSpec = spring(dampingRatio = 0.75f, stiffness = Spring.StiffnessHigh),
+        animationSpec = spring(dampingRatio = 1f, stiffness = Spring.StiffnessHigh),
         label = "tonePadY",
     )
 

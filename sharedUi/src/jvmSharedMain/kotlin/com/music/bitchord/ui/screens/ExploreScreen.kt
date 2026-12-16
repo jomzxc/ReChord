@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.DarkBrand
 import com.music.bitchord.sharedui.resources.*
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.background
@@ -29,13 +31,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -194,14 +191,14 @@ fun MoodGenreSleeve(
     modifier: Modifier = Modifier,
     titleStyle: TextStyle = MaterialTheme.typography.titleMedium,
 ) {
-    val tone = remember(item.stripeColor, item.title) { moodTone(item) }
-    Box(modifier = modifier.background(tone.stripe)) {
+    val tone = remember(item.title) { moodTone(item.title) }
+    Box(modifier = modifier.background(tone.fill)) {
         Box(
             Modifier
                 .align(Alignment.CenterEnd)
                 .fillMaxHeight()
                 .fillMaxWidth(1f - MOOD_STRIPE_FRACTION)
-                .background(tone.placeholder),
+                .background(tone.fill),
         ) {
             item.thumbnailUrl?.let { artwork ->
                 AsyncImage(
@@ -211,23 +208,22 @@ fun MoodGenreSleeve(
                     ),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    colorFilter = tone.duotone,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
         }
-        // Pale stripes (Energize's cream, Feel good's mint) would swallow
-        // white type; a soft shade under the title keeps it legible.
+        // The tile's own colour runs out over the picture, so the title never
+        // sits on bare artwork.
         Box(
             Modifier
                 .matchParentSize()
-                .background(MoodScrimBrush),
+                .background(tone.cover),
         )
         Text(
             text = item.title,
             style = titleStyle,
             fontWeight = FontWeight.Bold,
-            color = Color.White,
+            color = tone.ink,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
@@ -237,56 +233,15 @@ fun MoodGenreSleeve(
     }
 }
 
-private val MoodScrimBrush = Brush.verticalGradient(
-    0f to Color.Black.copy(alpha = .28f),
-    .62f to Color.Transparent,
-)
-
-private class MoodTone(val stripe: Color, val placeholder: Color, val duotone: ColorFilter)
-
-private fun moodTone(item: MoodGenre): MoodTone {
-    val base = item.stripeColor?.let { Color(it.toInt()) } ?: fallbackMoodColor(item.title)
-    // YouTube's palette is already pastel; a touch of black keeps it from
-    // glowing against the black page.
-    val stripe = lerp(base, Color.Black, .08f)
-    val shadow = lerp(base, Color.Black, .68f)
-    val highlight = lerp(base, Color.White, .32f)
-    return MoodTone(
-        stripe = stripe,
-        placeholder = lerp(shadow, highlight, .45f),
-        duotone = duotone(shadow, highlight),
-    )
+private class MoodTone(val fill: Color, val ink: Color) {
+    val cover = Brush.horizontalGradient(0f to fill, 0.5f to fill.copy(alpha = 0.92f), 1f to fill.copy(alpha = 0f))
 }
 
-/**
- * Maps each pixel's luminance onto the ramp [shadow] to [highlight]. Offsets
- * are in 0..255, which Compose honours on Skia too (it rescales them).
- */
-private fun duotone(shadow: Color, highlight: Color): ColorFilter {
-    fun channel(from: Float, to: Float): FloatArray {
-        val span = to - from
-        return floatArrayOf(span * .299f, span * .587f, span * .114f, 0f, from * 255f)
-    }
-    return ColorFilter.colorMatrix(
-        ColorMatrix(
-            channel(shadow.red, highlight.red) +
-                channel(shadow.green, highlight.green) +
-                channel(shadow.blue, highlight.blue) +
-                floatArrayOf(0f, 0f, 0f, 1f, 0f),
-        ),
-    )
-}
-
-/** For a button that came without YouTube's colour: muted, never neon. */
-private fun fallbackMoodColor(title: String): Color = when ((title.hashCode() and Int.MAX_VALUE) % 8) {
-    0 -> Color(0xFFCC6A55)
-    1 -> Color(0xFFC07A92)
-    2 -> Color(0xFF9C8AC0)
-    3 -> Color(0xFF8090C8)
-    4 -> Color(0xFFD0A060)
-    5 -> Color(0xFF6A88B0)
-    6 -> Color(0xFF7AAED0)
-    else -> Color(0xFF86B890)
+/** One of the guide's flat tile colours, the same one every time for the same mood. */
+private fun moodTone(title: String): MoodTone = when ((title.hashCode() and Int.MAX_VALUE) % 3) {
+    0 -> MoodTone(BrandPalette.Mint, BrandPalette.Teal)
+    1 -> MoodTone(BrandPalette.Butter, BrandPalette.Teal)
+    else -> MoodTone(DarkBrand.surfaceSunken, BrandPalette.Cream)
 }
 
 /** Gap between mood cards, in both directions. */

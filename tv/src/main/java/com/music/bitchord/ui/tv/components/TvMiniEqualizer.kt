@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.tv.components
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -30,7 +31,7 @@ import androidx.compose.ui.unit.dp
 fun TvMiniEqualizer(
     isPlaying: Boolean,
     modifier: Modifier = Modifier,
-    barColor: Color = Color.White,
+    barColor: Color = BrandPalette.Cream,
     maxHeight: Dp = 10.dp,
     barWidth: Dp = 2.dp,
     barSpacing: Dp = 2.dp,

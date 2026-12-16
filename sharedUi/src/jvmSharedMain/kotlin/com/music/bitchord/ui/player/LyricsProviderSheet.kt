@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -17,7 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -119,7 +119,7 @@ private fun LyricsProviderRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(ROW_SHAPE)
-            .background(Color.White.copy(alpha = if (current) 0.10f else 0.05f))
+            .background(BrandPalette.Cream.copy(alpha = if (current) 0.10f else 0.05f))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -135,31 +135,30 @@ private fun LyricsProviderRow(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = if (current) 0.16f else 0.08f)),
+                .background(BrandPalette.Cream.copy(alpha = if (current) 0.16f else 0.08f)),
             contentAlignment = Alignment.Center,
         ) {
             when {
-                state == LyricsProviderState.FETCHING -> CircularProgressIndicator(
-                    color = Color.White.copy(alpha = 0.8f),
-                    strokeWidth = 2.dp,
+                state == LyricsProviderState.FETCHING -> ReelLoader(
+                    color = BrandPalette.Cream.copy(alpha = 0.8f),
                     modifier = Modifier.size(20.dp),
                 )
                 current || state == LyricsProviderState.FOUND -> Icon(
                     imageVector = Icons.Rounded.Check,
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = if (current) 1f else 0.75f),
+                    tint = BrandPalette.Cream.copy(alpha = if (current) 1f else 0.75f),
                     modifier = Modifier.size(21.dp),
                 )
                 state == LyricsProviderState.NOT_FOUND || state == LyricsProviderState.UNAVAILABLE || state == LyricsProviderState.API_KEY_REQUIRED -> Icon(
                     imageVector = Icons.Rounded.Close,
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = if (state == LyricsProviderState.API_KEY_REQUIRED) 0.55f else 0.4f),
+                    tint = BrandPalette.Cream.copy(alpha = if (state == LyricsProviderState.API_KEY_REQUIRED) 0.55f else 0.4f),
                     modifier = Modifier.size(20.dp),
                 )
                 else -> Icon(
                     imageVector = Icons.Rounded.Search,
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.7f),
+                    tint = BrandPalette.Cream.copy(alpha = 0.7f),
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -171,14 +170,14 @@ private fun LyricsProviderRow(
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
                 ),
-                color = Color.White.copy(alpha = if (current) 1f else 0.85f),
+                color = BrandPalette.Cream.copy(alpha = if (current) 1f else 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = status,
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = if (current) 0.7f else 0.5f),
+                color = BrandPalette.Cream.copy(alpha = if (current) 0.7f else 0.5f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

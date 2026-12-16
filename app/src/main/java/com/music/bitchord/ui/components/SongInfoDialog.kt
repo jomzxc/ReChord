@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -133,7 +134,7 @@ internal fun SongInfoDialog(song: Song, onDismiss: () -> Unit) {
                                 Text(
                                     text = stringResource(R.string.song_info_error),
                                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.sp),
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.sp),
                                     color = MaterialTheme.colorScheme.error,
                                 )
                             }
@@ -201,10 +202,9 @@ private fun SongInfoRow(label: String, value: String?) {
         Spacer(Modifier.width(12.dp))
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
             if (value == null) {
-                CircularProgressIndicator(
+                ReelLoader(
                     modifier = Modifier.size(14.dp),
                     color = onSurface.copy(alpha = 0.5f),
-                    strokeWidth = 1.75.dp,
                 )
             } else {
                 Text(

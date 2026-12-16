@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
@@ -12,7 +14,6 @@ import com.music.bitchord.playback.PlaybackPosition
 import com.music.bitchord.sharedui.resources.*
 
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -99,7 +100,6 @@ import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.stringArrayResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.scale
@@ -161,7 +161,6 @@ import com.music.bitchord.ui.components.menuAnchor
 import com.music.bitchord.ui.theme.HideStatusBar
 import com.music.bitchord.ui.theme.StatusBarIcons
 import com.music.bitchord.ui.theme.stableStatusBarInsets
-import com.music.bitchord.ui.theme.rememberArtworkTopBandLuminance
 import com.music.bitchord.ui.theme.topBandScrimAlpha
 import com.music.bitchord.ui.LyricsProviderState
 import com.music.bitchord.ui.haptics.Haptic
@@ -392,7 +391,7 @@ private const val PORTRAIT_SCRIM_MAX_ASPECT = 0.7f
 private val PortraitClipScrim = Brush.verticalGradient(
     0f to Color.Transparent,
     0.40f to Color.Transparent,
-    1f to Color.Black.copy(alpha = 0.70f),
+    1f to ArtScrim.copy(alpha = 0.70f),
 )
 
 /**
@@ -1607,7 +1606,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
     val resolvedAccent = artworkAnalysis.accent
     val accentTarget = when {
         resolvedAccent != null -> resolvedAccent
-        artworkAnalysis.unavailable -> Color.White
+        artworkAnalysis.unavailable -> NoArtworkInk
         else -> PlayerAccentMemory.lastResolved
     }
     val trackAccent by animateColorAsState(
@@ -1918,7 +1917,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
     val artScale by animateFloatAsState(
         targetValue = if (isPlaying) 1f else PAUSED_ART_SCALE,
         animationSpec = spring(
-            dampingRatio = Spring.DampingRatioLowBouncy,
+            dampingRatio = 1f,
             stiffness = 420f,
         ),
         label = "artScale",
@@ -2831,7 +2830,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
     val frostOff by PlayerSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val frost = if (frostOff) null else PlayerPlatform.host.rememberPlayerFrost()
     val plainInk = disableBlendEffects
-    CompositionLocalProvider(LocalPlayerAccent provides if (plainInk) Color.White else trackAccent) {
+    CompositionLocalProvider(LocalPlayerAccent provides if (plainInk) NoArtworkInk else trackAccent) {
     FrostedPlayerFrame(
         modifier = modifier,
         // Off where a music video is the backdrop: it can go bright under the
@@ -3120,7 +3119,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                 if (videoStatus != null) {
                                     Text(
                                         videoStatus,
-                                        color = Color.White,
+                                        color = BrandPalette.Cream,
                                         modifier = Modifier.align(Alignment.BottomCenter).padding(8.dp),
                                     )
                                 }
@@ -3241,7 +3240,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxSize()
-                                                .background(Color.Black),
+                                                .background(ArtScrim),
                                         ) {
                                             if (!videoRendered && (videoMode || fullVideoSearching)) {
                                                 VideoLoadingBackdrop(Modifier.fillMaxSize())
@@ -3265,7 +3264,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                             if (videoStatus != null) {
                                                 Text(
                                                     videoStatus,
-                                                    color = Color.White,
+                                                    color = BrandPalette.Cream,
                                                     modifier = Modifier.align(Alignment.BottomCenter).padding(8.dp),
                                                 )
                                             }
@@ -3438,7 +3437,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                     .fillMaxSize()
                     .onSizeChanged { playerBounds = it }
                     .then(dockHost)
-                    .background(Color.Black),
+                    .background(ArtScrim),
             ) {
                 // Three themes, one rule between them: a full-screen Spotify Canvas
                 // is its own backdrop until a panel opens.
@@ -3714,7 +3713,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                     List(steps) { index ->
                         val progress = index / (steps - 1).toFloat()
                         val factor = (1f - progress).toDouble().pow(1.5).toFloat()
-                        Color.Black.copy(alpha = topGradientAlpha * factor)
+                        ArtScrim.copy(alpha = topGradientAlpha * factor)
                     }
                 }
                 val topScrimBrush = remember(gradientColors) {
@@ -3769,8 +3768,8 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                     Modifier.background(
                                         Brush.verticalGradient(
                                             0.00f to Color.Transparent,
-                                            SPOTIFY_DECK_TOP_FADE_FRACTION to Color.Black.copy(alpha = 0.40f),
-                                            1.00f to Color.Black.copy(alpha = 0.40f),
+                                            SPOTIFY_DECK_TOP_FADE_FRACTION to ArtScrim.copy(alpha = 0.40f),
+                                            1.00f to ArtScrim.copy(alpha = 0.40f),
                                         ),
                                     )
                                 } else {
@@ -3825,7 +3824,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                     Box(
                         Modifier.matchParentSize()
                             .graphicsLayer { alpha = spotifyCanvasDim.value }
-                            .background(Color.Black),
+                            .background(ArtScrim),
                     )
                 }
 
@@ -3901,6 +3900,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                         if (!hideSongStatus) {
                             WhileShown({ !collapseAlmostDone }) {
                                 PlaybackOriginCaption(
+                                    onArt = true,
                                     text = playbackOriginText(song, playedBy),
                                     onClick = openPlaybackOrigin,
                                     textAlign = TextAlign.Center,
@@ -4494,7 +4494,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                         // sleeve visible again for the incoming still, not its
                                         // square empty-state tile over the outgoing video.
                                         if (!heroMode || pair?.liveOutgoing != true || stillTakesOver() || gesturePair != null) {
-                                            drawRect(Color.Black.copy(alpha = 0.18f))
+                                            drawRect(ArtScrim.copy(alpha = 0.18f))
                                             drawContent()
                                         }
                                     },
@@ -4504,7 +4504,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                     Icon(
                                         imageVector = BitChordIcons.MusicNote,
                                         contentDescription = null,
-                                        tint = Color.White.copy(alpha = 0.35f),
+                                        tint = BrandPalette.Cream.copy(alpha = 0.35f),
                                         modifier = Modifier
                                             .size(40.dp)
                                             .graphicsLayer {
@@ -4788,7 +4788,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                             Modifier
                                                 .fillMaxSize()
                                                 .clip(RoundedCornerShape(10.dp))
-                                                .background(Color.Black),
+                                                .background(ArtScrim),
                                         )
                                     }
                                     if (videoMode) {
@@ -4801,7 +4801,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                                 .clip(RoundedCornerShape(10.dp)),
                                         )
                                     } else if (videoStatus != null) {
-                                        Text(videoStatus, color = Color.White,
+                                        Text(videoStatus, color = BrandPalette.Cream,
                                             modifier = Modifier.align(Alignment.Center).padding(8.dp))
                                     }
                                     VideoCornerControls(
@@ -4892,7 +4892,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                     val song = infoSong
                                     var titleOverflowing by remember { mutableStateOf(false) }
                                     val scrolling = scrolls()
-                                    val artistColor = LocalPlayerAccent.current.copy(alpha = 0.72f)
+                                    val artistColor = PlayerInk.copy(alpha = 0.72f)
                                     Column {
                                         MarqueeText(
                                             text = song.title,
@@ -4901,7 +4901,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                                 fontSize = 20.sp,
                                                 shadow = Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 4f),
                                             ),
-                                            color = LocalPlayerAccent.current,
+                                            color = PlayerInk,
                                             enabled = scrolling,
                                             // Before the title, in the artist line's
                                             // colour.

@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.brand
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import android.app.Activity
 import android.net.Uri
 import android.widget.Toast
@@ -47,7 +50,7 @@ import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -69,7 +72,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -298,7 +300,7 @@ internal fun ArtworkPickerDialog(
                 contentColor = scheme.onSurface,
                 border = BorderStroke(
                     if (useGlass) GLASS_EDGE_WIDTH else 1.dp,
-                    if (useGlass) GLASS_EDGE_COLOR else scheme.outline,
+                    if (useGlass) GLASS_EDGE_COLOR else MaterialTheme.brand.border,
                 ),
                 tonalElevation = 0.dp,
             ) {
@@ -415,7 +417,7 @@ internal fun ArtworkPickerDialog(
                                     LinearProgressIndicator(
                                         progress = { (progressDone.toFloat() / progressTotal.coerceAtLeast(1)).coerceIn(0f, 1f) },
                                         modifier = Modifier.fillMaxWidth(),
-                                        color = scheme.primary,
+                                        color = MaterialTheme.brand.accentStrong,
                                         trackColor = scheme.onSurface.copy(alpha = 0.14f),
                                     )
                                     Spacer(Modifier.height(6.dp))
@@ -427,7 +429,7 @@ internal fun ArtworkPickerDialog(
                                 } else {
                                     LinearProgressIndicator(
                                         modifier = Modifier.fillMaxWidth(),
-                                        color = scheme.primary,
+                                        color = MaterialTheme.brand.accentStrong,
                                         trackColor = scheme.onSurface.copy(alpha = 0.14f),
                                     )
                                 }
@@ -501,7 +503,7 @@ internal fun ArtworkPickerDialog(
                             keyboardActions = KeyboardActions(onSearch = { runSearch(query) }),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = scheme.primary,
-                                unfocusedBorderColor = if (useGlass) GLASS_EDGE_COLOR else scheme.outline,
+                                unfocusedBorderColor = if (useGlass) GLASS_EDGE_COLOR else MaterialTheme.brand.border,
                                 focusedTextColor = scheme.onSurface,
                                 unfocusedTextColor = scheme.onSurface,
                                 cursorColor = scheme.primary,
@@ -608,7 +610,7 @@ internal fun ArtworkPickerDialog(
                         if (saving) {
                             LinearProgressIndicator(
                                 modifier = Modifier.fillMaxWidth(),
-                                color = scheme.primary,
+                                color = MaterialTheme.brand.accentStrong,
                                 trackColor = scheme.onSurface.copy(alpha = 0.14f),
                             )
                             Spacer(Modifier.height(8.dp))
@@ -624,9 +626,8 @@ internal fun ArtworkPickerDialog(
                         ) {
                             when {
                                 searching -> {
-                                    CircularProgressIndicator(
+                                    ReelLoader(
                                         modifier = Modifier.size(28.dp),
-                                        strokeWidth = 2.5.dp,
                                         color = scheme.primary,
                                     )
                                 }
@@ -737,14 +738,14 @@ private fun ArtworkCandidateTile(
             Text(
                 text = badge,
                 style = MaterialTheme.typography.labelSmall,
-                color = Color.White,
+                color = BrandPalette.Cream,
                 maxLines = 1,
                 softWrap = false,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(5.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(Color.Black.copy(alpha = 0.65f))
+                    .background(ArtScrim.copy(alpha = 0.85f))
                     .padding(horizontal = 5.dp, vertical = 2.dp),
             )
         }

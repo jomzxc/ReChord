@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.TABULAR_NUMBERS
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Size
@@ -66,10 +69,12 @@ import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.CastConnected
 import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.Earbuds
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Speaker
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Watch
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -93,6 +98,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -183,25 +189,38 @@ internal fun PlaybackOriginCaption(
     /** Inside the touch target, so it widens what a finger can hit. */
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    /** Straight on the cover, which can be any colour: a dark layer goes behind the text. */
+    onArt: Boolean = false,
 ) {
-    val chrome = LocalPlayerChrome.current
+    val chrome = LocalPlayerChrome.current && !onArt
     Text(
         text = text,
         style = MaterialTheme.typography.labelSmall.copy(
             shadow = Shadow(
-                color = Color.Black.copy(alpha = 0.55f),
+                color = ArtScrim.copy(alpha = 0.55f),
                 offset = Offset(0f, 1f),
                 blurRadius = 4f,
             ),
         ),
-        color = LocalPlayerAccent.current.copy(alpha = if (chrome) CHROME_FULL_ALPHA else 1f),
+        color = PlayerInk.copy(alpha = if (chrome) CHROME_FULL_ALPHA else 1f),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         textAlign = textAlign,
         modifier = modifier
             .additiveChrome(chrome)
             .clickable(onClick = onClick)
-            .padding(contentPadding),
+            .padding(contentPadding)
+            // Drawn past the text's own bounds, so the layer takes no space.
+            .then(if (!onArt) Modifier else Modifier.drawBehind {
+                val padX = 8.dp.toPx()
+                val padY = 3.dp.toPx()
+                drawRoundRect(
+                    color = ArtScrim.copy(alpha = 0.8f),
+                    topLeft = Offset(-padX, -padY),
+                    size = Size(size.width + padX * 2f, size.height + padY * 2f),
+                    cornerRadius = CornerRadius(size.height / 2f + padY),
+                )
+            }),
     )
 }
 
@@ -258,14 +277,14 @@ internal fun PlayerScrubber(
                 .offset(y = -SCRUBBER_LABEL_LIFT),
         ) {
             // Drawn like the artist line: the same accent ink, added the same way.
-            val timeColor = LocalPlayerAccent.current.copy(alpha = 0.65f)
+            val timeColor = PlayerInk.copy(alpha = 0.65f)
             Row(
                 modifier = Modifier.fillMaxWidth().additiveChrome(LocalPlayerChrome.current),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
                     text = formatTime((shown * durationMs).toLong()),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = TABULAR_NUMBERS),
                     color = timeColor,
                 )
                 Text(
@@ -274,7 +293,7 @@ internal fun PlayerScrubber(
                     } else {
                         "-" + formatTime(durationMs - (shown * durationMs).toLong())
                     },
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = TABULAR_NUMBERS),
                     color = timeColor,
                 )
             }
@@ -325,7 +344,7 @@ private fun MixingLabel(pulse: MixPulse, modifier: Modifier = Modifier) {
             fontWeight = FontWeight.Medium,
             fontSize = (MaterialTheme.typography.labelMedium.fontSize.value + BADGE_SIZE_BUMP).sp,
         ),
-        color = LocalPlayerAccent.current.copy(alpha = 0.85f),
+        color = PlayerInk.copy(alpha = 0.85f),
         maxLines = 1,
     )
 }
@@ -429,7 +448,7 @@ internal fun SleeveNerdStats(
             }.collectAsStateWithLifecycle(initialValue = PlayerPlatform.host.party.value.inParty)
             val nerdStyle = MaterialTheme.typography.labelSmall.copy(
                 shadow = Shadow(
-                    color = Color.Black.copy(alpha = 0.55f),
+                    color = ArtScrim.copy(alpha = 0.55f),
                     offset = Offset(0f, 1f),
                     blurRadius = 4f,
                 ),
@@ -440,7 +459,7 @@ internal fun SleeveNerdStats(
                     text = stats.orEmpty(),
                     modifier = if (stats == null) Modifier.clearAndSetSemantics {} else Modifier,
                     style = nerdStyle,
-                    color = Color.White.copy(alpha = 0.65f),
+                    color = BrandPalette.Cream.copy(alpha = 0.65f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
@@ -467,7 +486,7 @@ internal fun SleeveNerdStats(
                     Text(
                         text = summary,
                         style = nerdStyle,
-                        color = Color.White.copy(alpha = 0.5f),
+                        color = BrandPalette.Cream.copy(alpha = 0.5f),
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Clip,
@@ -555,7 +574,7 @@ internal fun BestPartPill(
                 Icon(
                     imageVector = BitChordIcons.MusicNote,
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BrandPalette.Cream,
                     modifier = Modifier.size(15.dp),
                 )
                 Spacer(Modifier.width(6.dp))
@@ -563,7 +582,7 @@ internal fun BestPartPill(
                     text = label,
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.W700,
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                     maxLines = 1,
                 )
             }
@@ -633,9 +652,8 @@ internal fun TransportRow(
         )
         if (isLoading) {
             Box(Modifier.size(playTouch), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(
-                    color = LocalPlayerAccent.current,
-                    strokeWidth = 3.dp,
+                ReelLoader(
+                    color = PlayerInk,
                     modifier = Modifier.size(if (compact) 30.dp else 38.dp),
                 )
             }
@@ -686,7 +704,7 @@ internal fun VolumeRow(
         Icon(
             Icons.AutoMirrored.Rounded.VolumeDown,
             contentDescription = null,
-            tint = LocalPlayerAccent.current.copy(alpha = 0.65f),
+            tint = PlayerInk.copy(alpha = 0.65f),
             modifier = Modifier.size(20.dp).vibrantChrome(chrome),
         )
         Spacer(Modifier.width(10.dp))
@@ -702,7 +720,7 @@ internal fun VolumeRow(
         Icon(
             Icons.AutoMirrored.Rounded.VolumeUp,
             contentDescription = null,
-            tint = LocalPlayerAccent.current.copy(alpha = 0.65f),
+            tint = PlayerInk.copy(alpha = 0.65f),
             modifier = Modifier.size(20.dp).vibrantChrome(chrome),
         )
     }
@@ -938,7 +956,7 @@ internal fun CircleGlyph(
             Icon(
                 imageVector = glyph,
                 contentDescription = contentDescription,
-                tint = LocalPlayerAccent.current,
+                tint = PlayerInk,
                 modifier = Modifier.size(19.dp),
             )
         }
@@ -951,7 +969,7 @@ private fun discFill(chrome: Boolean, alpha: Float = CIRCLE_DISC_ALPHA): Color =
     if (chrome) {
         VibrantChromeInk.copy(alpha = (alpha * CIRCLE_DISC_DODGE_GAIN).coerceAtMost(1f))
     } else {
-        Color.White.copy(alpha = alpha)
+        BrandPalette.Cream.copy(alpha = alpha)
     }
 
 @Composable
@@ -1000,8 +1018,8 @@ private val DiscPairShape = GenericShape { size, _ ->
 internal fun Modifier.glassRim(shape: Shape): Modifier = border(
     width = 1.dp,
     brush = Brush.verticalGradient(
-        0f to Color.White.copy(alpha = 0.42f),
-        1f to Color.White.copy(alpha = 0.14f),
+        0f to BrandPalette.Cream.copy(alpha = 0.42f),
+        1f to BrandPalette.Cream.copy(alpha = 0.14f),
     ),
     shape = shape,
 )
@@ -1032,7 +1050,7 @@ private fun TransportGlyph(
         targetValue = if (enabled) 1f else 0.3f,
         label = "transportAlpha",
     )
-    val glyphTint = LocalPlayerAccent.current.copy(alpha = alpha)
+    val glyphTint = PlayerInk.copy(alpha = alpha)
     Box(
         modifier = Modifier
             .size(touchSize)
@@ -1174,7 +1192,7 @@ private fun Pill(
         modifier = modifier
             .height(BOTTOM_ACTION_SIZE)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.12f))
+            .background(BrandPalette.Cream.copy(alpha = 0.12f))
             .animateContentSize(
                 animationSpec = spring(
                     dampingRatio = 0.82f,
@@ -1192,7 +1210,7 @@ private fun PillDivider() {
         Modifier
             .width(1.dp)
             .fillMaxHeight()
-            .background(Color.White.copy(alpha = 0.20f)),
+            .background(BrandPalette.Cream.copy(alpha = 0.20f)),
     )
 }
 
@@ -1218,8 +1236,8 @@ private fun rememberOutputGlyph(): OutputGlyph {
             // on the phone itself the button's job is to send it elsewhere.
             null, AudioOutputKind.PHONE -> OutputGlyph(Icons.Rounded.Cast, PILL_OUTPUT_WIDE_SIZE)
             AudioOutputKind.BLUETOOTH -> when (active.form) {
-                BluetoothForm.BUDS -> OutputGlyph(vectorResource(Res.drawable.ic_output_buds), PILL_OUTPUT_BUDS_SIZE)
-                BluetoothForm.SPEAKER -> OutputGlyph(vectorResource(Res.drawable.ic_output_speaker))
+                BluetoothForm.BUDS -> OutputGlyph(Icons.Rounded.Earbuds, PILL_OUTPUT_BUDS_SIZE)
+                BluetoothForm.SPEAKER -> OutputGlyph(Icons.Rounded.Speaker)
                 BluetoothForm.CAR -> OutputGlyph(Icons.Rounded.DirectionsCar)
                 // Headphones doubles as the neutral "some audio device" glyph:
                 // a device that won't say what it is gets that, not a guess.
@@ -1227,7 +1245,7 @@ private fun rememberOutputGlyph(): OutputGlyph {
             }
             AudioOutputKind.WIRED, AudioOutputKind.USB -> OutputGlyph(Icons.Rounded.Headphones)
             AudioOutputKind.HDMI -> OutputGlyph(Icons.Rounded.Tv, PILL_OUTPUT_WIDE_SIZE)
-            AudioOutputKind.OTHER -> OutputGlyph(vectorResource(Res.drawable.ic_output_speaker))
+            AudioOutputKind.OTHER -> OutputGlyph(Icons.Rounded.Speaker)
         }
     }
 }
@@ -1270,7 +1288,7 @@ private fun PillSegment(
             .height(BOTTOM_ACTION_SIZE)
             // Round the highlight and both fades, not inside them — see [CircleGlyph].
             // Keep glyph color independent of the background blend.
-            .background(if (highlighted) Color.White.copy(alpha = 0.14f) else Color.Transparent)
+            .background(if (highlighted) BrandPalette.Cream.copy(alpha = 0.14f) else Color.Transparent)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -1290,9 +1308,9 @@ private fun PillSegment(
             VibrantChromeInk
         } else {
             when {
-                !highlighted -> LocalPlayerAccent.current.copy(alpha = 0.75f)
-                chrome -> LocalPlayerAccent.current.copy(alpha = CHROME_FULL_ALPHA)
-                else -> LocalPlayerAccent.current
+                !highlighted -> PlayerInk.copy(alpha = 0.75f)
+                chrome -> PlayerInk.copy(alpha = CHROME_FULL_ALPHA)
+                else -> PlayerInk
             }
         }
         Crossfade(
@@ -1302,10 +1320,9 @@ private fun PillSegment(
             label = "pillSegmentLoading",
         ) { isLoading ->
             if (isLoading) {
-                CircularProgressIndicator(
+                ReelLoader(
                     modifier = Modifier.size(17.dp),
-                    color = Color.White,
-                    strokeWidth = 2.dp,
+                    color = BrandPalette.Cream,
                 )
             } else if (icon != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1415,7 +1432,7 @@ internal fun OutputCaption(
             text = caption,
             active = isPlaying,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
             ),
@@ -1424,8 +1441,8 @@ internal fun OutputCaption(
     } else {
         Text(
             text = if (badge.inParty) jamName else caption,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-            color = LocalPlayerAccent.current.copy(alpha = 0.65f),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 13.sp),
+            color = PlayerInk.copy(alpha = 0.65f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
@@ -1513,7 +1530,7 @@ private fun BottomGlyph(
     // costs no recomposition. Starts a full window in the past so the first tap
     // is never the one that gets swallowed.
     val lastTap = remember { mutableLongStateOf(-tapWindowMs) }
-    val tileColor = LocalPlayerAccent.current.copy(alpha = BOTTOM_ACTIVE_TILE_ALPHA)
+    val tileColor = PlayerInk.copy(alpha = BOTTOM_ACTIVE_TILE_ALPHA)
     val tileChrome = LocalPlayerChrome.current
     Box(
         modifier = Modifier
@@ -1568,7 +1585,7 @@ private fun BottomGlyph(
         val tint = if (vibrant && chrome) {
             VibrantChromeInk
         } else {
-            LocalPlayerAccent.current.copy(alpha = if (highlighted) 1f else 0.75f)
+            PlayerInk.copy(alpha = if (highlighted) 1f else 0.75f)
         }
         // The same animated artwork ink as transport; no blend that turns
         // bright background regions into white glyphs.
@@ -2105,7 +2122,7 @@ private fun ShimmerText(
     baseAlpha: Float = 0.55f,
 ) {
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
-    val tint = LocalPlayerAccent.current.copy(alpha = if (LocalPlayerChrome.current) CHROME_FULL_ALPHA else 1f)
+    val tint = PlayerInk.copy(alpha = if (LocalPlayerChrome.current) CHROME_FULL_ALPHA else 1f)
     val baseColor = chromeWhite(baseAlpha)
     val allowMotion = active && !reduceAnimation
     val progress = remember { Animatable(0f) }

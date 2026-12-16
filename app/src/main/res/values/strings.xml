@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ReChord</string>
+    <string name="app_name">ReChorded</string>
     <string name="playback_channel_name">Now playing</string>
     <string name="download_channel_name">Downloads</string>
     <string name="download_channel_description">Songs being saved to your Music folder</string>
@@ -25,10 +25,10 @@
     <string name="home">Home</string>
     <string name="play">Play</string>
     <string name="explore">Explore</string>
-    <string name="listen_now">Listen Now</string>
+    <string name="listen_now">Listen now</string>
     <string name="downloads">Downloads</string>
     <string name="downloaded_songs">Downloaded songs</string>
-    <string name="local_music">Local Music</string>
+    <string name="local_music">Local music</string>
     <string name="search_source_youtube" translatable="false">YouTube</string>
     <string name="search_source_addons">Addons</string>
     <string name="search_addons_none">No addons are enabled. Add one in Settings → Sources.</string>
@@ -39,7 +39,7 @@
     <string name="download_addon_not_allowed">%1$s doesn\'t allow downloads, so your songs are being saved from your other sources instead.</string>
     <string name="download_addon_needs_lossless_output">%1$s only serves music while wired, USB or LDAC-class headphones are connected. Downloads skip it until one is, so your songs are being saved from your other sources instead.</string>
     <string name="audio_files_on_device">Audio files on device</string>
-    <string name="on_device">On Device</string>
+    <string name="on_device">On device</string>
     <string name="playlists">Playlists</string>
     <string name="new_playlist">New playlist</string>
     <string name="saved_to_youtube_music">Saved to YouTube Music</string>
@@ -56,7 +56,7 @@
     <string name="auto_recents">Recent</string>
     <string name="auto_liked">Liked songs</string>
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
-    <string name="auto_login_subtitle">Open ReChord on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open ReChorded on your phone to sign in</string>
     <string name="auto_empty_recents_title">No recent songs</string>
     <string name="auto_empty_recents_subtitle">Songs you play will appear here</string>
     <string name="auto_empty_quick_picks_title">No suggestions</string>
@@ -67,7 +67,7 @@
     <string name="auto_empty_liked_subtitle">Tap the heart on a song to save it here</string>
     <string name="auto_empty_offline_title">No offline songs</string>
     <string name="auto_empty_offline_subtitle">Download songs on your phone to listen here</string>
-    <string name="auto_unavailable_title">Content unavailable</string>
+    <string name="auto_unavailable_title">Can’t open this right now</string>
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
     <string name="add_to_playlist">Add to playlist</string>
     <string name="add_to_library">Add to library</string>
@@ -117,7 +117,7 @@
     <string name="search_empty">Search millions of songs on YouTube Music.</string>
     <string name="recent_searches">Recent searches</string>
     <string name="clear">Clear</string>
-    <string name="search_hint">Artists, Songs, Lyrics and More</string>
+    <string name="search_hint">Artists, songs, lyrics and more</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_empty">No settings match “%1$s”</string>
     <string name="recent_search_edit">Edit “%1$s”</string>
@@ -131,7 +131,7 @@
         <item quantity="other">Downloading %1$d songs</item>
     </plurals>
     <string name="source">Sources</string>
-    <string name="direct_source_stream">Direct Source Stream</string>
+    <string name="direct_source_stream">Direct source stream</string>
     <string name="direct_source_stream_in_party">Off while you\'re in a Listen Together party</string>
     <string name="lossless_audio">Lossless audio</string>
     <string name="prefer_lossless">Prefer lossless</string>
@@ -159,24 +159,24 @@
     <string name="select_all">Select all</string>
     <string name="password">Password</string>
     <string name="username">Username</string>
-    <string name="login_failed">Login failed</string>
+    <string name="login_failed">Couldn’t sign in. Please try again.</string>
     <string name="song_cache_cleared">Song cache cleared</string>
     <string name="image_cache_cleared">Image cache cleared</string>
     <string name="no_equalizer">No system equalizer on this device</string>
     <string name="no_dolby_atmos">No Dolby Atmos panel on this device</string>
     <string name="dolby_atmos_open_failed">Couldn’t open Dolby Atmos settings</string>
     <string name="update_available">Update available: v%1$s</string>
-    <string name="software_update">Software Update</string>
-    <string name="update_available_body">ReChord %1$s is available to download.</string>
-    <string name="update_downloading_body">Downloading ReChord %1$s…</string>
-    <string name="update_ready_body">ReChord %1$s is ready to install.</string>
-    <string name="update_failed_body">Couldn’t download ReChord %1$s.</string>
-    <string name="download_now">Download Now</string>
-    <string name="install_now">Install Now</string>
+    <string name="software_update">Software update</string>
+    <string name="update_available_body">ReChorded %1$s is available to download.</string>
+    <string name="update_downloading_body">Downloading ReChorded %1$s…</string>
+    <string name="update_ready_body">ReChorded %1$s is ready to install.</string>
+    <string name="update_failed_body">Couldn’t download ReChorded %1$s.</string>
+    <string name="download_now">Download now</string>
+    <string name="install_now">Install now</string>
     <string name="later">Later</string>
-    <string name="remind_me_later">Remind Me Later</string>
-    <string name="try_again">Try Again</string>
-    <string name="open_releases_page">Open Releases Page</string>
+    <string name="remind_me_later">Remind me later</string>
+    <string name="try_again">Try again</string>
+    <string name="open_releases_page">Open releases page</string>
     <string name="whats_new">What’s new</string>
     <string name="log_copied">Log copied · %1$d lines</string>
     <string name="sign_in_youtube_music">Sign in to YouTube Music</string>
@@ -188,7 +188,7 @@
     <string name="personalized_recommendations">Get personalized recommendations for you</string>
     <string name="play_next">Play next</string>
     <string name="queue">Queue</string>
-    <string name="source_unrecognised">ReChord could not tell what that link is</string>
+    <string name="source_unrecognised">ReChorded can’t tell what that link is</string>
     <string name="source_already_added">Already added as %1$s</string>
     <string name="source_setup_required">Tap to finish setting up</string>
     <string name="source_skipped_by_quality">Not used on %1$s · quality is set to %2$s</string>
@@ -205,7 +205,7 @@
     <string name="widget_previous">Previous</string>
     <string name="widget_artwork">Album art</string>
     <string name="widget_nothing_played">Nothing played yet</string>
-    <string name="widget_open_bitchord">Open ReChord</string>
+    <string name="widget_open_bitchord">Open ReChorded</string>
     <string name="widget_preview_title">Song title</string>
     <string name="widget_preview_artist">Artist</string>
     <string name="widget_pill_label">Now playing 4×1</string>
@@ -254,7 +254,7 @@
     <string name="dolby_atmos_unavailable">This device can\'t play Atmos, so these songs play in their usual version</string>
     <string name="spatial_audio">Spatial audio</string>
     <string name="spatial_audio_subtitle">Widens stereo tracks for a more immersive feel</string>
-    <string name="spatial_audio_on_subtitle">Spatial Audio is ON</string>
+    <string name="spatial_audio_on_subtitle">Spatial audio is on</string>
     <string name="spatial_audio_atmos_subtitle">Paused for this track — Dolby Atmos is already spatial</string>
     <string name="auto_romanize_lyrics">Auto-romanize lyrics</string>
     <string name="auto_romanize_lyrics_subtitle">Automatically show romanized pronunciation for non-Latin lyrics</string>
@@ -269,8 +269,8 @@
     <string name="reset_listening_stats">Reset listening stats</string>
     <string name="reset_listening_stats_subtitle">Clears all Replay stats stored on this device</string>
     <string name="reset_listening_stats_title">Reset listening stats?</string>
-    <string name="reset_listening_stats_warning">This permanently clears all ReChord Replay listening stats and taste history stored on this device. Your songs, playlists, and settings stay untouched.</string>
-    <string name="reset_listening_stats_include_local">Also reset Local Music play history</string>
+    <string name="reset_listening_stats_warning">This permanently clears all ReChorded Replay listening stats and taste history stored on this device. Your songs, playlists, and settings stay untouched.</string>
+    <string name="reset_listening_stats_include_local">Also reset local music play history</string>
     <string name="reset_listening_stats_confirm">Reset</string>
     <string name="reset_listening_stats_done">Listening stats reset</string>
     <string name="import_backup_title">Import a backup?</string>
@@ -281,7 +281,7 @@
     <string name="cancel_all">Cancel all</string>
     <string name="language">Language</string>
     <string name="app_language">App language</string>
-    <string name="app_language_description">Choose the language used by ReChord.</string>
+    <string name="app_language_description">Choose the language used by ReChorded.</string>
     <!-- Hidden tester-code field: tap the App language title 10 times. Not translated: testers only. -->
     <string name="english">English</string>
     <string name="spanish">Spanish</string>
@@ -310,9 +310,9 @@
     <string name="playback">Playback</string>
     <string name="appearance">Appearance</string>
     <string name="storage">Storage</string>
-    <string name="your_data">Backup and Restore</string>
+    <string name="your_data">Backup and restore</string>
     <string name="miscellaneous">Miscellaneous</string>
-    <string name="lossless_hq_audio">Lossless / HQ Audio</string>
+    <string name="lossless_hq_audio">Lossless / HQ audio</string>
     <string name="on_wifi">On Wi-Fi</string>
     <string name="on_mobile_data">On mobile data</string>
     <string name="in_use">In use</string>
@@ -332,12 +332,12 @@
     <string name="skip_silence">Skip silence</string>
     <string name="skip_silence_subtitle">Trim gaps longer than a second</string>
     <string name="skip_silence_float_subtitle">Unavailable on 32-bit float output</string>
-    <string name="content_preferences">Content Preferences</string>
-    <string name="hide_recents">Hide Recents</string>
+    <string name="content_preferences">Content preferences</string>
+    <string name="hide_recents">Hide recents</string>
     <string name="hide_home_videos">Hide videos from Home</string>
     <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
-    <string name="hide_top_picks">Hide Top Picks for You</string>
-    <string name="hide_home_moods">Hide Find Your Mood</string>
+    <string name="hide_top_picks">Hide Top picks for you</string>
+    <string name="hide_home_moods">Hide Find your mood</string>
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
     <string name="prefer_music_only">Prefer music-only version</string>
@@ -346,7 +346,7 @@
     <string name="smart_version_alignment_subtitle">Analyze audio waveforms to match the exact corresponding playback moment</string>
     <string name="equalizer">Equalizer</string>
     <string name="equalizer_subtitle">Tone, 12 bands and balance</string>
-    <string name="equalizer_footer">Shapes the sound inside ReChord, before it reaches the system.</string>
+    <string name="equalizer_footer">Shapes the sound inside ReChorded, before it reaches the system.</string>
     <string name="equalizer_dynamic">Dynamic</string>
     <string name="equalizer_manual">Manual</string>
     <string name="equalizer_tone">Tone</string>
@@ -380,7 +380,7 @@
     <string name="equalizer_bitstream_footer">The equaliser works on decoded audio. This track is passed through as a bitstream for your device to decode, so there are no samples here to filter.</string>
     <string name="system_equalizer">System equalizer</string>
     <string name="system_equalizer_subtitle">Your device\'s own panel</string>
-    <string name="system_equalizer_footer">Runs after ReChord\'s, on the whole audio session. Using both applies both.</string>
+    <string name="system_equalizer_footer">Runs after ReChorded\'s, on the whole audio session. Using both applies both.</string>
     <string name="eq_preset_flat">Flat</string>
     <string name="eq_preset_acoustic">Acoustic</string>
     <string name="eq_preset_bass_boost">Bass boost</string>
@@ -425,27 +425,21 @@
     <string name="app_icon_pixel_neon_cyan" translatable="false">Pixel Neon Cyan</string>
     <string name="app_icon_pixel_neon_violet" translatable="false">Pixel Neon Violet</string>
     <string name="theme">Theme</string>
-    <string name="font">Font</string>
-    <string name="font_default">Default</string>
-    <string name="font_legacy">Legacy</string>
-    <string name="font_default_subtitle">SF Pro Display · Apple Music weights</string>
-    <string name="font_legacy_subtitle">SF Pro Display · Original heavy weights</string>
-    <string name="font_footer">Legacy brings back the heavier, tighter type the app used before it was matched to Apple Music.</string>
     <string name="reduce_animation">Reduce animation</string>
     <string name="reduce_animation_subtitle">Freezes the main player\'s gradient instead of drifting</string>
     <string name="keep_screen_on">Keep screen on</string>
-    <string name="keep_screen_on_subtitle">Prevent the screen from sleeping while using ReChord</string>
+    <string name="keep_screen_on_subtitle">Prevent the screen from sleeping while using ReChorded</string>
     <string name="keep_screen_on_off">Off</string>
-    <string name="keep_screen_on_now_playing">Now Playing</string>
+    <string name="keep_screen_on_now_playing">Now playing</string>
     <string name="keep_screen_on_always">Always</string>
     <string name="reduce_dynamic_blur">Reduce dynamic blur</string>
     <string name="reduce_dynamic_blur_subtitle">Swaps frosted glass for solid fills across the app</string>
     <string name="disable_blend_effects">Disable blend effects</string>
     <string name="disable_blend_effects_subtitle">Shows player icons, text and dark menus in plain white instead of tinting them with the artwork</string>
-    <string name="liquid_glass">Liquid Glass</string>
+    <string name="liquid_glass">Liquid glass</string>
     <string name="liquid_glass_subtitle">Real refracting glass on the floating nav bar. Android 12+ only; uses more GPU.</string>
-    <string name="progressive_blur">Progressive Blur</string>
-    <string name="glass_performance">Better Performance for Glass</string>
+    <string name="progressive_blur">Progressive blur</string>
+    <string name="glass_performance">Better performance for glass</string>
     <string name="liquid_glass_unavailable">Requires Android 12 or newer</string>
     <string name="full_screen_cover_art">Full-screen cover art</string>
     <string name="player_theme">Player theme</string>
@@ -461,7 +455,7 @@
     <string name="artist_signatures_url">Signature API URL</string>
     <string name="artist_signatures_url_hint">https://signatures.example.com</string>
     <string name="artist_signatures_unconfigured">Not configured — tap to set the API URL</string>
-    <string name="artist_signatures_test_failed">Could not reach the API at that URL</string>
+    <string name="artist_signatures_test_failed">Couldn’t reach the API at that address</string>
     <string name="synced_lyrics">Synced lyrics</string>
     <string name="synced_lyrics_subtitle">Lights up the words on the player as they’re sung</string>
     <string name="lyrics_sources">Lyrics sources</string>
@@ -478,7 +472,7 @@
     <string name="hide_volume_bar_subtitle">Removes the volume slider from the main player</string>
     <string name="hide_status_bar_in_player">Hide status bar in player</string>
     <string name="hide_status_bar_in_player_subtitle">Hides the clock, battery and notification icons while the main player is open</string>
-    <string name="hide_song_status">Hide Song Status</string>
+    <string name="hide_song_status">Hide song status</string>
     <string name="show_queue_history">Show queue history</string>
     <string name="show_queue_history_subtitle">Show up to 25 previously played songs above Now playing in the queue</string>
     <string name="hide_song_status_subtitle">Hides the “Playing from” or “Played by” text in the main player</string>
@@ -506,10 +500,10 @@
     <string name="beta">Beta</string>
     <string name="refresh_rate">Refresh rate</string>
     <string name="high_performance_before_enabling">Before enabling</string>
-    <string name="high_performance_battery_warning">First set ReChord\'s battery usage to Unrestricted. Higher refresh rates use more battery, CPU and GPU, and may warm your device.</string>
+    <string name="high_performance_battery_warning">First set ReChorded\'s battery usage to Unrestricted. Higher refresh rates use more battery, CPU and GPU, and may warm your device.</string>
     <string name="open_battery_settings">Open battery settings</string>
     <string name="enable_high_performance_title">Enable high performance mode?</string>
-    <string name="enable_high_performance_confirmation">Enable only if ReChord\'s battery use is set to Unrestricted. Android can still limit the refresh rate when the device is hot or low on power.</string>
+    <string name="enable_high_performance_confirmation">Enable only if ReChorded\'s battery use is set to Unrestricted. Android can still limit the refresh rate when the device is hot or low on power.</string>
     <string name="enable">Enable</string>
     <string name="not_yet">Not yet</string>
     <string name="activity">Activity</string>
@@ -520,7 +514,7 @@
     <string name="activity_playing">Playing</string>
     <string name="activity_watching">Watching</string>
     <string name="add_addon">Add an addon</string>
-    <string name="add_addon_detail">Point ReChord at an addon server you host or were given a link to</string>
+    <string name="add_addon_detail">Point ReChorded at an addon server you host or were given a link to</string>
     <string name="add_to_queue">Add to queue</string>
     <string name="after_this_song">After this song</string>
     <string name="always_on">Always on</string>
@@ -564,7 +558,7 @@
     <string name="discord_artwork_source_youtube_music" translatable="false">YouTube Music</string>
     <string name="discord_artwork_source_youtube_music_detail">Look up covers in YouTube Music</string>
     <string name="discord_artwork_source_off_detail">Show the ReChord icon instead of looking up covers</string>
-    <string name="discord_sign_in_footer">Signing in opens Discord\'s login page. Nothing is typed into ReChord.</string>
+    <string name="discord_sign_in_footer">Signing in opens Discord\'s login page. Nothing is typed into ReChorded.</string>
     <string name="discord_token">Discord token</string>
     <string name="discord_token_description">Paste your Discord account token. It stays encrypted on this device and is sent only to Discord.</string>
     <string name="discord_token_rejected">Discord rejected that token.</string>
@@ -584,7 +578,7 @@
     <string name="pause">Pause</string>
     <string name="shuffle_on">Shuffle on</string>
     <string name="shuffle_off">Shuffle off</string>
-    <string name="audio_pipeline">Audio Pipeline</string>
+    <string name="audio_pipeline">Audio pipeline</string>
     <string name="cast_dialog_title">Cast</string>
     <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
     <string name="cast_searching">Looking for devices…</string>
@@ -595,29 +589,29 @@
     <string name="cast_track_unsupported">This track can\'t be cast</string>
     <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
     <string name="audio_pipeline_subtitle">Live signal path, decoder to output</string>
-    <string name="pipeline_track_info">Track Info</string>
+    <string name="pipeline_track_info">Track info</string>
     <string name="pipeline_decoder">Decoder</string>
     <string name="pipeline_resampler">Resampler</string>
     <string name="pipeline_dsp">DSP</string>
-    <string name="pipeline_output_device">Output Device</string>
+    <string name="pipeline_output_device">Output device</string>
     <string name="pipeline_source">Source</string>
     <string name="pipeline_format">Format</string>
-    <string name="pipeline_bit_depth">Bit Depth</string>
-    <string name="pipeline_sample_rate">Sample Rate</string>
+    <string name="pipeline_bit_depth">Bit depth</string>
+    <string name="pipeline_sample_rate">Sample rate</string>
     <string name="pipeline_bitrate">Bitrate</string>
-    <string name="pipeline_pcm_data_rate" translatable="false">PCM Data Rate</string>
+    <string name="pipeline_pcm_data_rate" translatable="false">PCM data rate</string>
     <string name="pipeline_channels">Channels</string>
-    <string name="pipeline_decoder_name">Decoder Name</string>
-    <string name="pipeline_io_rate">I/O Rate</string>
+    <string name="pipeline_decoder_name">Decoder name</string>
+    <string name="pipeline_io_rate">I/O rate</string>
     <string name="pipeline_type">Type</string>
     <string name="pipeline_cutoff">Cutoff</string>
     <string name="pipeline_quality">Quality</string>
-    <string name="pipeline_pcm_format">PCM Format</string>
-    <string name="pipeline_eq_preset">EQ Preset</string>
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
+    <string name="pipeline_pcm_format">PCM format</string>
+    <string name="pipeline_eq_preset">EQ preset</string>
+    <string name="pipeline_stereo_expand">Stereo expand</string>
     <string name="pipeline_buffers">Buffers</string>
     <string name="pipeline_output_api">Output API</string>
-    <string name="pipeline_device_name">Device Name</string>
+    <string name="pipeline_device_name">Device name</string>
     <string name="mono">Mono</string>
     <string name="stereo">Stereo</string>
     <string name="history">History</string>
@@ -641,15 +635,15 @@
     <string name="nothing_downloading">Nothing downloading</string>
     <string name="nothing_to_explore">Nothing to explore right now</string>
     <string name="no_youtube_music_results">No results from YouTube Music</string>
-    <string name="library_empty">Nothing in your library yet</string>
+    <string name="library_empty">Nothing in your library yet. Songs you save appear here.</string>
     <string name="history_sign_in_required">Sign in to see what you have been listening to</string>
-    <string name="history_empty">Nothing played yet</string>
-    <string name="no_results">No results</string>
-    <string name="downloaded_playlist_empty">Nothing from this playlist remains on this device</string>
+    <string name="history_empty">Nothing played yet. Play a song to start your history.</string>
+    <string name="no_results">No results. Try another search.</string>
+    <string name="downloaded_playlist_empty">None of this playlist is on this device any more</string>
     <string name="no_local_audio_found">No audio files found on this device</string>
     <string name="no_internet_connection">No internet connection</string>
     <string name="youtube_request_rejected">YouTube Music rejected the request. Try signing in again.</string>
-    <string name="something_went_wrong">Something went wrong</string>
+    <string name="something_went_wrong">That didn’t work. Please try again.</string>
     <string name="playlist_edit_failed">Couldn\'t update the playlist. Please try again.</string>
     <string name="unknown_artist">Unknown artist</string>
     <plurals name="downloads_failed_count">
@@ -675,8 +669,8 @@
     <string name="your_playlists">Your playlists</string>
     <string name="who_can_see_it">Who can see it</string>
     <string name="about_artist">About the artist</string>
-    <string name="recent_album">Recent Album</string>
-    <string name="recent_single">Recent Single</string>
+    <string name="recent_album">Recent album</string>
+    <string name="recent_single">Recent single</string>
     <string name="recent_ep">Recent EP</string>
     <string name="about_album">About the album</string>
     <string name="nothing_matches">Nothing here matches “%1$s”</string>
@@ -724,11 +718,11 @@
     <string name="listenbrainz_token_description">Paste your ListenBrainz user token to enable scrobbling.</string>
     <string name="listening_history">Listening history</string>
     <string name="lyrics_sources_order">Drag to reorder sources. Order breaks ties between equally suitable lyrics.</string>
-    <string name="addon_url_description">Paste the addon’s URL — either its root or its manifest.json. ReChord reads what it can search and stream, then asks it for tracks over plain HTTP.</string>
+    <string name="addon_url_description">Paste the addon’s URL — either its root or its manifest.json. ReChorded reads what it can search and stream, then asks it for tracks over plain HTTP.</string>
     <string name="monthly_listeners">%1$s monthly listeners</string>
     <string name="name">Name</string>
     <string name="no_playlists_yet">No playlists yet. Use the row above to create one.</string>
-    <string name="no_tracks_here">No tracks here</string>
+    <string name="no_tracks_here">No songs here yet</string>
     <string name="not_connected">Not connected</string>
     <string name="one_hour">1 hour</string>
     <string name="open_album">Open album</string>
@@ -759,7 +753,7 @@
     <string name="reset_order">Reset</string>
     <string name="not_interested">Not interested</string>
     <string name="tune_radio_to_this">Tune radio to this</string>
-    <string name="saved_to_downloads">Saved to Downloads</string>
+    <string name="saved_to_downloads">Saved to downloads</string>
     <string name="saved_to_youtube_music_account">Saved to your YouTube Music account</string>
     <string name="scrobbling_footer">Scrobble your listens to Last.fm and ListenBrainz.</string>
     <string name="scrobbling_paused_footer">Last.fm and ListenBrainz are paused for this release and will return later. Existing connections remain saved.</string>
@@ -776,7 +770,7 @@
     <string name="sleep_timer_custom">Custom</string>
     <string name="start_sleep_timer">Start timer</string>
     <string name="sources_no_lossless">No enabled source can provide lossless audio. Add an addon to play lossless files without transcoding.</string>
-    <string name="sources_order_footer">If a source does not have a track or cannot be reached, ReChord tries the next one. Sources above YouTube can replace its recording when they return a better version.</string>
+    <string name="sources_order_footer">If a source does not have a track or cannot be reached, ReChorded tries the next one. Sources above YouTube can replace its recording when they return a better version.</string>
     <string name="sources_order_header">Sources, tried in this order</string>
     <string name="sources_quality_capped">This connection is set below High quality, so streams are transcoded to fit that limit. Downloads are unaffected.</string>
     <string name="jiosaavn_mismatch_warning">May match the wrong version of a song. Enable at your own risk.</string>
@@ -822,7 +816,7 @@
     <string name="biggest_day_note">Your biggest day was %1$s with %2$s of listening.</string>
     <string name="close_replay">Close Replay</string>
     <string name="couldnt_draw_picture">Could not create the picture</string>
-    <string name="default_replay_holder">ReChord listener</string>
+    <string name="default_replay_holder">ReChorded listener</string>
     <string name="different_albums">Different albums</string>
     <string name="genres_pending">Genres will appear as your listening history grows</string>
     <string name="hour_am">%1$d AM</string>
@@ -854,7 +848,7 @@
     <string name="replay_artist_focus">One artist</string>
     <string name="replay_artist_start">All month, </string>
     <string name="replay_artist_start_week">This week, </string>
-    <string name="replay_empty_description">Listen a little more and ReChord will turn your history into a Replay.</string>
+    <string name="replay_empty_description">Listen a little more and ReChorded will turn your history into a Replay.</string>
     <string name="replay_genre_end"> shaped your sound.</string>
     <string name="replay_genre_focus">Your genres</string>
     <string name="replay_genre_start">Together, </string>
@@ -880,7 +874,7 @@
     <string name="replay_summary_start">Your </string>
     <string name="replay_summary_end_week">week</string>
     <string name="saved">Saved</string>
-    <string name="saved_bang">Saved!</string>
+    <string name="saved_bang">Saved</string>
     <string name="share_my_replay">Share my Replay</string>
     <string name="share_your_lyrics">Send your lyrics card</string>
     <string name="share_your_replay">Share your Replay</string>
@@ -928,7 +922,7 @@
     <string name="webdav_subtitle">Music on your server</string>
     <string name="webdav_not_configured">Connect a server under Sources</string>
     <string name="webdav_empty">No audio files found on the WebDAV server. Check the URL in Settings.</string>
-    <string name="webdav_description">Point ReChord at a WebDAV music folder — your Nextcloud Music directory or any server speaking WebDAV.</string>
+    <string name="webdav_description">Point ReChorded at a WebDAV music folder — your Nextcloud Music directory or any server speaking WebDAV.</string>
     <string name="webdav_server_url">Server URL</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">Disconnect</string>
@@ -945,7 +939,7 @@
     <string name="smb_subtitle">Music on a file share</string>
     <string name="smb_not_configured">Connect a share under Sources</string>
     <string name="smb_empty">No audio files found on the SMB share. Check the server in Sources.</string>
-    <string name="smb_description">Point ReChord at a shared music folder — a NAS or Windows share speaking SMB.</string>
+    <string name="smb_description">Point ReChorded at a shared music folder — a NAS or Windows share speaking SMB.</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">Share name, e.g. Music</string>
     <string name="smb_folder_hint">Folder inside the share, e.g. media/music (optional)</string>
@@ -995,11 +989,11 @@
     </plurals>
     <string name="no_local_albums">Nothing here belongs to an album or playlist yet. Download a complete album or playlist and it will appear here.</string>
     <string name="no_local_albums_device">No albums yet. Songs are grouped into albums by their tags, so files without an album tag stay in Songs.</string>
-    <string name="no_tracks_device">No music found. Choose where to look with Manage folders in the menu, and check that ReChord can read your music.</string>
+    <string name="no_tracks_device">No music found. Choose where to look with Manage folders in the menu, and check that ReChorded can read your music.</string>
     <string name="local_invert_selection">Invert selection</string>
     <string name="local_recently_added_note">Latest %1$d songs added</string>
     <string name="play_your_replay">Play your Replay</string>
-    <string name="counted_on_device_with_bitchord">Counted on this device with ReChord</string>
+    <string name="counted_on_device_with_bitchord">Counted on this device with ReChorded</string>
     <string name="this_month">This month</string>
     <string name="replay_this_week">This week</string>
     <string name="replay_period_weekly">Weekly</string>
@@ -1072,7 +1066,7 @@
     <string name="listen_together_code">Party code</string>
     <string name="listen_together_code_footer">Read it out or send it. O and I aren’t used, so an “oh” is always a zero.</string>
     <string name="copy_code">Copy code</string>
-    <string name="listen_together_share_text">Listen with me on ReChord — party code %1$s</string>
+    <string name="listen_together_share_text">Listen with me on ReChorded — party code %1$s</string>
     <string name="listen_together_now_playing">Now playing</string>
     <string name="listen_together_nothing_playing">Nothing playing yet</string>
     <string name="listen_together_listening">Listening · %1$d of %2$d</string>
@@ -1107,7 +1101,7 @@
     <string name="listen_together_in_sync">In sync · %1$d ms round trip</string>
     <string name="listen_together_custom_server_dialog_title">Join party on custom server?</string>
     <string name="listen_together_custom_server_dialog_message">This party is hosted on an external server:\n\n%1$s\n\nDo you want to switch your party server and join party %2$s?</string>
-    <string name="listen_together_custom_server_switch_and_join">Switch &amp; Join</string>
+    <string name="listen_together_custom_server_switch_and_join">Switch &amp; join</string>
     <string name="listen_together_official_server_dialog_title">Switch to official server?</string>
     <string name="listen_together_official_server_dialog_message">This party is hosted on the official ReChord server.\n\nDo you want to switch back to the official server and join party %1$s?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Couldn’t join party: %1$s. Remaining in party %2$s.</string>
@@ -1143,17 +1137,17 @@
     <string name="output_precision">Output precision</string>
 
 
-    <string name="bit_perfect_output">Bit-Perfect Output</string>
+    <string name="bit_perfect_output">Bit-Perfect output</string>
     <string name="bit_perfect_bypassed_footer">Bit-Perfect output is ready, so the faded settings are bypassed and Dolby Atmos versions aren\'t requested. They work again when the DAC is disconnected or the mode is off.</string>
-    <string name="bit_perfect_sheet_warning">Sends the track to the DAC unchanged. The equalizer, loudness normalization, crossfade, Automix, playback speed and ReChord\'s volume are bypassed.</string>
-    <string name="bit_perfect_mode_off_subtitle">Audio goes through Android\'s mixer and ReChord\'s effects.</string>
+    <string name="bit_perfect_sheet_warning">Sends the track to the DAC unchanged. The equalizer, loudness normalization, crossfade, Automix, playback speed and ReChorded\'s volume are bypassed.</string>
+    <string name="bit_perfect_mode_off_subtitle">Audio goes through Android\'s mixer and ReChorded\'s effects.</string>
     <string name="bit_perfect_mode_usb_android">USB DAC</string>
     <string name="bit_perfect_mode_usb_android_request">Uses Android 14 Bit-Perfect output for USB DACs, and automatically uses the built-in Hi-Res DAC on wired or DAP outputs.</string>
-    <string name="bit_perfect_usb_no_profiles">High-Precision USB Audio</string>
-    <string name="usb_standard_android">High-Precision USB Audio</string>
+    <string name="bit_perfect_usb_no_profiles">High-precision USB audio</string>
+    <string name="usb_standard_android">High-precision USB audio</string>
     <string name="pipeline_usb_mode">USB mode</string>
-    <string name="bit_perfect_usb_format_mismatch">High-Precision USB Audio (format adapted)</string>
-    <string name="bit_perfect_usb_request_failed">High-Precision USB Audio</string>
+    <string name="bit_perfect_usb_format_mismatch">High-precision USB audio (format adapted)</string>
+    <string name="bit_perfect_usb_request_failed">High-precision USB audio</string>
     <string name="bit_perfect_status_usb_waiting">Waiting for Android to confirm a supported USB output</string>
     <string name="bit_perfect_status_usb_pcm_changed">%1$s · USB output (audio adjusted)</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 opens the DAC at each track\'s own rate and bit depth, without mixing or resampling.</string>
@@ -1162,13 +1156,13 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">For music players with their own DAC. Opens the headphone or line output exclusively at each track\'s own rate. Not every device grants exclusive mode.</string>
     <string name="bit_perfect_requires_android_8_1">Requires Android 8.1 or later</string>
     <string name="bit_perfect_mode_usb_direct">USB DAC (direct driver)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">ReChord drives USB DACs directly on any Android version (asks for USB permission), and automatically uses the built-in Hi-Res DAC on wired or DAP outputs.</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">ReChorded drives USB DACs directly on any Android version (asks for USB permission), and automatically uses the built-in Hi-Res DAC on wired or DAP outputs.</string>
     <string name="dac_volume">DAC volume</string>
     <string name="dac_volume_subtitle">Set on the DAC itself; the music is not scaled</string>
     <string name="usb_allow_fixed_volume">Allow DACs without volume control</string>
     <string name="usb_allow_fixed_volume_subtitle">Otherwise such a DAC plays through normal output</string>
     <string name="usb_allow_fixed_volume_confirm_title">Play at full scale?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">ReChord can\'t set this kind of DAC\'s volume, so it plays at full scale and only the DAC\'s own knob, if it has one, controls loudness. This can be dangerously loud with sensitive headphones.</string>
+    <string name="usb_allow_fixed_volume_confirm_message">ReChorded can\'t set this kind of DAC\'s volume, so it plays at full scale and only the DAC\'s own knob, if it has one, controls loudness. This can be dangerously loud with sensitive headphones.</string>
     <string name="convert_for_limited_dac">Adapt for limited DACs</string>
     <string name="convert_for_limited_dac_subtitle">USB and wired. Resamples only when a track is above your DAC\'s top sample rate.</string>
     <string name="advanced_audio">Advanced audio</string>
@@ -1180,7 +1174,7 @@
     <string name="usb_dac_driver_direct">Direct USB</string>
     <string name="wired_hires_output">Built-in DAC / Wired output</string>
     <string name="wired_hires_output_subtitle">Headphone jack only. Auto plays hi-res directly; AudioTrack keeps 32-bit float precision.</string>
-    <string name="wired_hires_auto">Direct (Auto)</string>
+    <string name="wired_hires_auto">Direct (auto)</string>
     <string name="wired_hires_standard">AudioTrack</string>
     <string name="output_precision_subtitle">Auto preserves hi-res tracks on supported DACs, DAPs, and LDAC.</string>
     <string name="bit_perfect_off_summary">Off · Equalizer and effects enabled</string>
@@ -1190,17 +1184,17 @@
     <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-bit · DAC max, converted from this track\'s format</string>
     <string name="bit_perfect_status_inexact">%1$s · Direct output (lossy source)</string>
     <string name="bit_perfect_status_waiting">Waiting for a lossless track on a supported output</string>
-    <string name="bit_perfect_standard_output">High-Precision Audio</string>
-    <string name="local_album_artists">Album Artists</string>
-    <string name="local_recently_added">Recently Added</string>
+    <string name="bit_perfect_standard_output">High-precision audio</string>
+    <string name="local_album_artists">Album artists</string>
+    <string name="local_recently_added">Recently added</string>
     <string name="local_existing_library">Existing library</string>
-    <string name="local_singles_other">Singles &amp; Other tracks</string>
+    <string name="local_singles_other">Singles &amp; other tracks</string>
     <string name="bit_perfect_status_unavailable">Not available for this track (%1$s)</string>
 
     <string name="loudness_normalization">Loudness normalization</string>
 
     <string name="loudness_normalization_subtitle">Levels every track to the same loudness</string>
-    <string name="loudness_off_on_speaker">Disable on Phone Speaker</string>
+    <string name="loudness_off_on_speaker">Disable on phone speaker</string>
     <string name="loudness_off_on_speaker_subtitle">Turns loudness normalization off while playing on the phone\'s speaker</string>
     <string name="play_resets_shuffle">Play resets shuffle</string>
     <string name="play_resets_shuffle_subtitle">Off: Play keeps shuffle as you left it. On: Play on an album or playlist turns shuffle off so it plays in order.</string>
@@ -1305,7 +1299,7 @@
 
     <string name="shelf_from_the_community">From the community</string>
 
-    <string name="shelf_youtube_charts">YouTube Charts</string>
+    <string name="shelf_youtube_charts">YouTube charts</string>
 
     <string name="shelf_trending">Trending</string>
 
@@ -1371,7 +1365,7 @@
     <string name="spotify_import_language_preference" translatable="false">Language preference</string>
     <string name="spotify_import_language_hint" translatable="false">e.g. Punjabi, Marathi, Korean…</string>
     <string name="spotify_library_subtitle">Your Spotify playlists</string>
-    <string name="onboarding_title">Millions of songs, stream on ReChord</string>
+    <string name="onboarding_title">Millions of songs, stream on ReChorded</string>
     <string name="onboarding_name_prompt">What should we call you?</string>
     <string name="onboarding_name_hint">Your name</string>
     <string name="onboarding_name_footer">Friends see this when you Listen Together. You can change it later in Settings.</string>
@@ -1381,17 +1375,17 @@
     <string name="onboarding_sign_in_google">Sign in with Google</string>
     <string name="onboarding_skip_sign_in">Skip sign in</string>
     <string name="onboarding_back">Back</string>
-    <string name="song_info">Song Info</string>
+    <string name="song_info">Song info</string>
     <string name="song_info_album">Album</string>
     <string name="song_info_release_date">Release date</string>
     <string name="song_info_views">Plays / views</string>
     <string name="song_info_likes">Likes</string>
     <string name="song_info_comments">Comments</string>
     <string name="song_info_unavailable">Not available</string>
-    <string name="song_info_error">Some information could not be loaded.</string>
+    <string name="song_info_error">Couldn’t load some of the details.</string>
     <string name="song_info_retry">Retry</string>
     <!-- Settings: BitChord for Wear OS -->
-    <string name="wear_os_section">ReChord for Wear OS</string>
+    <string name="wear_os_section">ReChorded for Wear OS</string>
     <string name="wear_os_page_title">Wear OS</string>
     <string name="wear_os_your_watches">Your watches</string>
     <string name="wear_os_value_none">No watch</string>
@@ -1401,7 +1395,7 @@
     <string name="wear_os_no_watch">No watch connected</string>
     <string name="wear_os_no_watch_subtitle">Pair a Wear OS watch with this phone in its companion app first.</string>
     <string name="wear_os_checking">Checking…</string>
-    <string name="wear_os_not_installed">ReChord isn’t on this watch</string>
+    <string name="wear_os_not_installed">ReChorded isn’t on this watch</string>
     <string name="wear_os_up_to_date">Up to date · %1$s</string>
     <string name="wear_os_update_available">Update available</string>
     <string name="wear_os_unknown">Installed · couldn’t check the version</string>
@@ -1418,28 +1412,28 @@
     <string name="wear_os_searching">Looking for your watch on Wi-Fi…</string>
     <string name="wear_os_found">Found your watch</string>
     <string name="wear_os_pairing">Pairing…</string>
-    <string name="wear_os_installing">Installing ReChord on your watch…</string>
+    <string name="wear_os_installing">Installing ReChorded on your watch…</string>
     <string name="wear_os_installed">Installed. You can turn Wireless debugging off again.</string>
     <string name="wear_os_failed">That didn’t work (%1$s). Check the code and try again.</string>
     <string name="wear_os_unsupported">Installing on a watch needs Android 11 or later on this phone.</string>
     <string name="wear_os_code_hint">Pairing code</string>
     <string name="wear_os_done">Done</string>
     <string name="signed_by">Signed by %1$s</string>
-    <string name="find_your_mood">Find Your Mood</string>
+    <string name="find_your_mood">Find your mood</string>
     <string name="no_audio_version">No audio version found for this video</string>
     <string name="no_video_version">No video version found for this song</string>
     <string name="video_picture_unavailable">Couldn’t show synced video. Audio is unchanged.</string>
     <string name="version_switch_in_party">Everyone in Listen Together hears the same version</string>
-    <string name="diwali_title">ReChord wishes you a Happy Diwali</string>
+    <string name="diwali_title">ReChorded wishes you a happy Diwali</string>
     <string name="diwali_subtitle">May this festival of lights fill your home with joy and your days with music.</string>
-    <string name="diwali_cta">Let\'s Celebrate</string>
+    <string name="diwali_cta">Let\'s celebrate</string>
     <string name="usb_volume_software_active">Direct USB · Software volume</string>
-    <string name="usb_volume_software_inexact">Direct USB (Software volume)</string>
+    <string name="usb_volume_software_inexact">Direct USB (software volume)</string>
     <string name="usb_volume_fixed">Fixed volume</string>
     <string name="usb_volume_waiting">Waiting for Direct USB · Android media volume during fallback</string>
     <string name="usb_volume_android">Android media volume</string>
     <string name="usb_software_volume">Direct USB app volume</string>
-    <string name="usb_software_volume_subtitle">On: Direct USB stays active and ReChord sets the volume for DACs that have no volume control of their own.\nOff: those DACs play through Android\'s USB audio instead.</string>
+    <string name="usb_software_volume_subtitle">On: Direct USB stays active and ReChorded sets the volume for DACs that have no volume control of their own.\nOff: those DACs play through Android\'s USB audio instead.</string>
     <string name="usb_volume_fixed_permission">Allow fixed-volume fallback</string>
     <string name="playlist_link_title" translatable="false">Import playlist from link</string>
     <string name="playlist_link_fetching" translatable="false">Reading playlist…</string>
@@ -1451,29 +1445,29 @@
     <string name="local_scan_unavailable">Music source unavailable · Retry</string>
     <string name="home_featured_carousel">Featured carousel</string>
     <string name="home_show_carousel">Show carousel</string>
-    <string name="home_continue_listening">Continue Listening</string>
+    <string name="home_continue_listening">Continue listening</string>
     <string name="home_new_from_artists">New from your artists</string>
     <string name="home_song_recommendations">Song recommendations</string>
     <string name="home_artist_recommendations">Artist recommendations</string>
     <string name="home_shelves">Home shelves</string>
-    <string name="home_recently_played">Recently Played</string>
+    <string name="home_recently_played">Recently played</string>
     <string name="home_trending">Trending</string>
     <string name="diagnostics">Diagnostics</string>
     <string name="export_diagnostic_log">Export diagnostic log</string>
-    <string name="diagnostic_report_error">Could not open or export the diagnostic report.</string>
-    <string name="now_playing_layout">Now Playing layout</string>
-    <string name="settings_app_appearance">App Appearance</string>
-    <string name="settings_now_playing_skin">Now Playing Skin</string>
-    <string name="settings_lyrics_all_skins">Lyrics (All Skins)</string>
-    <string name="poster_live_lyrics_subtitle">Show live timed lyrics on the Poster screen</string>
+    <string name="diagnostic_report_error">Couldn’t open or export the report.</string>
+    <string name="now_playing_layout">Now playing layout</string>
+    <string name="settings_app_appearance">App appearance</string>
+    <string name="settings_now_playing_skin">Now playing skin</string>
+    <string name="settings_lyrics_all_skins">Lyrics (all skins)</string>
+    <string name="poster_live_lyrics_subtitle">Show live timed lyrics on the poster screen</string>
     <string name="lyrics_style">Lyrics style</string>
     <string name="lyrics_style_scope">Applies to expanded Lyrics. Poster uses its own lyric effect.</string>
     <string name="video_mode">Video mode</string>
     <string name="vinyl_appearance">Vinyl appearance</string>
     <string name="poster_visualizer">Curved rim visualizer</string>
-    <string name="poster_visualizer_subtitle">Show live audio bars along the curved Poster edge</string>
+    <string name="poster_visualizer_subtitle">Show live audio bars along the curved poster edge</string>
     <string name="poster_interactive_lyrics">Interactive lyrics</string>
-    <string name="poster_interactive_lyrics_subtitle">Show expressive animated lyrics on the Poster screen</string>
+    <string name="poster_interactive_lyrics_subtitle">Show expressive animated lyrics on the poster screen</string>
     <string name="vinyl_landscape_full_disc">Full disc in landscape</string>
     <string name="vinyl_landscape_full_disc_subtitle">Show the whole record in landscape instead of the cropped portrait style</string>
     <string name="find_a_playlist">Find a playlist</string>
@@ -1482,9 +1476,9 @@
     <string name="automix_art_transition_subtitle">Smoothly blends cover art between tracks during AutoMix on the Default layout.</string>
     <string name="automix_mini_art_transition">Mini-player art transition</string>
     <string name="automix_mini_art_transition_subtitle">Shows artwork transitions in the mini-player during AutoMix on the Default layout.</string>
-    <string name="show_best_part">Best Part button</string>
+    <string name="show_best_part">Best part button</string>
     <string name="show_best_part_subtitle">A button on the artwork that skips to the part of the song people replay most</string>
-    <string name="hide_lyrics_preview">Hide Lyrics Preview</string>
+    <string name="hide_lyrics_preview">Hide lyrics preview</string>
     <string name="hide_lyrics_preview_subtitle">Hides the lyrics line on the main player screen</string>
     <string name="show_total_duration">Show total duration</string>
     <string name="show_total_duration_subtitle">Shows the song\'s full length instead of the time remaining</string>
@@ -1503,7 +1497,7 @@
     <string name="lyrics_share_gradient">Gradient</string>
     <string name="lyrics_share_apple_canvas" translatable="false">Apple</string>
     <string name="lyrics_share_spotify_canvas" translatable="false">Spotify</string>
-    <string name="lyrics_share_show_logo">Show ReChord logo</string>
+    <string name="lyrics_share_show_logo">Show ReChorded logo</string>
     <string name="sort_track_number">Track number</string>
     <string name="download_liked_songs">Download liked songs</string>
     <string name="download_liked_songs_subtitle">Downloads your Liked Music and every song you like from now on</string>
@@ -1516,7 +1510,7 @@
     <string name="replay_year_open">Open your Replay %1$s</string>
     <string name="replay_year_building">Building your year…</string>
     <string name="replay_year_opener_start">Your</string>
-    <string name="replay_year_opener_end">in ReChord</string>
+    <string name="replay_year_opener_end">in ReChorded</string>
     <string name="replay_year_opener_detail">Let’s look back at what you played.</string>
     <string name="replay_year_minutes_start">This year you listened for</string>
     <plurals name="replay_year_minutes_word">
@@ -1531,15 +1525,15 @@
     <string name="replay_year_busiest_minutes">%1$s minutes of music in one day</string>
     <string name="replay_year_busiest_song">Mostly %1$s</string>
     <string name="replay_year_clock_start">You came alive around</string>
-    <string name="replay_year_night_owl">Night Owl</string>
+    <string name="replay_year_night_owl">Night owl</string>
     <string name="replay_year_night_owl_detail">So much of your listening happened after 10 pm.</string>
-    <string name="replay_year_early_bird">Early Riser</string>
+    <string name="replay_year_early_bird">Early riser</string>
     <string name="replay_year_early_bird_detail">Your days started with music before 10 am.</string>
-    <string name="replay_year_golden_hour">Golden Hour</string>
+    <string name="replay_year_golden_hour">Golden hour</string>
     <string name="replay_year_golden_hour_detail">Evenings were when the music came out.</string>
-    <string name="replay_year_daytime">Daytime Drifter</string>
+    <string name="replay_year_daytime">Daytime drifter</string>
     <string name="replay_year_daytime_detail">You kept the music going through the day.</string>
-    <string name="replay_year_all_day">Around the Clock</string>
+    <string name="replay_year_all_day">Around the clock</string>
     <string name="replay_year_all_day_detail">Morning, noon or night, something was playing.</string>
     <string name="replay_year_genres_start">Your sound this year</string>
     <string name="replay_year_artist_start">Your top artist this year was…</string>
@@ -1591,12 +1585,12 @@
     <string name="local_add_folder_system_picker">Add folder via system picker</string>
     <string name="local_start_scan_folders">Scan %1$d folders</string>
     <string name="local_no_folders_selected">No folders selected yet</string>
-    <string name="local_storage_internal">Internal Storage</string>
-    <string name="local_storage_external">External Storage</string>
+    <string name="local_storage_internal">Internal storage</string>
+    <string name="local_storage_external">External storage</string>
     <string name="local_folder_permission_expired">Folder access expired — re-select folder</string>
     <string name="local_clear_library">Clear library</string>
     <string name="local_clear_library_confirm_title">Clear local music library?</string>
-    <string name="local_clear_library_confirm_message">This only clears ReChord\'s local index and cached thumbnails. Your audio files will not be deleted.</string>
+    <string name="local_clear_library_confirm_message">This only clears ReChorded\'s local index and cached thumbnails. Your audio files will not be deleted.</string>
     <string name="local_legacy_scan_title">Legacy &amp; external drive scanning</string>
     <string name="local_legacy_scan_auto">Auto</string>
     <string name="local_legacy_scan_enabled">Always on</string>
@@ -1647,15 +1641,15 @@
     <string name="local_all_files_access_not_granted">Not granted — optional until you edit tags or delete files</string>
     <string name="local_share_files">Share</string>
     <string name="local_shuffle_selected">Shuffle selected</string>
-    <string name="local_favorite_selected">Add to Liked songs</string>
+    <string name="local_favorite_selected">Add to liked songs</string>
     <string name="local_tab_genres">Genres</string>
     <string name="local_tab_years">Years</string>
-    <string name="local_recently_played">Recently Played</string>
+    <string name="local_recently_played">Recently played</string>
     <string name="local_recently_played_note">Latest %1$d songs played</string>
-    <string name="local_most_played">Most Played</string>
+    <string name="local_most_played">Most played</string>
     <string name="local_most_played_note">Top %1$d most played songs</string>
-    <string name="local_unknown_genre">Unknown Genre</string>
-    <string name="local_unknown_year">Unknown Year</string>
+    <string name="local_unknown_genre">Unknown genre</string>
+    <string name="local_unknown_year">Unknown year</string>
     <string name="sort_artist">Artist</string>
     <string name="sort_album">Album</string>
     <string name="sort_year_newest">Year (newest)</string>
@@ -1673,7 +1667,7 @@
     <string name="local_open_folder">Open folder</string>
     <string name="export_playlist">Export playlist (.m3u8)</string>
     <string name="export_playlist_success">Exported “%1$s”</string>
-    <string name="export_playlist_failed">Could not export playlist</string>
+    <string name="export_playlist_failed">Couldn’t export the playlist</string>
     <string name="replaygain_title">ReplayGain</string>
     <string name="replaygain_subtitle">Normalize local files using embedded ReplayGain tags. Automatically bypassed during Bit-Perfect playback.</string>
     <string name="replaygain_mode_off">Off</string>
@@ -1689,7 +1683,7 @@
     <string name="local_edit_tags_title">Edit tags</string>
     <string name="local_edit_tags_app_only_badge">App-only edit (file is not modified)</string>
     <string name="local_edit_tags_saved">Tags saved</string>
-    <string name="local_edit_tags_failed">Could not save tags</string>
+    <string name="local_edit_tags_failed">Couldn’t save the tags</string>
     <string name="local_edit_tags_field_title">Title</string>
     <string name="local_edit_tags_field_artist">Artist</string>
     <string name="local_edit_tags_field_album">Album</string>
@@ -1700,13 +1694,13 @@
     <string name="local_edit_tags_field_year">Year</string>
     <string name="local_delete_from_device">Delete from device</string>
     <string name="local_delete_confirm_title">Delete from device?</string>
-    <string name="local_delete_confirm_single">This permanently deletes "%1$s" (%2$s) from your device storage. This cannot be undone.</string>
+    <string name="local_delete_confirm_single">This deletes “%1$s” (%2$s) from your device for good. It can’t be undone.</string>
     <string name="local_delete_confirm_multi">This permanently deletes %1$d audio files (%2$s) from your device storage. This cannot be undone.</string>
     <string name="local_delete_done">Deleted from device</string>
-    <string name="local_delete_failed">Could not delete file(s)</string>
+    <string name="local_delete_failed">Couldn’t delete that. The file may have moved.</string>
     <string name="local_all_files_prompt_title">Allow file management access?</string>
-    <string name="local_all_files_prompt_message">Granting All files access lets ReChord edit tags and delete local audio files directly without a system prompt each time. You can also continue without it and approve each action.</string>
-    <string name="local_all_files_open_settings">Open Settings</string>
+    <string name="local_all_files_prompt_message">Granting All files access lets ReChorded edit tags and delete local audio files directly without a system prompt each time. You can also continue without it and approve each action.</string>
+    <string name="local_all_files_open_settings">Open settings</string>
     <string name="local_all_files_continue_prompt">Ask each time</string>
     <string name="local_tab_hi_res">Hi-Res</string>
     <string name="local_filter_hi_res_only">Hi-Res only</string>
@@ -1768,13 +1762,13 @@
     <string name="import_playlist_subtitle">M3U, M3U8, PLS, XSPF, WPL, CUE</string>
     <string name="import_playlist_success">Imported %1$s (%2$d of %3$d tracks)</string>
     <string name="import_playlist_empty">No matching local tracks found in %1$s</string>
-    <string name="import_playlist_failed">Could not read playlist file</string>
-    <string name="local_music_layout">Local Music layout</string>
+    <string name="import_playlist_failed">Couldn’t read that playlist file</string>
+    <string name="local_music_layout">Local music layout</string>
     <string name="local_music_layout_subtitle">Choose between the category menu grid or classic horizontal tabs</string>
     <string name="local_music_layout_hub">Menu</string>
     <string name="local_music_layout_tabs">Tabs</string>
     <string name="local_customize_categories">Customize categories</string>
-    <string name="local_customize_categories_subtitle">Choose which categories appear in Local Music</string>
+    <string name="local_customize_categories_subtitle">Choose which categories appear in Local music</string>
     <string name="local_recently_played_empty">No recently played songs yet</string>
     <string name="local_most_played_empty">No play history yet</string>
     <string name="local_scan_up_to_date">Library up to date (%1$d songs)</string>
@@ -1787,7 +1781,7 @@
     <string name="local_respect_nomedia_subtitle">Ignore folders containing a .nomedia file during scans</string>
     <string name="app_mode_title">App mode</string>
     <string name="app_mode_subtitle">Choose between online streaming with local music, or local files only</string>
-    <string name="app_mode_online_local">Online &amp; Local</string>
+    <string name="app_mode_online_local">Online &amp; local</string>
     <string name="app_mode_local_only">Local only</string>
     <string name="playback_fade">Fade on play, pause &amp; skip</string>
     <string name="playback_fade_subtitle">Smoothly fades volume when starting, pausing, or skipping tracks</string>
@@ -1803,14 +1797,14 @@
     <string name="artwork_source_ytm">YouTube Music</string>
     <string name="artwork_updating_progress">Updating %1$d / %2$d tracks…</string>
     <string name="artwork_updated">Artwork updated</string>
-    <string name="artwork_updated_app_only">Artwork saved in ReChord</string>
-    <string name="artwork_update_failed">Could not update artwork</string>
+    <string name="artwork_updated_app_only">Artwork saved in ReChorded</string>
+    <string name="artwork_update_failed">Couldn’t update the artwork</string>
     <string name="artwork_no_results">No artwork found</string>
     <string name="artwork_apply">Apply</string>
     <string name="artwork_tracks_count">%1$d tracks</string>
     <string name="artwork_reset_done">Artwork reset</string>
-    <string name="local_switch_to_tabs">Switch to Tabs</string>
-    <string name="local_switch_to_hub">Switch to Menu</string>
+    <string name="local_switch_to_tabs">Switch to tabs</string>
+    <string name="local_switch_to_hub">Switch to menu</string>
     <string name="detail_mesh_background">Artwork mesh background</string>
     <string name="detail_mesh_background_subtitle">Use Now Playing\'s multi-color artwork mesh behind album and artist pages</string>
     <string name="support_developer">Support the developer</string>

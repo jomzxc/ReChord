@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.brand
+import com.music.bitchord.ui.theme.ArtScrim
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -32,7 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
@@ -127,7 +128,7 @@ fun <T : Any> HeldContextMenu(
                 } else {
                     // Under-damped on purpose: the small overshoot is the "pop"
                     // of the item coming off the page.
-                    spring(dampingRatio = 0.72f, stiffness = 420f)
+                    spring(dampingRatio = 1f, stiffness = 420f)
                 },
             )
         } else {
@@ -147,19 +148,19 @@ fun <T : Any> HeldContextMenu(
 
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
-    // Plain white or black at half strength, so the blur shows through as
+    // The raised surface at half strength, so the blur shows through as
     // frost rather than the surface greys reading as a flat slab over it. With
     // no blur behind there is nothing for that to frost, so the plate firms up
     // to stay legible over the bare scrim.
-    val plate = (if (dark) Color.Black else Color.White).copy(alpha = if (reduceDynamicBlur) 0.85f else 0.5f)
-    val hairline = if (dark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.06f)
+    val plate = MaterialTheme.brand.surface.copy(alpha = if (reduceDynamicBlur) 0.85f else 0.5f)
+    val hairline = MaterialTheme.brand.line
     // The scrim does less work when the blur is there to push the page back,
     // and more when it is the only thing doing it.
     val scrimColor = when {
-        reduceDynamicBlur && dark -> Color.Black.copy(alpha = 0.62f)
-        reduceDynamicBlur -> Color.Black.copy(alpha = 0.36f)
-        dark -> Color.Black.copy(alpha = 0.30f)
-        else -> Color.Black.copy(alpha = 0.10f)
+        reduceDynamicBlur && dark -> ArtScrim.copy(alpha = 0.62f)
+        reduceDynamicBlur -> ArtScrim.copy(alpha = 0.36f)
+        dark -> ArtScrim.copy(alpha = 0.30f)
+        else -> ArtScrim.copy(alpha = 0.10f)
     }
     val cardShape = RoundedCornerShape(CARD_RADIUS)
     val platePadding = 8.dp

@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
 import com.music.bitchord.wear.WearBridge
 import android.content.Context
 import android.database.ContentObserver
@@ -31,9 +32,7 @@ import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsTranslation
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.data.settings.LyricsStyle
 import com.music.bitchord.data.settings.NowPlayingLayout
-import com.music.bitchord.data.settings.VinylAppearance
 import com.music.bitchord.data.settings.LastPlayerScreen
 import com.music.bitchord.playback.MusicOnlyPlayback
 import com.music.bitchord.playback.AudioOutputStatus
@@ -349,7 +348,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
                     Icon(
                         imageVector = Icons.Rounded.Check,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = BrandPalette.Cream,
                         modifier = Modifier.size(20.dp),
                     )
                 }

@@ -1,6 +1,6 @@
 package com.music.bitchord.ui.components
 
-import com.music.bitchord.ui.icons.BrokenHeart
+import com.music.bitchord.ui.theme.brand
 import com.music.bitchord.ui.icons.SfIcons
 import com.music.bitchord.ui.components.trackArtSize
 import androidx.compose.ui.layout.ContentScale
@@ -22,10 +22,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.HeartBroken
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.rounded.HeartBroken
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -266,7 +268,7 @@ fun SongActionsMenu(
                 // feed on the device for one to steer.
                 if (signedIn && !isOffline) {
                     IosMenuQuickAction(
-                        icon = if (disliked) BrokenHeart.Fill else BrokenHeart.Outline,
+                        icon = if (disliked) Icons.Rounded.HeartBroken else Icons.Outlined.HeartBroken,
                         label = stringResource(R.string.dislike),
                         tint = if (disliked) palette.accent else null,
                         onClick = onToggleDislike,
@@ -421,7 +423,7 @@ fun SongActionsMenu(
             ActionRow(
                 icon = SfIcons.DeleteSweep,
                 label = stringResource(R.string.local_delete_from_device),
-                accent = com.music.bitchord.ui.theme.AccentRed,
+                accent = MaterialTheme.brand.error,
                 onClick = it,
             )
         }
@@ -1043,9 +1045,8 @@ internal fun ActionRow(
 @Composable
 private fun LoadingActionRow(icon: ImageVector, label: String, palette: ArtworkPalette) {
     IosMenuRow(label = label, icon = icon, onClick = null, enabled = false) {
-        CircularProgressIndicator(
+        ReelLoader(
             color = palette.onBackgroundVariant,
-            strokeWidth = 2.dp,
             modifier = Modifier.size(16.dp),
         )
     }

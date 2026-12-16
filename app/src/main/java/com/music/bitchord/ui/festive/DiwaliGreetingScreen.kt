@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.festive
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
@@ -62,7 +64,7 @@ fun DiwaliGreetingScreen(
     Box(
         modifier
             .fillMaxSize()
-            .background(Color(0xFF2A1430))
+            .background(BrandPalette.Teal)
             // Swallows every touch so nothing reaches the app underneath.
             .pointerInput(Unit) { detectTapGestures { } },
     ) {
@@ -91,11 +93,11 @@ fun DiwaliGreetingScreen(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.25f),
+                        0f to ArtScrim.copy(alpha = 0.25f),
                         0.12f to Color.Transparent,
                         0.48f to Color.Transparent,
-                        0.72f to Color(0xFF1A0A1E).copy(alpha = 0.72f),
-                        1f to Color(0xFF12061A).copy(alpha = 0.96f),
+                        0.72f to ArtScrim.copy(alpha = 0.72f),
+                        1f to ArtScrim.copy(alpha = 0.96f),
                     ),
                 ),
         )
@@ -122,7 +124,7 @@ fun DiwaliGreetingScreen(
                         lineHeight = 44.sp,
                         letterSpacing = (-1.2).sp,
                     ),
-                    color = Color.White,
+                    color = BrandPalette.Cream,
                 )
                 Spacer(Modifier.height(14.dp))
                 Text(
@@ -130,7 +132,7 @@ fun DiwaliGreetingScreen(
                     style = MaterialTheme.typography.bodyLarge,
                     fontSize = 17.sp,
                     lineHeight = 23.sp,
-                    color = Color.White.copy(alpha = 0.85f),
+                    color = BrandPalette.Cream.copy(alpha = 0.85f),
                 )
                 Spacer(Modifier.height(28.dp))
                 WhitePill(
@@ -158,7 +160,7 @@ private fun WhitePill(label: String, onClick: () -> Unit) {
                 scaleY = scale
             }
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.22f))
+            .background(BrandPalette.Cream.copy(alpha = 0.22f))
             .clickable(
                 interactionSource = interaction,
                 indication = null,
@@ -171,7 +173,7 @@ private fun WhitePill(label: String, onClick: () -> Unit) {
             style = MaterialTheme.typography.titleMedium,
             fontSize = 17.sp,
             fontWeight = FontWeight.W700,
-            color = Color.White,
+            color = BrandPalette.Cream,
             textAlign = TextAlign.Center,
             maxLines = 1,
         )

@@ -15,6 +15,12 @@ private val CREDIT_DIVIDER_INSET = 18.dp
 
 private val FOUNDATION_CREDITS = listOf(
     CreditEntry(
+        title = "ReChord",
+        license = "GPL-3.0",
+        description = "ReChorded is a modified version of ReChord by @dabestakoh and contributors.",
+        url = "https://github.com/dabestakoh/ReChord",
+    ),
+    CreditEntry(
         title = "BitChord",
         license = "GPL-3.0",
         description = "Built on BitChord by Kushagra Singh (@kushagrasinghx) and contributors, including the upstream Android TV module by Nithyanantha. ReChord is a modified derivative work maintained in 2026 by @dabestakoh and contributors under GNU GPL-3.0.",
@@ -132,6 +138,12 @@ private val NATIVE_AND_ASSET_CREDITS = listOf(
         url = "https://github.com/binimum/am-lyrics",
     ),
     CreditEntry(
+        title = "Outfit and Figtree fonts",
+        license = "OFL-1.1",
+        description = "The app's title and text fonts.",
+        url = "https://github.com/google/fonts",
+    ),
+    CreditEntry(
         title = "Vazirmatn Font",
         license = "SIL OFL 1.1",
         description = "Open-source typeface bundled for Persian and Arabic script support.",
@@ -141,22 +153,22 @@ private val NATIVE_AND_ASSET_CREDITS = listOf(
 
 private val LICENSE_AND_SOURCE_CREDITS = listOf(
     CreditEntry(
-        title = "ReChord Source Code",
+        title = "ReChorded source code",
         license = "GPL-3.0",
         description = "Complete Corresponding Source freely available on GitHub.",
-        url = "https://github.com/dabestakoh/ReChord",
+        url = "https://github.com/jomzxc/ReChord",
     ),
     CreditEntry(
         title = "GNU General Public License v3.0",
         license = null,
         description = "Read the full GPL-3.0 license text.",
-        url = "https://github.com/dabestakoh/ReChord/blob/main/LICENSE",
+        url = "https://github.com/jomzxc/ReChord/blob/main/LICENSE",
     ),
     CreditEntry(
-        title = "Full NOTICE File",
+        title = "Full NOTICE file",
         license = null,
         description = "Detailed third-party copyright and license notices.",
-        url = "https://github.com/dabestakoh/ReChord/blob/main/NOTICE",
+        url = "https://github.com/jomzxc/ReChord/blob/main/NOTICE",
     ),
 )
 
@@ -173,7 +185,7 @@ internal fun CreditsSection() {
         header = "License & source code",
         entries = LICENSE_AND_SOURCE_CREDITS,
         onOpenUrl = safeOpen,
-        footer = "ReChord is free software licensed under GNU GPL-3.0, provided \"as is\" without warranty of any kind. Not affiliated with YouTube, Google, Spotify, Apple, or Qobuz.",
+        footer = "ReChorded is free software licensed under GNU GPL-3.0, provided \"as is\" without warranty of any kind. Not affiliated with YouTube, Google, Spotify, Apple, or Qobuz.",
     )
 }
 

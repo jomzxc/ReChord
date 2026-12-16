@@ -18,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.net.toUri
 import com.music.bitchord.data.web.QuietWebChromeClient
 
 private const val LOGIN_URL =
@@ -108,7 +107,7 @@ fun SpotifyLoginScreen(
                 // desktop user agent served the desktop layout scaled into a
                 // phone, where part of the page fell off screen.
                 settings.userAgentString = browserUserAgent(settings.userAgentString)
-                setBackgroundColor(0xFF121212.toInt())
+                setBackgroundColor(com.music.bitchord.ui.theme.scrimInk(0xFF))
                 CookieManager.getInstance().setAcceptCookie(true)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
 

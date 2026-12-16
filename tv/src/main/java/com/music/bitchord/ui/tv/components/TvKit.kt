@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.tv.components
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -402,7 +403,7 @@ fun TvArtwork(
         Icon(
             imageVector = glyph,
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.22f),
+            tint = BrandPalette.Cream.copy(alpha = 0.22f),
             modifier = Modifier.fillMaxSize(0.34f),
         )
         if (!model.isNullOrBlank()) {
@@ -671,7 +672,7 @@ fun TvListRow(
     trailingIcon: ImageVector? = null,
     destructive: Boolean = false,
     enabled: Boolean = true,
-    resting: Color = Color.White.copy(alpha = 0.06f),
+    resting: Color = BrandPalette.Cream.copy(alpha = 0.06f),
     onFocused: (() -> Unit)? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -799,7 +800,7 @@ fun TvSongRow(
                 if (isCurrent) {
                     TvMiniEqualizer(
                         isPlaying = isPlaying,
-                        barColor = if (focused) TvGlass.OnPlatter else TvGlass.AppleRed,
+                        barColor = if (focused) TvGlass.OnPlatter else TvGlass.AccentText,
                     )
                 } else if (number != null) {
                     Text(text = number.toString(), style = TvType.Callout, color = secondary)
@@ -810,7 +811,7 @@ fun TvSongRow(
             Text(
                 text = song.title,
                 style = TvType.Body.copy(fontSize = 13.sp),
-                color = if (isCurrent && !focused) TvGlass.AppleRed else primary,
+                color = if (isCurrent && !focused) TvGlass.AccentText else primary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -861,7 +862,7 @@ fun TvMoodCard(
 fun TvActivityIndicator(
     modifier: Modifier = Modifier,
     size: Dp = 24.dp,
-    color: Color = Color.White,
+    color: Color = BrandPalette.Cream,
 ) {
     val transition = rememberInfiniteTransition(label = "tvSpinner")
     val step = transition.animateFloat(
@@ -902,7 +903,7 @@ fun TvShelfPlaceholder(
                 .padding(horizontal = TvDimensions.SafeMarginHorizontal)
                 .size(width = 144.dp, height = 14.dp)
                 .clip(RoundedCornerShape(5.dp))
-                .background(Color.White.copy(alpha = 0.06f)),
+                .background(BrandPalette.Cream.copy(alpha = 0.06f)),
         )
         Spacer(modifier = Modifier.height(14.dp))
         Row(
@@ -915,7 +916,7 @@ fun TvShelfPlaceholder(
                         .width(width)
                         .aspectRatio(1f)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color.White.copy(alpha = 0.06f)),
+                        .background(BrandPalette.Cream.copy(alpha = 0.06f)),
                 )
             }
         }

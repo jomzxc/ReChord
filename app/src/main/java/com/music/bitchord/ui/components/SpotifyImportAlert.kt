@@ -53,8 +53,8 @@ private val IMPORT_LANGUAGES = listOf(
     "Hindi",
     "English",
     "Multilingual",
-    "No Preference",
-    "Manual / Other",
+    "No preference",
+    "Manual / other",
 )
 
 /**
@@ -78,7 +78,7 @@ fun SpotifyImportAlert(
     val scope = rememberCoroutineScope()
     var link by remember { mutableStateOf("") }
     var privacy by remember { mutableStateOf(PlaylistPrivacy.PRIVATE) }
-    var selectedLanguage by remember { mutableStateOf("No Preference") }
+    var selectedLanguage by remember { mutableStateOf("No preference") }
     var customLanguageInput by remember { mutableStateOf("") }
     var working by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
@@ -86,7 +86,7 @@ fun SpotifyImportAlert(
     var preview by remember { mutableStateOf<PlaylistLinkImporter.Preview?>(null) }
 
     fun start() {
-        val effectiveLanguage = if (selectedLanguage == "Manual / Other") {
+        val effectiveLanguage = if (selectedLanguage == "Manual / other") {
             customLanguageInput.trim().ifBlank { null }
         } else {
             selectedLanguage
@@ -153,7 +153,7 @@ fun SpotifyImportAlert(
                         missed.forEach { track ->
                             Text(
                                 text = if (track.artist.isBlank()) track.title else "${track.title} · ${track.artist}",
-                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
@@ -215,14 +215,14 @@ fun SpotifyImportAlert(
                         ) {
                             Text(
                                 text = lang,
-                                style = MaterialTheme.typography.labelLarge.copy(fontSize = 11.sp),
+                                style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp),
                                 color = if (selected) MaterialTheme.colorScheme.onPrimary
                                 else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
                 }
-                if (selectedLanguage == "Manual / Other") {
+                if (selectedLanguage == "Manual / other") {
                     Spacer(Modifier.height(8.dp))
                     PillTextField(
                         value = customLanguageInput,
@@ -261,7 +261,7 @@ fun SpotifyImportAlert(
                             ) {
                                 Text(
                                     text = option.label,
-                                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 12.sp),
+                                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp),
                                     color = if (selected) MaterialTheme.colorScheme.onPrimary
                                     else MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

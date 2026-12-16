@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -17,7 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
@@ -107,7 +109,7 @@ internal fun FullscreenVideoPlayer(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(ArtScrim)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -122,9 +124,9 @@ internal fun FullscreenVideoPlayer(
             }
             if (status != null) {
                 Text(
-                    status, color = Color.White,
+                    status, color = BrandPalette.Cream,
                     modifier = Modifier.align(Alignment.Center)
-                        .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(8.dp))
+                        .background(ArtScrim.copy(alpha = 0.75f), RoundedCornerShape(8.dp))
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                 )
             } else {
@@ -151,10 +153,10 @@ internal fun FullscreenVideoPlayer(
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.62f),
+                            0f to ArtScrim.copy(alpha = 0.62f),
                             0.30f to Color.Transparent,
                             0.55f to Color.Transparent,
-                            1f to Color.Black.copy(alpha = 0.78f),
+                            1f to ArtScrim.copy(alpha = 0.78f),
                         ),
                     )
                     // Any touch on the controls starts the idle timer over.
@@ -178,7 +180,7 @@ internal fun FullscreenVideoPlayer(
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = song.title,
-                            color = Color.White,
+                            color = BrandPalette.Cream,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -186,7 +188,7 @@ internal fun FullscreenVideoPlayer(
                         )
                         Text(
                             text = song.artist,
-                            color = Color.White.copy(alpha = 0.7f),
+                            color = BrandPalette.Cream.copy(alpha = 0.7f),
                             fontSize = 14.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -221,10 +223,9 @@ internal fun FullscreenVideoPlayer(
  */
 @Composable
 internal fun VideoLoadingBackdrop(modifier: Modifier = Modifier) {
-    Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(
-            color = Color.White,
-            strokeWidth = 3.dp,
+    Box(modifier.background(ArtScrim), contentAlignment = Alignment.Center) {
+        ReelLoader(
+            color = BrandPalette.Cream,
             modifier = Modifier.size(36.dp),
         )
     }
@@ -252,7 +253,7 @@ internal fun VideoCornerControls(
             modifier = Modifier
                 .size(30.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color.Black.copy(alpha = 0.38f))
+                .background(ArtScrim.copy(alpha = 0.38f))
                 .clickable(onClick = onToggleFullscreen),
             contentAlignment = Alignment.Center,
         ) {
@@ -261,7 +262,7 @@ internal fun VideoCornerControls(
                 contentDescription = stringResource(
                     if (fullscreen) Res.string.exit_full_screen else Res.string.enter_full_screen,
                 ),
-                tint = Color.White,
+                tint = BrandPalette.Cream,
                 modifier = Modifier.size(22.dp),
             )
         }
@@ -287,7 +288,7 @@ private fun VideoQualityBox(onClick: () -> Unit) {
             .height(30.dp)
             .widthIn(min = 44.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(Color.Black.copy(alpha = 0.38f))
+            .background(ArtScrim.copy(alpha = 0.38f))
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center,
@@ -299,8 +300,8 @@ private fun VideoQualityBox(onClick: () -> Unit) {
         ) { text ->
             Text(
                 text = text,
-                color = Color.White.copy(alpha = 0.85f),
-                fontSize = 11.sp,
+                color = BrandPalette.Cream.copy(alpha = 0.85f),
+                fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.4.sp,
                 maxLines = 1,
@@ -357,7 +358,7 @@ private fun QualityRow(name: String, detail: String?, active: Boolean, onSelect:
         modifier = Modifier
             .fillMaxWidth()
             .clip(ROW_SHAPE)
-            .background(Color.White.copy(alpha = if (active) 0.10f else 0.05f))
+            .background(BrandPalette.Cream.copy(alpha = if (active) 0.10f else 0.05f))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -374,7 +375,7 @@ private fun QualityRow(name: String, detail: String?, active: Boolean, onSelect:
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
             ),
-            color = Color.White.copy(alpha = if (active) 1f else 0.85f),
+            color = BrandPalette.Cream.copy(alpha = if (active) 1f else 0.85f),
             maxLines = 1,
             modifier = Modifier.weight(1f),
         )
@@ -382,7 +383,7 @@ private fun QualityRow(name: String, detail: String?, active: Boolean, onSelect:
             Text(
                 text = detail,
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BrandPalette.Cream.copy(alpha = 0.55f),
                 modifier = Modifier.padding(horizontal = 10.dp),
             )
         }
@@ -391,7 +392,7 @@ private fun QualityRow(name: String, detail: String?, active: Boolean, onSelect:
                 Icon(
                     imageVector = Icons.Rounded.Check,
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BrandPalette.Cream,
                     modifier = Modifier.size(20.dp),
                 )
             }

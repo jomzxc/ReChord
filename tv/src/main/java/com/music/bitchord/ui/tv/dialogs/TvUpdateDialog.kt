@@ -40,7 +40,7 @@ import kotlinx.coroutines.launch
 private val downloadScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
 /**
- * A new ReChord TV release is out: download its APK and hand it to the system
+ * A new ReChorded TV release is out: download its APK and hand it to the system
  * installer without leaving the app, as the phone's update sheet does.
  *
  * Closing the alert mid-download only hides it — the download keeps going, and
@@ -55,10 +55,10 @@ fun TvUpdateDialog(update: AppUpdateChecker.UpdateInfo, onDismiss: () -> Unit) {
     val notes = remember(update.notes) { update.notes?.let(::plainNotes) }
 
     TvDialog(
-        title = "ReChord ${update.version} Is Available",
+        title = "ReChorded ${update.version} is available",
         message = when {
             update.apkUrl == null -> "Scan the code with your phone to get this update from GitHub."
-            state is DownloadState.Ready -> "Downloaded. Select Install Now to update."
+            state is DownloadState.Ready -> "Downloaded. Select Install now to update."
             state is DownloadState.Failed -> (state as DownloadState.Failed).message
             else -> null
         },
@@ -97,12 +97,12 @@ private fun TvUpdateControls(state: DownloadState, notes: String?, onDismiss: ()
         when (val s = state) {
             DownloadState.Idle -> {
                 TvDialogButton(
-                    text = "Download and Install",
+                    text = "Download and install",
                     onClick = { downloadScope.launch { AppUpdateChecker.downloadApk(context) } },
                     initialFocus = true,
                 )
                 Spacer(modifier = Modifier.height(6.dp))
-                TvDialogButton(text = "Not Now", onClick = onDismiss)
+                TvDialogButton(text = "Not now", onClick = onDismiss)
             }
 
             is DownloadState.Downloading -> {
@@ -111,7 +111,7 @@ private fun TvUpdateControls(state: DownloadState, notes: String?, onDismiss: ()
                 TvDialogButton(text = "Hide", onClick = onDismiss, initialFocus = true)
                 Spacer(modifier = Modifier.height(6.dp))
                 TvDialogButton(
-                    text = "Cancel Download",
+                    text = "Cancel download",
                     destructive = true,
                     onClick = AppUpdateChecker::cancelDownload,
                 )
@@ -119,23 +119,23 @@ private fun TvUpdateControls(state: DownloadState, notes: String?, onDismiss: ()
 
             is DownloadState.Ready -> {
                 TvDialogButton(
-                    text = "Install Now",
+                    text = "Install now",
                     onClick = { AppUpdateChecker.installApk(context, s.file) },
                     initialFocus = true,
                 )
                 Spacer(modifier = Modifier.height(6.dp))
-                TvDialogButton(text = "Not Now", onClick = onDismiss)
+                TvDialogButton(text = "Not now", onClick = onDismiss)
             }
 
             is DownloadState.Failed -> {
                 TvDialogButton(
-                    text = "Try Again",
+                    text = "Try again",
                     onClick = { downloadScope.launch { AppUpdateChecker.downloadApk(context) } },
                     initialFocus = true,
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 TvDialogButton(
-                    text = "Not Now",
+                    text = "Not now",
                     onClick = {
                         AppUpdateChecker.resetDownload()
                         onDismiss()

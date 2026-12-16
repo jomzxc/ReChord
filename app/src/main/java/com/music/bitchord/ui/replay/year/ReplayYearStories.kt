@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.replay.year
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.runtime.snapshotFlow
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
@@ -62,7 +64,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -222,7 +223,7 @@ fun ReplayYearStories(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(ArtScrim)
             .statusBarsPadding()
             .navigationBarsPadding(),
         contentAlignment = Alignment.Center,
@@ -231,7 +232,7 @@ fun ReplayYearStories(
             Box(
                 Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF17171A))
+                    .background(ArtScrim)
                     .pointerInput(Unit) {
                         detectTapGestures(
                             onPress = {
@@ -301,14 +302,14 @@ fun ReplayYearStories(
                             .padding(end = 20.dp, bottom = 18.dp)
                             .size(44.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.18f))
+                            .background(BrandPalette.Cream.copy(alpha = 0.18f))
                             .clickable { onShare(slide) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.IosShare,
                             contentDescription = stringResource(R.string.share_my_replay),
-                            tint = Color.White,
+                            tint = BrandPalette.Cream,
                             modifier = Modifier.size(20.dp),
                         )
                     }
@@ -369,13 +370,13 @@ private fun Building() {
         androidx.compose.runtime.CompositionLocalProvider(
             LocalSlideClock provides SlideClock({ clock.value * BUILD_MAX_MS }, reduceMotion = false),
         ) {
-            OrbitRings(start = 0, color = Color.White, modifier = Modifier.size(160.dp))
+            OrbitRings(start = 0, color = BrandPalette.Cream, modifier = Modifier.size(160.dp))
             Spacer(Modifier.height(20.dp))
             Text(
                 stringResource(R.string.replay_year_building),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.W800,
-                color = Color.White,
+                color = BrandPalette.Cream,
                 modifier = Modifier.breathe(LocalSlideClock.current, 0, amount = 0.04f, periodMs = 1_400f),
             )
         }
@@ -412,14 +413,14 @@ private fun YearChrome(
             Icon(
                 imageVector = if (muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
                 contentDescription = stringResource(if (muted) R.string.replay_year_unmute else R.string.replay_year_mute),
-                tint = Color.White,
+                tint = BrandPalette.Cream,
                 modifier = Modifier.size(30.dp).clip(CircleShape).clickable(onClick = onMute).padding(4.dp),
             )
             Spacer(Modifier.width(8.dp))
             Icon(
                 imageVector = Icons.Rounded.Close,
                 contentDescription = stringResource(R.string.close_replay),
-                tint = Color.White,
+                tint = BrandPalette.Cream,
                 modifier = Modifier.size(30.dp).clip(CircleShape).clickable(onClick = onClose).padding(4.dp),
             )
         }
@@ -440,21 +441,21 @@ private fun YearChrome(
                 text = "Replay ${year % 100}",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.W700,
-                color = Color.White,
+                color = BrandPalette.Cream,
                 modifier = Modifier.weight(1f),
             )
             Icon(
                 painter = painterResource(R.drawable.ic_logo),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.9f),
-                modifier = Modifier.size(width = 26.dp, height = 17.dp),
+                tint = BrandPalette.Cream.copy(alpha = 0.9f),
+                modifier = Modifier.size(width = 22.dp, height = 22.dp),
             )
             Spacer(Modifier.width(7.dp))
             Text(
-                text = "ReChord",
+                text = "ReChorded",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.W700,
-                color = Color.White.copy(alpha = 0.9f),
+                color = BrandPalette.Cream.copy(alpha = 0.9f),
             )
         }
     }
@@ -469,9 +470,9 @@ private fun YearBackdrop(slide: YearSlide, palette: com.music.bitchord.ui.player
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    0.0f to Color.Black.copy(alpha = 0.45f),
-                    0.35f to Color.Black.copy(alpha = 0.10f),
-                    1.0f to Color.Black.copy(alpha = 0.34f),
+                    0.0f to ArtScrim.copy(alpha = 0.45f),
+                    0.35f to ArtScrim.copy(alpha = 0.10f),
+                    1.0f to ArtScrim.copy(alpha = 0.34f),
                 ),
             ),
     )
@@ -493,7 +494,7 @@ private fun paletteFor(year: ReplayYear, slide: YearSlide): com.music.bitchord.u
 internal fun YearCardStill(year: ReplayYear, slide: YearSlide, modifier: Modifier = Modifier) {
     val palette = paletteFor(year, slide)
     val clock = remember { SlideClock({ PAGE_MS }, reduceMotion = false) }
-    Box(modifier.background(Color(0xFF17171A))) {
+    Box(modifier.background(ArtScrim)) {
         YearBackdrop(slide, palette)
         androidx.compose.runtime.CompositionLocalProvider(LocalSlideClock provides clock) {
             YearSlideContent(slide, year, palette)

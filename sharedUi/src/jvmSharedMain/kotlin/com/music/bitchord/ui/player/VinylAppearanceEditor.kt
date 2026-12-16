@@ -5,6 +5,8 @@
  */
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -94,7 +96,7 @@ fun VinylAppearanceEditor(
     val palette = rememberArtworkPlayerAnalysis(artwork).accent
     val sample = MaterialTheme.colorScheme.primary
     val activePalette = palette ?: sample
-    val backdropBase = Color(0xFF141417)
+    val backdropBase = ArtScrim
     val backdropTint = lerp(backdropBase, activePalette, 0.34f)
     val colorEditable = value.finish != VinylFinish.PICTURE_DISC && value.finish != VinylFinish.GOLD_RECORD
     val usesAccent = value.finish != VinylFinish.PLAIN && value.finish != VinylFinish.TRANSLUCENT
@@ -105,7 +107,7 @@ fun VinylAppearanceEditor(
             cardModifier
                 .clip(RoundedCornerShape(22.dp))
                 .background(Brush.verticalGradient(listOf(backdropTint, backdropBase)))
-                .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(22.dp)),
+                .border(1.dp, BrandPalette.Cream.copy(alpha = 0.08f), RoundedCornerShape(22.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Box(

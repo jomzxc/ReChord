@@ -101,7 +101,7 @@ class AudioFidelityTest {
     @Test fun directAudioTrackOffUsbKeepsDirectOutput() {
         val a = AudioFidelity.assess(input(route = AudioRouting.Kind.WIRED, direct = true))
         assertEquals("Original Quality", a.grade)
-        assertEquals("Direct Output", a.outputLabel)
+        assertEquals("Direct output", a.outputLabel)
     }
 
     @Test fun directAudioTrackOnUsbStaysUsbAudio() {
@@ -119,7 +119,7 @@ class AudioFidelityTest {
         assertEquals(100, a.score)
         assertEquals(AudioFidelity.Verification.UNVERIFIED, a.verification)
         assertTrue(a.deductions.isEmpty())
-        assertEquals("Checking Output", a.grade)
+        assertEquals("Checking output", a.grade)
         assertEquals("USB Audio", a.outputLabel)
     }
 

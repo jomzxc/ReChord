@@ -53,7 +53,7 @@ private object MorphGeometry {
 private object PlayPauseMotionSpec {
     const val Threshold = 0.0001f
     // Same spring as NowPlayingScreen's artScale; artwork itself is untouched.
-    const val MorphDamping = Spring.DampingRatioLowBouncy
+    const val MorphDamping = Spring.DampingRatioNoBouncy
     const val MorphStiffness = Spring.StiffnessLow
     // The clip pinches almost to a point, not merely to 80% size. Its tiny,
     // blurred frames cannot establish an exact minimum; 0.12 is an APPROX fit.

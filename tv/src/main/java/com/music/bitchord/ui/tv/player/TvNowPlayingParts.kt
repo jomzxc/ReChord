@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.tv.player
 
+import com.music.bitchord.ui.theme.ArtScrim
+import com.music.bitchord.ui.theme.BrandPalette
 import android.view.KeyEvent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -18,7 +20,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -30,8 +31,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -129,7 +128,7 @@ fun TvPlayerBackground(
     modifier: Modifier = Modifier,
 ) {
     if (style == TvPlayerStyle.AMOLED) {
-        Box(modifier = modifier.fillMaxSize().background(Color.Black))
+        Box(modifier = modifier.fillMaxSize().background(ArtScrim))
         return
     }
     val mesh = rememberArtworkMesh(imageUrl = artworkUrl)
@@ -141,7 +140,7 @@ fun TvPlayerBackground(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.22f)),
+                .background(ArtScrim.copy(alpha = 0.50f)),
         )
     }
 }
@@ -310,8 +309,8 @@ private const val LYRIC_FONT_SCALE = 0.8f
 
 private val TransportScrim = Brush.verticalGradient(
     0f to Color.Transparent,
-    0.4f to Color.Black.copy(alpha = 0.38f),
-    1f to Color.Black.copy(alpha = 0.66f),
+    0.4f to ArtScrim.copy(alpha = 0.55f),
+    1f to ArtScrim.copy(alpha = 0.85f),
 )
 
 /**
@@ -381,7 +380,7 @@ internal fun TvTransport(
                 )
                 TvTransportButton(
                     icon = BitChordIcons.Queue,
-                    contentDescription = "Up Next",
+                    contentDescription = "Up next",
                     active = upNextOpen,
                     onClick = onToggleUpNext,
                 )
@@ -514,20 +513,20 @@ private fun TvScrubber(
                     val top = (size.height - h) / 2f
                     val radius = CornerRadius(h / 2f)
                     drawRoundRect(
-                        color = Color.White.copy(alpha = if (focused) 0.30f else 0.22f),
+                        color = BrandPalette.Cream.copy(alpha = if (focused) 0.30f else 0.22f),
                         topLeft = Offset(0f, top),
                         size = Size(size.width, h),
                         cornerRadius = radius,
                     )
                     drawRoundRect(
-                        color = Color.White.copy(alpha = if (focused) 1f else 0.88f),
+                        color = BrandPalette.Cream.copy(alpha = if (focused) 1f else 0.88f),
                         topLeft = Offset(0f, top),
                         size = Size(size.width * fraction, h),
                         cornerRadius = radius,
                     )
                     if (focused) {
                         val x = (size.width * fraction).coerceIn(h, size.width - h)
-                        drawCircle(Color.White, radius = h * 1.15f, center = Offset(x, size.height / 2f))
+                        drawCircle(BrandPalette.Cream, radius = h * 1.15f, center = Offset(x, size.height / 2f))
                     }
                 },
         )
@@ -613,7 +612,7 @@ private fun TvQualityLine(showStats: Boolean, modifier: Modifier = Modifier) {
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
-                    .background(Color.White.copy(alpha = 0.16f))
+                    .background(BrandPalette.Cream.copy(alpha = 0.16f))
                     .padding(horizontal = 6.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -692,7 +691,7 @@ internal fun TvUpNext(
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Up Next",
+                text = "Up next",
                 style = TvType.Headline,
                 color = TvGlass.TextPrimary,
                 modifier = Modifier.weight(1f),
@@ -708,9 +707,9 @@ internal fun TvUpNext(
                 TvTransportButton(
                     icon = if (repeatMode == Player.REPEAT_MODE_ONE) null else BitChordIcons.Repeat,
                     contentDescription = when (repeatMode) {
-                        Player.REPEAT_MODE_ONE -> "Repeat One"
-                        Player.REPEAT_MODE_ALL -> "Repeat All"
-                        else -> "Repeat Off"
+                        Player.REPEAT_MODE_ONE -> "Repeat one"
+                        Player.REPEAT_MODE_ALL -> "Repeat all"
+                        else -> "Repeat off"
                     },
                     active = repeatMode != Player.REPEAT_MODE_OFF,
                     badge = if (repeatMode == Player.REPEAT_MODE_ONE) "1" else null,
@@ -790,7 +789,7 @@ internal fun TvFlashGlyph(flash: TvFlash?, tick: Int, modifier: Modifier = Modif
                 scaleY = s
             }
             .clip(CircleShape)
-            .background(Color.Black.copy(alpha = 0.34f)),
+            .background(ArtScrim.copy(alpha = 0.80f)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -803,7 +802,7 @@ internal fun TvFlashGlyph(flash: TvFlash?, tick: Int, modifier: Modifier = Modif
                 },
             ),
             contentDescription = null,
-            tint = Color.White,
+            tint = BrandPalette.Cream,
             modifier = Modifier.size(40.dp),
         )
     }
@@ -829,7 +828,7 @@ internal fun TvNothingPlaying(onBrowse: () -> Unit, modifier: Modifier = Modifie
             modifier = Modifier.size(58.dp),
         )
         Spacer(modifier = Modifier.height(19.dp))
-        Text(text = "Not Playing", style = TvType.Title, color = TvGlass.TextPrimary)
+        Text(text = "Not playing", style = TvType.Title, color = TvGlass.TextPrimary)
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = "Choose something from Home, Explore or your Library.",
@@ -839,6 +838,6 @@ internal fun TvNothingPlaying(onBrowse: () -> Unit, modifier: Modifier = Modifie
             modifier = Modifier.widthIn(max = 384.dp),
         )
         Spacer(modifier = Modifier.height(21.dp))
-        TvButton(text = "Browse Music", onClick = onBrowse, modifier = Modifier.width(208.dp).tvInitialFocus())
+        TvButton(text = "Browse music", onClick = onBrowse, modifier = Modifier.width(208.dp).tvInitialFocus())
     }
 }

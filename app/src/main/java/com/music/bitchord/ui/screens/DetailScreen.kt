@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.brand
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import com.music.bitchord.ui.components.uniqueKeys
 
 import com.music.bitchord.ui.components.trackArtSize
@@ -20,7 +23,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -50,7 +52,6 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -64,7 +65,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -92,7 +92,7 @@ import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -152,7 +152,6 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -187,7 +186,6 @@ import com.music.bitchord.data.settings.LocalMusicSort
 import com.music.bitchord.data.recentlyAddedTracks
 import com.music.bitchord.data.sortedForDetailPage
 import com.music.bitchord.data.sortedForLibrary
-import com.music.bitchord.data.sortedLocalGroups
 import com.music.bitchord.data.useTrackTags
 import com.music.bitchord.ui.components.CoverPlaceholder
 import com.music.bitchord.data.canvas.AppleArtistArt
@@ -198,8 +196,6 @@ import com.music.bitchord.data.canvas.ArtistSignature
 import com.music.bitchord.data.canvas.ArtistSignatureRepository
 import com.music.bitchord.data.canvas.SignatureInkTransformation
 import com.music.bitchord.data.canvas.keyColors
-import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
-import dev.chrisbanes.haze.materials.HazeMaterials
 import com.music.bitchord.data.canvas.CanvasArtwork
 import com.music.bitchord.data.canvas.CanvasSource
 import com.music.bitchord.data.canvas.CanvasRepository
@@ -1467,7 +1463,6 @@ fun DetailScreen(
                         subscription = if (isArtist) page.subscription?.takeIf { onToggleSubscription != null } else null,
                         onToggleSubscription = if (isArtist) onToggleSubscription else null,
                         bottomSpace = 22.dp,
-                        playColor = if (isArtist) appleArt?.keyColor?.let { Color(it) } else null,
                     )
                 }
             }
@@ -2153,7 +2148,7 @@ fun DetailScreen(
                                     onReselect = { onReselectFolderTab(folder.tabs[it]) },
                                     scrollState = folderTabsScroll,
                                     pillColor = if (floatingGlassTabs) {
-                                        if (isLightSurface) Color.White else glassIndicatorColor()
+                                        if (isLightSurface) MaterialTheme.brand.surface else glassIndicatorColor()
                                     } else {
                                         null
                                     },
@@ -2385,9 +2380,8 @@ private fun ReleaseHeader(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
-                                CircularProgressIndicator(
+                                ReelLoader(
                                     modifier = Modifier.size(11.dp),
-                                    strokeWidth = 1.5.dp,
                                     color = palette.accent,
                                 )
                                 Text(
@@ -2540,17 +2534,13 @@ private fun ReleaseHeader(
                     Box(
                         modifier = Modifier
                             .matchParentSize()
-                            .background(
-                                Brush.linearGradient(
-                                    listOf(Color(0xFFE91E63), Color(0xFF8E24AA)),
-                                ),
-                            ),
+                            .background(BrandPalette.Butter),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Favorite,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = BrandPalette.Teal,
                             modifier = Modifier.size(sleeveSize * 0.42f),
                         )
                     }
@@ -2661,9 +2651,8 @@ private fun ReleaseHeader(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        CircularProgressIndicator(
+                        ReelLoader(
                             modifier = Modifier.size(11.dp),
-                            strokeWidth = 1.5.dp,
                             color = palette.accent,
                         )
                         Text(
@@ -2825,7 +2814,7 @@ private fun DetailSearchField(
             .height(SEARCH_FIELD_HEIGHT)
             .clip(PILL_SHAPE)
             .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.6f))
-            .border(0.5.dp, Color.White.copy(alpha = 0.10f), PILL_SHAPE)
+            .border(0.5.dp, BrandPalette.Cream.copy(alpha = 0.10f), PILL_SHAPE)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -2970,7 +2959,7 @@ private fun ArtistHeader(
         // inverted plate. Scanned photos (jpeg/png) keep their own pixels:
         // tinting an opaque light scan would flatten it into a white blob.
         val tint = if (logoUrl == null && signature?.format == "svg") {
-            ColorFilter.tint(Color.White)
+            ColorFilter.tint(BrandPalette.Cream)
         } else {
             null
         }
@@ -3128,9 +3117,9 @@ private fun DetailMeshBackdrop(
                 .matchParentSize()
                 .background(
                     Brush.verticalGradient(
-                        0.00f to Color.Black.copy(alpha = 0.18f),
-                        0.45f to Color.Black.copy(alpha = 0.24f),
-                        1.00f to Color.Black.copy(alpha = 0.36f),
+                        0.00f to ArtScrim.copy(alpha = 0.18f),
+                        0.45f to ArtScrim.copy(alpha = 0.24f),
+                        1.00f to ArtScrim.copy(alpha = 0.36f),
                     ),
                 ),
         )
@@ -3321,7 +3310,6 @@ private fun ActionRow(
     subscription: SubscriptionState? = null,
     onToggleSubscription: (() -> Unit)? = null,
     /** Apple's fill for the Play circle; null leaves it white. */
-    playColor: Color? = null,
 ) {
     Row(
         modifier = Modifier
@@ -3342,7 +3330,7 @@ private fun ActionRow(
             onClick = onPlay,
             size = ARTIST_PLAY_BUTTON,
             iconScale = ARTIST_PLAY_ICON_SCALE,
-            containerColor = playColor ?: Color.White,
+            containerColor = MaterialTheme.brand.accent,
         )
 
         if (subscription != null) {
@@ -3369,8 +3357,8 @@ private fun ActionRow(
 }
 
 /**
- * A labelled pill in the release page's action row. [filled] is Play: white
- * with black content, so the primary action survives every palette, filling
+ * A labelled pill in the release page's action row. [filled] is Play: the
+ * one coral thing on the page, which holds on every palette, filling
  * whatever width the row leaves it. Otherwise it wears the light veil and glass
  * rim of the circles beside it — Shuffle, on a page with no Add to sit opposite.
  */
@@ -3387,19 +3375,19 @@ private fun ActionPill(
     // Resume rather than a flat tap: both start a queue, and the rising pair
     // says so.
     val haptics = rememberHaptics()
-    val content = if (filled) Color.Black else androidx.compose.material3.LocalContentColor.current
+    val content = if (filled) MaterialTheme.brand.onAccent else androidx.compose.material3.LocalContentColor.current
     Row(
         modifier = modifier
             .height(size)
             .clip(CircleShape)
             .then(
                 if (filled) {
-                    Modifier.background(Color.White)
+                    Modifier.background(MaterialTheme.brand.accent)
                 } else {
                     Modifier
-                        .background(Color.White.copy(alpha = LIGHT_FILL_ALPHA), CircleShape)
+                        .background(BrandPalette.Cream.copy(alpha = LIGHT_FILL_ALPHA), CircleShape)
                         .liquidGlassRim(CircleShape)
-                        .border(1.dp, Color.White.copy(alpha = TOP_RELEASE_EDGE_ALPHA), CircleShape)
+                        .border(1.dp, BrandPalette.Cream.copy(alpha = TOP_RELEASE_EDGE_ALPHA), CircleShape)
                 },
             )
             .clickable {
@@ -3427,8 +3415,7 @@ private fun ActionPill(
 }
 
 /**
- * The artist page's Play: a filled circle with the triangle punched out of it,
- * so the page shows through, as Apple's does.
+ * The artist page's Play: the page's one coral thing, with the triangle on it.
  */
 @Composable
 private fun PlayCircle(
@@ -3439,6 +3426,7 @@ private fun PlayCircle(
 ) {
     val haptics = rememberHaptics()
     val description = stringResource(R.string.play)
+    val glyphColor = MaterialTheme.brand.onAccent
     Box(
         modifier = Modifier
             .size(size)
@@ -3447,9 +3435,6 @@ private fun PlayCircle(
                 haptics.play(Haptic.Resume)
                 onClick()
             }
-            // Offscreen so the clear below cuts the circle drawn under it,
-            // not whatever the page has behind.
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithContent {
                 drawCircle(containerColor)
                 val box = this.size.minDimension * iconScale
@@ -3461,17 +3446,16 @@ private fun PlayCircle(
                     lineTo(origin.x + 6.8f * unit, origin.y + 19.2f * unit)
                     close()
                 }
-                drawPath(triangle, Color.Black, blendMode = BlendMode.Clear)
+                drawPath(triangle, glyphColor)
                 // The same round-joined pen the icon is drawn with.
                 drawPath(
                     triangle,
-                    Color.Black,
+                    glyphColor,
                     style = androidx.compose.ui.graphics.drawscope.Stroke(
                         width = 2f * unit,
                         cap = androidx.compose.ui.graphics.StrokeCap.Round,
                         join = androidx.compose.ui.graphics.StrokeJoin.Round,
                     ),
-                    blendMode = BlendMode.Clear,
                 )
             }
             .semantics { contentDescription = description },
@@ -3503,11 +3487,11 @@ private fun CircleIconButton(
             .size(size)
             .alpha(if (enabled) 1f else DISABLED_ACTION_ALPHA)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = LIGHT_FILL_ALPHA), CircleShape)
+            .background(BrandPalette.Cream.copy(alpha = LIGHT_FILL_ALPHA), CircleShape)
             // The glass rim the floating bars wear, with Liquid Glass on. Rim
             // only: over the page's flat tint a blurred fill would look the same.
             .liquidGlassRim(CircleShape)
-            .border(1.dp, Color.White.copy(alpha = TOP_RELEASE_EDGE_ALPHA), CircleShape)
+            .border(1.dp, BrandPalette.Cream.copy(alpha = TOP_RELEASE_EDGE_ALPHA), CircleShape)
             .clickable(enabled = enabled) {
                 haptics.play(haptic)
                 onClick()
@@ -3656,7 +3640,7 @@ private fun AboutSignature(
             model = request,
             contentDescription = name,
             contentScale = ContentScale.Fit,
-            colorFilter = if (isSvg) ColorFilter.tint(Color.White) else null,
+            colorFilter = if (isSvg) ColorFilter.tint(BrandPalette.Cream) else null,
             onState = { if (it is AsyncImagePainter.State.Success) loaded = true },
             modifier = Modifier
                 .padding(top = 20.dp, bottom = 6.dp)
@@ -4218,8 +4202,8 @@ private fun TopReleaseCard(
             // A light veil rather than the dark glass: Apple's containers read
             // slightly white against the page, and a dark panel reads as a hole.
             .clip(shape)
-            .background(Color.White.copy(alpha = LIGHT_FILL_ALPHA), shape)
-            .border(1.dp, Color.White.copy(alpha = TOP_RELEASE_EDGE_ALPHA), shape)
+            .background(BrandPalette.Cream.copy(alpha = LIGHT_FILL_ALPHA), shape)
+            .border(1.dp, BrandPalette.Cream.copy(alpha = TOP_RELEASE_EDGE_ALPHA), shape)
             .clip(shape)
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
             .padding(
@@ -4236,7 +4220,7 @@ private fun TopReleaseCard(
             modifier = Modifier
                 .size(96.dp)
                 .clip(coverShape)
-                .border(1.dp, Color.White.copy(alpha = TOP_RELEASE_COVER_EDGE_ALPHA), coverShape)
+                .border(1.dp, BrandPalette.Cream.copy(alpha = TOP_RELEASE_COVER_EDGE_ALPHA), coverShape)
                 .background(palette.elevated),
         )
         Spacer(Modifier.width(12.dp))
@@ -4276,8 +4260,8 @@ private fun TopReleaseCard(
                 modifier = Modifier
                     .size(32.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = LIGHT_FILL_ALPHA), CircleShape)
-                    .border(1.dp, Color.White.copy(alpha = TOP_RELEASE_EDGE_ALPHA), CircleShape)
+                    .background(BrandPalette.Cream.copy(alpha = LIGHT_FILL_ALPHA), CircleShape)
+                    .border(1.dp, BrandPalette.Cream.copy(alpha = TOP_RELEASE_EDGE_ALPHA), CircleShape)
                     .clickable {
                         haptics.play(if (saved) Haptic.ToggleOff else Haptic.ToggleOn)
                         onToggleSaved()

@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.DarkBrand
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -17,7 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.CastConnected
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -127,7 +129,7 @@ private fun CastDeviceRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (pressed) Color.White.copy(alpha = 0.09f) else Color.Transparent)
+            .background(if (pressed) BrandPalette.Cream.copy(alpha = 0.09f) else Color.Transparent)
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -136,7 +138,7 @@ private fun CastDeviceRow(
             Icon(
                 imageVector = if (connected) Icons.Rounded.CastConnected else Icons.Rounded.Cast,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = if (connected) 1f else 0.8f),
+                tint = BrandPalette.Cream.copy(alpha = if (connected) 1f else 0.8f),
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -148,7 +150,7 @@ private fun CastDeviceRow(
                     fontSize = 15.sp,
                     fontWeight = if (connected) FontWeight.W600 else FontWeight.Normal,
                 ),
-                color = Color.White,
+                color = BrandPalette.Cream,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -158,21 +160,20 @@ private fun CastDeviceRow(
                         if (connecting) R.string.cast_device_connecting else R.string.cast_device_connected,
                     ),
                     modifier = Modifier.padding(top = 1.dp),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp),
-                    color = Color.White.copy(alpha = 0.6f),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
+                    color = BrandPalette.Cream.copy(alpha = 0.6f),
                 )
             }
         }
         when {
-            connecting -> CircularProgressIndicator(
+            connecting -> ReelLoader(
                 modifier = Modifier.size(16.dp),
-                color = Color.White.copy(alpha = 0.8f),
-                strokeWidth = 1.75.dp,
+                color = BrandPalette.Cream.copy(alpha = 0.8f),
             )
             connected -> Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = Color.White,
+                tint = BrandPalette.Cream,
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -188,22 +189,21 @@ private fun SearchingRow() {
             .padding(horizontal = 24.dp, vertical = 22.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        CircularProgressIndicator(
+        ReelLoader(
             modifier = Modifier.size(20.dp),
-            color = Color.White.copy(alpha = 0.7f),
-            strokeWidth = 2.dp,
+            color = BrandPalette.Cream.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(12.dp))
         Text(
             text = stringResource(R.string.cast_searching),
             style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp),
-            color = Color.White,
+            color = BrandPalette.Cream,
         )
         Text(
             text = stringResource(R.string.cast_searching_hint),
             modifier = Modifier.padding(top = 4.dp),
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp, lineHeight = 17.sp),
-            color = Color.White.copy(alpha = 0.6f),
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.sp),
+            color = BrandPalette.Cream.copy(alpha = 0.6f),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }
@@ -216,7 +216,7 @@ private fun CastActionRow(label: String, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (pressed) Color.White.copy(alpha = 0.09f) else Color.Transparent)
+            .background(if (pressed) BrandPalette.Cream.copy(alpha = 0.09f) else Color.Transparent)
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         contentAlignment = Alignment.CenterStart,
@@ -227,7 +227,7 @@ private fun CastActionRow(label: String, onClick: () -> Unit) {
                 fontSize = 15.sp,
                 fontWeight = FontWeight.W600,
             ),
-            color = Color(0xFFFF6B63),
+            color = DarkBrand.error,
         )
     }
 }

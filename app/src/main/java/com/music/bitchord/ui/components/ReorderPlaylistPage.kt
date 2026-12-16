@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.brand
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -29,7 +30,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -215,8 +216,7 @@ fun ReorderPlaylistPage(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.padding(start = 8.dp),
                         ) {
-                            CircularProgressIndicator(
-                                strokeWidth = 1.5.dp,
+                            ReelLoader(
                                 color = palette.onBackgroundVariant,
                                 modifier = Modifier.size(11.dp),
                             )
@@ -246,20 +246,19 @@ fun ReorderPlaylistPage(
                     )
                 }
             }
-            // The page's filled pill — white with dark text, as its Play is.
+            // The page's one main action, filled as its Play is.
             Button(
                 onClick = { onSave(baseline.map { it.song }, order.map { it.song }) },
                 enabled = changed && !saving,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.White,
-                    contentColor = Color.Black,
-                    disabledContainerColor = Color.White.copy(alpha = 0.16f),
+                    containerColor = MaterialTheme.brand.accent,
+                    contentColor = MaterialTheme.brand.onAccent,
+                    disabledContainerColor = MaterialTheme.brand.text.copy(alpha = 0.16f),
                     disabledContentColor = palette.onBackgroundVariant,
                 ),
             ) {
                 if (saving) {
-                    CircularProgressIndicator(
-                        strokeWidth = 2.dp,
+                    ReelLoader(
                         color = palette.onBackground,
                         modifier = Modifier.size(16.dp),
                     )
@@ -281,8 +280,7 @@ fun ReorderPlaylistPage(
                     .height(200.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                CircularProgressIndicator(
-                    strokeWidth = 2.5.dp,
+                ReelLoader(
                     color = palette.onBackground,
                     modifier = Modifier.size(26.dp),
                 )

@@ -9,6 +9,8 @@
  */
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.DarkBrand
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -48,7 +50,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -201,14 +202,14 @@ private fun DacVolumeHudOverlay(
 
     val animatedFill by animateFloatAsState(
         targetValue = current,
-        animationSpec = spring(dampingRatio = 0.82f, stiffness = 520f),
+        animationSpec = spring(dampingRatio = 1f, stiffness = 520f),
         label = "fill",
     )
     val fill = if (reduceAnimation) current else animatedFill
     val targetWidth = if (dragging) EXPANDED_WIDTH else COMPACT_WIDTH
     val animatedWidth by androidx.compose.animation.core.animateDpAsState(
         targetValue = targetWidth,
-        animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow),
+        animationSpec = spring(dampingRatio = 1f, stiffness = Spring.StiffnessMediumLow),
         label = "width",
     )
     val width = if (reduceAnimation) targetWidth else animatedWidth
@@ -234,7 +235,7 @@ private fun DacVolumeHudOverlay(
             if (reduceAnimation) {
                 slide.snapTo(0f)
             } else {
-                slide.animateTo(0f, spring(dampingRatio = 0.72f, stiffness = 420f))
+                slide.animateTo(0f, spring(dampingRatio = 1f, stiffness = 420f))
             }
         }
         scheduleHide()
@@ -247,7 +248,7 @@ private fun DacVolumeHudOverlay(
         if (reduceAnimation) return
         scope.launch {
             stretch.animateTo(1.07f, tween(durationMillis = 90))
-            stretch.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 380f))
+            stretch.animateTo(1f, spring(dampingRatio = 1f, stiffness = 380f))
         }
     }
 
@@ -292,18 +293,18 @@ private fun DacVolumeHudOverlay(
                 .clip(RoundedCornerShape(percent = 50))
                 .then(
                     if (reduceBlur || hazeState == null) {
-                        Modifier.background(Color(0xFF1C1C1E).copy(alpha = 0.86f))
+                        Modifier.background(DarkBrand.surface.copy(alpha = 0.86f))
                     } else {
                         // Translucent dark frost that stays high-contrast in both Light and Dark themes.
                         Modifier
                             .optimizedHazeEffect(
                                 state = hazeState,
-                                style = HazeMaterials.ultraThin(Color(0xFF1C1C1E)),
+                                style = HazeMaterials.ultraThin(DarkBrand.surface),
                             )
-                            .background(Color(0xFF1C1C1E).copy(alpha = 0.45f))
+                            .background(DarkBrand.surface.copy(alpha = 0.45f))
                     },
                 )
-                .border(0.75.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(percent = 50))
+                .border(0.75.dp, BrandPalette.Cream.copy(alpha = 0.18f), RoundedCornerShape(percent = 50))
                 .pointerInput(Unit) {
                     var start = 0f
                     var travelled = 0f
@@ -318,7 +319,7 @@ private fun DacVolumeHudOverlay(
                             dragging = false
                             scope.launch {
                                 if (reduceAnimation) stretch.snapTo(1f)
-                                else stretch.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 380f))
+                                else stretch.animateTo(1f, spring(dampingRatio = 1f, stiffness = 380f))
                             }
                             scheduleHide()
                         },
@@ -326,7 +327,7 @@ private fun DacVolumeHudOverlay(
                             dragging = false
                             scope.launch {
                                 if (reduceAnimation) stretch.snapTo(1f)
-                                else stretch.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 380f))
+                                else stretch.animateTo(1f, spring(dampingRatio = 1f, stiffness = 380f))
                             }
                             scheduleHide()
                         },
@@ -354,7 +355,7 @@ private fun DacVolumeHudOverlay(
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .fillMaxHeight(fill.coerceIn(0f, 1f))
-                    .background(Color.White),
+                    .background(BrandPalette.Cream),
             )
             if (width > COMPACT_WIDTH + 18.dp) {
                 Icon(
@@ -365,7 +366,7 @@ private fun DacVolumeHudOverlay(
                     },
                     contentDescription = null,
                     // Dark where the white fill is behind it, as on iOS.
-                    tint = if (fill > 0.12f) Color(0xFF3A3A3C) else Color.White,
+                    tint = if (fill > 0.12f) BrandPalette.Teal else BrandPalette.Cream,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .padding(bottom = 12.dp)

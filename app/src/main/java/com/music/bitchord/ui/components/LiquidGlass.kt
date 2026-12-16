@@ -9,6 +9,10 @@
  */
 package com.music.bitchord.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.music.bitchord.ui.theme.brand
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.LightBrand
 import androidx.compose.ui.graphics.drawscope.DrawScope
 
 import android.os.Build
@@ -24,7 +28,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.AppSettings
@@ -101,37 +104,36 @@ private const val FROST_RESOLUTION_SCALE = 0.25f
  * its edge from [Highlight], and this is that edge for everything that does not.
  */
 internal val GLASS_EDGE_WIDTH = 0.5.dp
-internal val GLASS_EDGE_COLOR = Color.White.copy(alpha = 0.10f)
+internal val GLASS_EDGE_COLOR: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = with(MaterialTheme.brand) { if (isDark) text.copy(alpha = 0.10f) else line }
 
 /**
  * Icon and label colour for content sitting on a glass surface.
  *
  * Glass shows whatever is behind it rather than the theme's surface colour, so
- * the usual onSurface greys have nothing dependable to sit against. Pure black
- * or white off the theme's luminance is the only tint that holds against
- * arbitrary artwork, and it is what Echo's own glass nav bar uses.
+ * only the theme's full-strength text colour holds against arbitrary artwork.
  */
 @Composable
 fun glassContentColor(): Color =
-    if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) Color.Black else Color.White
+    MaterialTheme.brand.text
 
 /**
- * Selected-tab indicator colour for a glass surface: white in both themes.
+ * Selected-tab indicator colour for a glass surface.
  *
- * In light theme that is the inverse of [glassContentColor], a bright lift
- * behind a dark glyph. In dark theme it is a faint white lift over the bar's
- * dark glass rather than a black scrim pressed into it — the selected tab is
- * raised out of the bar, as on iOS, not sunk.
+ * In light theme a deeper cream behind the teal glyph; in dark theme a faint
+ * cream lift over the bar's teal.
  */
 @Composable
 fun glassIndicatorColor(): Color =
-    if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) {
-        Color.White.copy(alpha = 0.5f)
+    if (MaterialTheme.brand.isDark) {
+        BrandPalette.Cream.copy(alpha = DARK_INDICATOR_OPACITY)
     } else {
-        Color.White.copy(alpha = DARK_INDICATOR_OPACITY)
+        LightBrand.surfaceSunken.copy(alpha = 0.8f)
     }
 
-/** The selected tab's pill in dark theme, a step whiter than the bar. */
+/** The selected tab's pill in dark theme, a step lighter than the bar. */
 private const val DARK_INDICATOR_OPACITY = 0.14f
 
 /**
@@ -148,11 +150,7 @@ fun Modifier.lightweightLiquidGlass(
     fallbackColor: Color,
 ): Modifier {
     val useGlass = LocalLiquidGlassEnabled.current && isGlassSupported()
-    val glassTint = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) {
-        Color(0xFFFAFAFA)
-    } else {
-        Color(0xFF121212)
-    }
+    val glassTint = MaterialTheme.brand.surface
     val shapeProvider = ShapeProvider { shape }
 
     return clip(shape)
@@ -235,11 +233,7 @@ fun Modifier.liquidGlass(
     val blurPx = with(density) { blurRadiusDp.dp.toPx() } * resolutionScale
     val lensHeightPx = with(density) { (LENS_HEIGHT * LENS_MAX_DP).dp.toPx() } * resolutionScale
     val lensAmountPx = with(density) { (LENS_AMOUNT * LENS_MAX_DP).dp.toPx() } * resolutionScale
-    val themeTint = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) {
-        Color(0xFFFAFAFA)
-    } else {
-        Color(0xFF121212)
-    }
+    val themeTint = MaterialTheme.brand.surface
     val surfaceTintColor = surfaceTint ?: themeTint.copy(alpha = SURFACE_OPACITY)
 
     val shapeBlock = remember(shape) { { shape } }

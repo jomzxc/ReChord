@@ -19,7 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material3.CircularProgressIndicator
+import com.music.bitchord.ui.theme.ReelLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -140,9 +140,8 @@ fun AccountChannelDialog(
                 )
                 if (loading && channels.isEmpty()) {
                     Spacer(Modifier.padding(top = 12.dp))
-                    CircularProgressIndicator(
+                    ReelLoader(
                         modifier = Modifier.size(22.dp),
-                        strokeWidth = 2.dp,
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
@@ -237,7 +236,7 @@ private fun ChannelRow(channel: AccountChannel, selected: Boolean, onClick: () -
             }
             Text(
                 text = if (channel.activeOnWeb) "$subtitle · default" else subtitle,
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

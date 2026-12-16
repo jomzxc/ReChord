@@ -228,10 +228,10 @@ private fun TvReleaseContent(
                 is UiState.Error -> item(key = "error") {
                     if (songsState.message.contains("permission", ignoreCase = true)) {
                         TvEmptyState(
-                            title = "Allow Access to Music",
-                            message = "ReChord needs permission to read music on this TV and on connected USB drives.",
+                            title = "Allow access to music",
+                            message = "ReChorded needs permission to read music on this TV and on connected USB drives.",
                             modifier = Modifier.height(224.dp),
-                            action = { TvButton(text = "Allow Access", onClick = onRequestPermission) },
+                            action = { TvButton(text = "Allow access", onClick = onRequestPermission) },
                         )
                     } else {
                         TvErrorState(message = songsState.message, onRetry = onRetry, modifier = Modifier.height(224.dp))
@@ -240,7 +240,7 @@ private fun TvReleaseContent(
                 is UiState.Success -> if (songs.isEmpty()) {
                     item(key = "empty") {
                         TvEmptyState(
-                            title = "No Songs",
+                            title = "No songs",
                             message = "There's nothing to play here yet.",
                             modifier = Modifier.height(208.dp),
                         )
@@ -346,7 +346,7 @@ private fun TvReleaseHeader(
                 Text(
                     text = subtitle,
                     style = TvType.Body.copy(fontSize = 16.sp, fontWeight = FontWeight.W600),
-                    color = TvGlass.AppleRed,
+                    color = TvGlass.AccentText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

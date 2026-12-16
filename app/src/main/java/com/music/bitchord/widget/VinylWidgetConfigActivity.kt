@@ -55,14 +55,13 @@ class VinylWidgetConfigActivity : AppCompatActivity() {
     @Composable
     private fun Screen() {
         val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
-        val font by AppSettings.appFont.collectAsStateWithLifecycle()
         val dark = when (theme) {
             ThemeMode.SYSTEM -> isSystemInDarkTheme()
             ThemeMode.LIGHT -> false
             else -> true
         }
         val artwork = remember { MediaWidgetSnapshot.load(this).artworkUrl }
-        BitChordTheme(darkTheme = dark, amoled = theme == ThemeMode.AMOLED, font = font) {
+        BitChordTheme(darkTheme = dark, amoled = theme == ThemeMode.AMOLED) {
             SystemBarIcons(dark = !dark)
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 BoxWithConstraints(Modifier.safeDrawingPadding().padding(horizontal = 16.dp)) {

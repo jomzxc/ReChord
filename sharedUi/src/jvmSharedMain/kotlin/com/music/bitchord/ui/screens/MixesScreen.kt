@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.theme.BrandPalette
+import com.music.bitchord.ui.theme.ArtScrim
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -130,7 +131,6 @@ fun MixesScreen(
                 item(key = "sign-in") {
                     SignInBanner(
                         onSignIn = onSignIn,
-                        motion = LocalArtworkMotion.current && !listState.isScrollInProgress,
                     )
                 }
                 return@LazyColumn
@@ -268,7 +268,7 @@ private fun StationTile(
         Box(
             Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = veilAlpha)),
+                .background(ArtScrim.copy(alpha = veilAlpha)),
         )
         // The mark is centred in the room the name leaves above it, not in the
         // whole tile, so it sits in the middle of what is actually empty.
@@ -282,7 +282,7 @@ private fun StationTile(
                 Icon(
                     painter = painterResource(Res.drawable.ic_logo),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BrandPalette.Cream,
                     modifier = Modifier
                         .fillMaxWidth(TILE_LOGO_FRACTION)
                         .aspectRatio(LOGO_ASPECT),
@@ -292,7 +292,7 @@ private fun StationTile(
                 text = item.title,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White,
+                color = BrandPalette.Cream,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 softWrap = false,

@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.tv.screens
 
+import com.music.bitchord.ui.theme.BrandPalette
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +45,6 @@ internal fun TvActionRow(
     onPlay: () -> Unit,
     onShuffle: () -> Unit,
     modifier: Modifier = Modifier,
-    playColor: Color? = null,
     subscribed: Boolean? = null,
     onToggleSubscription: () -> Unit = {},
     onFocused: () -> Unit = {},
@@ -66,7 +66,8 @@ internal fun TvActionRow(
             contentDescription = "Play",
             size = 58.dp,
             iconScale = 0.5f,
-            resting = playColor ?: TvGlass.AppleRed,
+            resting = TvGlass.Accent,
+            restingTint = TvGlass.OnAccent,
             enabled = canPlay,
             onClick = onPlay,
             modifier = Modifier.tvInitialFocus(canPlay),
@@ -90,7 +91,8 @@ private fun TvCircleAction(
     size: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    resting: Color = Color.White.copy(alpha = 0.16f),
+    resting: Color = BrandPalette.Cream.copy(alpha = 0.16f),
+    restingTint: Color = BrandPalette.Cream,
     iconScale: Float = 0.44f,
     enabled: Boolean = true,
 ) {
@@ -108,7 +110,7 @@ private fun TvCircleAction(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = if (focused) TvGlass.OnPlatter else Color.White,
+            tint = if (focused) TvGlass.OnPlatter else restingTint,
             modifier = Modifier.size(size * iconScale),
         )
     }
