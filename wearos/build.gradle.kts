@@ -16,8 +16,8 @@ plugins {
  *
  * It has to share the phone app's application id *and* signing key, because the
  * Wearable Data Layer only delivers between apps that match on both. So:
- *   dev  -> com.rechord.preview   pairs only with the phone's dev build
- *   prod -> com.music.rechord pairs only with the phone's prod build
+ *   dev  -> com.jomzxc.rechorded.preview   pairs only with the phone's dev build
+ *   prod -> com.jomzxc.rechorded   pairs only with the phone's prod build
  * and each build type is signed exactly the way the phone's is (debug key for
  * debug, the release keystore for release), so a watch build pairs with the
  * phone build of the same variant.
@@ -35,7 +35,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.music.rechord"
+        applicationId = rootProject.extra["rechordAppId"] as String
         // Wear OS 3, the oldest a Galaxy Watch 4 ever shipped with.
         minSdk = 30
         targetSdk = 36
@@ -53,12 +53,12 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.rechord.preview"
-            resValue("string", "app_name", "ReChord Preview")
+            applicationId = rootProject.extra["rechordPreviewId"] as String
+            resValue("string", "app_name", "${rootProject.extra["rechordAppName"]} Preview")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "ReChord")
+            resValue("string", "app_name", rootProject.extra["rechordAppName"] as String)
         }
     }
 

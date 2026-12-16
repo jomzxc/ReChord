@@ -52,7 +52,9 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.music.rechord"
+        applicationId = rootProject.extra["rechordAppId"] as String
+        // The name Android shows. A placeholder, as each language catalog has its own app_name.
+        manifestPlaceholders["appLabel"] = rootProject.extra["rechordAppName"] as String
         // 26 keeps reach wide; real-time blur (RenderEffect) kicks in on API 31+,
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
@@ -116,7 +118,8 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.rechord.preview"
+            applicationId = rootProject.extra["rechordPreviewId"] as String
+            manifestPlaceholders["appLabel"] = "${rootProject.extra["rechordAppName"]} Preview"
             resValue("string", "app_name", "ReChord Preview")
         }
         create("prod") {
@@ -496,6 +499,7 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
     group = "install"
     description = "Pre-verifies the installed dev build on every connected device."
     val adb = androidComponents.sdkComponents.adb
+    val previewId = rootProject.extra["rechordPreviewId"] as String
     doLast {
         val adbPath = adb.get().asFile.absolutePath
         val serials = ProcessBuilder(adbPath, "devices").start()
@@ -503,10 +507,10 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
             .drop(1)
             .mapNotNull { line -> line.split('\t').takeIf { it.size == 2 && it[1] == "device" }?.get(0) }
         serials.forEach { serial ->
-            logger.lifecycle("verifyDevInstall: compiling com.rechord.preview on $serial")
+            logger.lifecycle("verifyDevInstall: compiling $previewId on $serial")
             ProcessBuilder(
                 adbPath, "-s", serial, "shell", "cmd", "package", "compile",
-                "-m", "verify", "-f", "com.rechord.preview",
+                "-m", "verify", "-f", previewId,
             ).inheritIO().start().waitFor()
         }
     }

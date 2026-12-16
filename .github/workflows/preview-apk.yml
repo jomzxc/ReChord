@@ -139,7 +139,7 @@ jobs:
             exit 1
           fi
           info=$("$TOOLS/aapt" dump badging "${apks[0]}")
-          grep -q "package: name='com.rechord.preview' " <<< "$info"
+          grep -q "package: name='com.jomzxc.rechorded.preview' " <<< "$info"
           version=$(sed -nE 's/^extra\["bitchordVersionName"\] = "([^"]+)"$/\1/p' build.gradle.kts)
           suffix=$(sed -nE 's/^extra\["bitchordBetaSuffix"\] = "([^"]*)"$/\1/p' build.gradle.kts)
           expected_version="${version}${suffix:+-$suffix}"

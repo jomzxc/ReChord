@@ -146,7 +146,8 @@ jobs:
               head -n1 | tr '[:upper:]' '[:lower:]' | tr -d ':')"
             if [ "$signer" != "$expected" ]; then echo "::error::Signing mismatch: $apk"; exit 1; fi
             info="$("$tools/aapt" dump badging "$apk")"
-            grep -q "package: name='com.music.rechord' " <<< "$info"
+            grep -q "package: name='com.jomzxc.rechorded' " <<< "$info"
+            grep -Fq "application-label:'ReChorded'" <<< "$info"
             grep -Fq "versionCode='$RECHORD_VERSION_CODE'" <<< "$info"
             grep -Fq "versionName='$RECHORD_VERSION'" <<< "$info"
             name="$(basename "$apk")"

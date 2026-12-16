@@ -68,12 +68,12 @@ Built on upstream **[BitChord](docs/UPSTREAM-SYNC-POLICY.md)** (YouTube Music, s
 
 ## Download
 
-Get signed APKs from [Releases](https://github.com/dabestakoh/ReChord/releases) or testing builds from [Develop Preview](https://github.com/dabestakoh/ReChord/actions/workflows/preview-apk.yml).
+Get signed APKs from [Releases](https://github.com/jomzxc/ReChord/releases) or testing builds from [Preview](https://github.com/jomzxc/ReChord/actions/workflows/preview-apk.yml). This build is named **ReChorded** and installs beside the original [ReChord](https://github.com/dabestakoh/ReChord).
 
 | Build | Package | Notes |
 | --- | --- | --- |
-| **Release** (`prodRelease`) | `com.music.rechord` | Signed production builds for daily listening |
-| **Preview** (`devRelease`) | `com.rechord.preview` | Testing builds; installs side-by-side with Release |
+| **Release** (`prodRelease`) | `com.jomzxc.rechorded` | Signed production builds for daily listening |
+| **Preview** (`devRelease`) | `com.jomzxc.rechorded.preview` | Testing builds; installs side-by-side with Release |
 
 Every APK is built from this repository, where complete **Corresponding Source** is freely available under **GNU GPL-3.0**.
 

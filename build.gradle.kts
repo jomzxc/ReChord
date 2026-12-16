@@ -41,8 +41,17 @@ buildscript {
  * No "v" in the name — the in-app updater reads it as a number; the "v" is the
  * release tag's alone.
  */
-extra["bitchordVersionCode"] = 80
-extra["bitchordVersionName"] = "1.22.0"
+extra["bitchordVersionCode"] = 81
+extra["bitchordVersionName"] = "1.22.1"
+
+/*
+ * This fork's own identity, shared by the phone, watch and TV apps, so it installs
+ * beside the original ReChord instead of clashing with it. The ids are permanent:
+ * changing one strands every existing install. The name is free to change.
+ */
+extra["rechordAppId"] = "com.jomzxc.rechorded"
+extra["rechordPreviewId"] = "com.jomzxc.rechorded.preview"
+extra["rechordAppName"] = "ReChorded"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",

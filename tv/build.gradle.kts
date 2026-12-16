@@ -67,7 +67,8 @@ android {
     defaultConfig {
         // Its own id, so the TV app is a separate install from the phone app
         // rather than an upgrade over it (or under it).
-        applicationId = "com.music.rechord.tv"
+        applicationId = "${rootProject.extra["rechordAppId"]}.tv"
+        manifestPlaceholders["appLabel"] = "${rootProject.extra["rechordAppName"]} TV"
         // 26 keeps reach wide; real-time blur (RenderEffect) kicks in on API 31+,
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
@@ -139,7 +140,8 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.rechord.preview.tv"
+            applicationId = "${rootProject.extra["rechordPreviewId"]}.tv"
+            manifestPlaceholders["appLabel"] = "${rootProject.extra["rechordAppName"]} TV Dev"
             resValue("string", "app_name", "ReChord TV")
         }
         create("prod") {
