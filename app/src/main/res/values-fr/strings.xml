@@ -2005,6 +2005,9 @@
     <string name="drive_over_cellular_subtitle">Désactivé, les synchronisations automatiques attendent le Wi-Fi</string>
     <string name="radio">Radio</string>
     <string name="cassette_appearance">Apparence de la cassette</string>
+    <string name="speaker_appearance">Apparence de l\'enceinte</string>
+    <string name="speaker_move_with_music">Bouger avec la musique</string>
+    <string name="speaker_move_with_music_subtitle">Le cône pulse avec les basses</string>
     <string name="cassette_whole_reels">Bobines entières en paysage</string>
     <string name="cassette_whole_reels_subtitle">En paysage, affiche les deux bobines entières, sans les rogner aux bords de l’écran</string>
     <string name="cassette_reels_level">Aligner les bobines</string>

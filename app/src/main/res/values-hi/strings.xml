@@ -2004,6 +2004,9 @@
     <string name="drive_over_cellular_subtitle">बंद होने पर, ऑटो सिंक Wi-Fi का इंतज़ार करते हैं</string>
     <string name="radio">रेडियो</string>
     <string name="cassette_appearance">कैसेट का रूप</string>
+    <string name="speaker_appearance">स्पीकर का रूप</string>
+    <string name="speaker_move_with_music">संगीत के साथ हिलें</string>
+    <string name="speaker_move_with_music_subtitle">बास के साथ कोन धड़कता है</string>
     <string name="cassette_whole_reels">लैंडस्केप में पूरी रीलें</string>
     <string name="cassette_whole_reels_subtitle">लैंडस्केप में स्क्रीन के किनारों से कटी रीलों के बजाय दोनों पूरी रीलें दिखाएँ</string>
     <string name="cassette_reels_level">रीलें एक सीध में रखें</string>

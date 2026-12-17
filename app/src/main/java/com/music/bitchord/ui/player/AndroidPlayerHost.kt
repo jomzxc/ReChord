@@ -132,6 +132,8 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
             NowPlayingLayout.POSTER -> AppSettings.hidePosterVolumeBar
             // Cassette is built on the Vinyl layout and shares its volume-bar choice.
             NowPlayingLayout.CASSETTE -> AppSettings.hideVinylVolumeBar
+            // Speaker is built on the Vinyl layout too.
+            NowPlayingLayout.SPEAKER -> AppSettings.hideVinylVolumeBar
         }
         override val hideStatusBar get() = AppSettings.hideStatusBarInPlayer
         override val lastPlayerScreen get() = AppSettings.lastPlayerScreen
@@ -141,6 +143,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val posterInteractiveLyrics get() = AppSettings.posterInteractiveLyrics
         override val vinylLandscapeFullDisc get() = AppSettings.vinylLandscapeFullDisc
         override val cassetteAppearance get() = AppSettings.cassetteAppearance
+        override val speakerAppearance get() = AppSettings.speakerAppearance
         override val cassetteWholeReels get() = AppSettings.cassetteWholeReels
         override val cassetteReelsLevel get() = AppSettings.cassetteReelsLevel
         override val playerTheme get() = AppSettings.playerTheme

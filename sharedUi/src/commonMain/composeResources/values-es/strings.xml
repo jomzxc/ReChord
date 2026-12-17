@@ -210,6 +210,14 @@
     <string name="layout_vinyl">Vinilo</string>
     <string name="layout_poster">Póster</string>
     <string name="layout_cassette">Casete</string>
+    <string name="layout_speaker">Altavoz</string>
+    <string name="speaker_cone_finish">Acabado del cono</string>
+    <string name="speaker_finish_paper">Papel</string>
+    <string name="speaker_finish_woven">Tejido</string>
+    <string name="speaker_color">Color del altavoz</string>
+    <string name="speaker_color_graphite">Grafito</string>
+    <string name="speaker_cover_cap">Tapa central</string>
+    <string name="speaker_cover_whole">Cono completo</string>
     <string name="apply_layout">Aplicar</string>
     <string name="video_mode">Modo de vídeo</string>
     <string name="video_searching">Buscando un vídeo musical…</string>

@@ -2004,6 +2004,9 @@
     <string name="drive_over_cellular_subtitle">Wenn aus, warten automatische Synchronisierungen auf WLAN</string>
     <string name="radio">Radio</string>
     <string name="cassette_appearance">Kassetten-Darstellung</string>
+    <string name="speaker_appearance">Lautsprecher-Darstellung</string>
+    <string name="speaker_move_with_music">Mit der Musik bewegen</string>
+    <string name="speaker_move_with_music_subtitle">Die Membran pulsiert mit dem Bass</string>
     <string name="cassette_whole_reels">Ganze Spulen im Querformat</string>
     <string name="cassette_whole_reels_subtitle">Im Querformat beide Spulen ganz zeigen, statt sie am Bildschirmrand abzuschneiden</string>
     <string name="cassette_reels_level">Spulen nebeneinander ausrichten</string>

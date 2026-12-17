@@ -378,7 +378,7 @@ private class AlternateNowPlayingArgs(
 @Composable
 private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(args) {
     // Cassette is the Vinyl layout with a tape in place of the record: same frame, gestures and swaps.
-    val vinyl = layout == NowPlayingLayout.VINYL || layout == NowPlayingLayout.CASSETTE
+    val vinyl = isDeck(layout)
     val haptics = rememberHaptics()
     val scope = rememberCoroutineScope()
     val platformContext = coil3.compose.LocalPlatformContext.current
@@ -505,7 +505,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
         androidx.compose.runtime.derivedStateOf { abs(swipe.artworkOffset(song)) > 0.001f }
     }
     LaunchedEffect(vinyl, vinylStyle, previousSong?.swipeIdentity, nextSong?.swipeIdentity, prevColor, nextColor, prevArt, nextArt) {
-        if (!vinyl || layout == NowPlayingLayout.CASSETTE) return@LaunchedEffect
+        if (layout != NowPlayingLayout.VINYL) return@LaunchedEffect
         val prev = previousSong
         val next = nextSong
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
@@ -800,7 +800,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                         if (current) shown else ({ 0f }),
                                                         { current && seekingArm },
                                                         Modifier.fillMaxSize().graphicsLayer {
-                                                            translationX = (slot + if (layout == NowPlayingLayout.CASSETTE) 0f else swipe.artworkOffset(song)) * landscapeVinylTravelPx
+                                                            translationX = (slot + if (deckHoldsStill(layout)) 0f else swipe.artworkOffset(song)) * landscapeVinylTravelPx
                                                         },
                                                         albumKey = track.videoId,
                                                         labelPlacement = if (pane == PlayerPane.Main && current) ({ coordinates, angle ->
@@ -818,6 +818,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                             { swipe.neighborDropElevation(song) }
                                                         },
                                                         cassette = if (layout == NowPlayingLayout.CASSETTE) track else null,
+                                                        speaker = layout == NowPlayingLayout.SPEAKER,
                                                         cassetteCurrent = current,
                                                     )
                                                 }
@@ -833,6 +834,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                 wholeDisc = vinylLandscapeFullDisc,
                                                 recordLanded = vinylRecordLanded,
                                                 cassette = layout == NowPlayingLayout.CASSETTE,
+                                                speaker = layout == NowPlayingLayout.SPEAKER,
                                                 onNeedleSeated = { tonearmSeated = it },
                                             )
                                         }
@@ -1073,7 +1075,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                     if (current) shown else ({ 0f }),
                                                     { current && seekingArm },
                                                     Modifier.fillMaxSize().graphicsLayer {
-                                                        translationX = (slot + if (layout == NowPlayingLayout.CASSETTE) 0f else swipe.artworkOffset(song)) * size.width * artworkStride
+                                                        translationX = (slot + if (deckHoldsStill(layout)) 0f else swipe.artworkOffset(song)) * size.width * artworkStride
                                                     },
                                                     albumKey = track.videoId,
                                                     labelPlacement = if (vinylMain && current) ({ coordinates, angle ->
@@ -1091,6 +1093,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                                         { swipe.neighborDropElevation(song) }
                                                     },
                                                     cassette = if (layout == NowPlayingLayout.CASSETTE) track else null,
+                                                    speaker = layout == NowPlayingLayout.SPEAKER,
                                                     cassetteCurrent = current,
                                                 )
                                             }
@@ -1106,6 +1109,7 @@ private fun AlternateNowPlayingBody(args: AlternateNowPlayingArgs): Unit = with(
                                             isPlaying = isPlaying,
                                             recordLanded = vinylRecordLanded,
                                             cassette = layout == NowPlayingLayout.CASSETTE,
+                                            speaker = layout == NowPlayingLayout.SPEAKER,
                                             onNeedleSeated = { tonearmSeated = it },
                                         )
                                         if (statusScrimAlpha > 0f) {

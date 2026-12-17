@@ -1971,6 +1971,9 @@
     <string name="drive_over_cellular_subtitle">关闭时，自动同步会等待 Wi-Fi</string>
     <string name="radio">电台</string>
     <string name="cassette_appearance">磁带外观</string>
+    <string name="speaker_appearance">音箱外观</string>
+    <string name="speaker_move_with_music">随音乐律动</string>
+    <string name="speaker_move_with_music_subtitle">纸盆随低音震动</string>
     <string name="cassette_whole_reels">横向时显示完整卷盘</string>
     <string name="cassette_whole_reels_subtitle">横向时显示两个完整卷盘，而不是被屏幕边缘裁切</string>
     <string name="cassette_reels_level">卷盘并排对齐</string>

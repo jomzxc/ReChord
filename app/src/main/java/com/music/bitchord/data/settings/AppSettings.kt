@@ -862,6 +862,12 @@ object AppSettings {
     private const val CASSETTE_CUSTOM_COLOR = "cassette_custom_color"
     private const val CASSETTE_TAPE_COLOR = "cassette_tape_color"
     private const val CASSETTE_ALBUM_COVER = "cassette_album_cover"
+    val speakerAppearance = MutableStateFlow(SpeakerAppearance())
+    private const val SPEAKER_CONE_FINISH = "speaker_cone_finish"
+    private const val SPEAKER_COLOR_MODE = "speaker_color_mode"
+    private const val SPEAKER_CUSTOM_COLOR = "speaker_custom_color"
+    private const val SPEAKER_ALBUM_COVER = "speaker_album_cover"
+    private const val SPEAKER_MOVE_WITH_MUSIC = "speaker_move_with_music"
     private const val VINYL_COLOR_MODE = "vinyl_color_mode"
     private const val VINYL_FINISH = "vinyl_finish"
     private const val VINYL_CUSTOM_COLOR = "vinyl_custom_color"
@@ -1517,6 +1523,14 @@ object AppSettings {
             customColor = prefs.getInt(CASSETTE_CUSTOM_COLOR, defaultCassette.customColor),
             tape = TapeColor.entries.firstOrNull { it.name == tapeColor } ?: defaultCassette.tape,
             cover = ReelCover.entries.firstOrNull { it.name == reelCover } ?: defaultCassette.cover,
+        )
+        val defaultSpeaker = SpeakerAppearance()
+        speakerAppearance.value = SpeakerAppearance(
+            finish = enumNamed(prefs.getString(SPEAKER_CONE_FINISH, null), defaultSpeaker.finish),
+            colorMode = enumNamed(prefs.getString(SPEAKER_COLOR_MODE, null), defaultSpeaker.colorMode),
+            customColor = prefs.getInt(SPEAKER_CUSTOM_COLOR, defaultSpeaker.customColor),
+            cover = enumNamed(prefs.getString(SPEAKER_ALBUM_COVER, null), defaultSpeaker.cover),
+            moveWithMusic = prefs.getBoolean(SPEAKER_MOVE_WITH_MUSIC, defaultSpeaker.moveWithMusic),
         )
         val savedLyricsStyle = prefs.getString(KEY_LYRICS_STYLE, null)
         lyricsStyle.value = LyricsStyle.entries.firstOrNull { it.name == savedLyricsStyle && it != LyricsStyle.DEFAULT }
@@ -2463,6 +2477,18 @@ object AppSettings {
             .putInt(CASSETTE_CUSTOM_COLOR, value.customColor)
             .putString(CASSETTE_TAPE_COLOR, value.tape.name)
             .putString(CASSETTE_ALBUM_COVER, value.cover.name)
+            .apply()
+    }
+
+    fun setSpeakerAppearance(value: SpeakerAppearance) {
+        if (speakerAppearance.value == value) return
+        speakerAppearance.value = value
+        prefs.edit()
+            .putString(SPEAKER_CONE_FINISH, value.finish.name)
+            .putString(SPEAKER_COLOR_MODE, value.colorMode.name)
+            .putInt(SPEAKER_CUSTOM_COLOR, value.customColor)
+            .putString(SPEAKER_ALBUM_COVER, value.cover.name)
+            .putBoolean(SPEAKER_MOVE_WITH_MUSIC, value.moveWithMusic)
             .apply()
     }
 

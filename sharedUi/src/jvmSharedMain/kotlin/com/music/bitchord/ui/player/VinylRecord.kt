@@ -319,7 +319,16 @@ internal fun VinylDisc(
     cassette: com.music.bitchord.data.model.Song? = null,
     /** In the Cassette layout: whether this is the playing song's reel set (it plays the reload). */
     cassetteCurrent: Boolean = false,
+    /** Set in the Speaker layout: draw a speaker driver instead of a record. */
+    speaker: Boolean = false,
 ) {
+    if (speaker) {
+        SpeakerDriver(
+            artwork, trackKey, palette, spin, modifier, labelPlacement, coverAlpha, mountTopInset, maxDiscBottom,
+            landscape, dropElevation, wholeDisc, cassetteCurrent,
+        )
+        return
+    }
     if (cassette != null) {
         CassetteTape(
             cassette, artwork, trackKey, palette, spin, shown, seeking, modifier, labelPlacement,
@@ -1001,7 +1010,16 @@ internal fun VinylTonearm(
     wholeDisc: Boolean = false,
     /** Set in the Cassette layout: scrub across the tape window instead of drawing an arm. */
     cassette: Boolean = false,
+    /** Set in the Speaker layout: draw the seek arc round the speaker instead of an arm. */
+    speaker: Boolean = false,
 ) {
+    if (speaker) {
+        SpeakerScrubber(
+            shown, onScrub, onFinish, onCancel, onSeeking, reduced, modifier, durationMs, mountTopInset, maxDiscBottom,
+            landscape, recordLanded, onNeedleSeated, wholeDisc,
+        )
+        return
+    }
     if (cassette) {
         CassetteScrubber(
             shown, onScrub, onFinish, onCancel, onSeeking, reduced, modifier, durationMs, mountTopInset, maxDiscBottom,

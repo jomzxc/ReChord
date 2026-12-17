@@ -2009,6 +2009,9 @@
     <string name="drive_over_cellular_subtitle">Quando desativado, as sincronizações automáticas aguardam o Wi-Fi</string>
     <string name="radio">Rádio</string>
     <string name="cassette_appearance">Aparência da cassete</string>
+    <string name="speaker_appearance">Aparência do alto-falante</string>
+    <string name="speaker_move_with_music">Mover com a música</string>
+    <string name="speaker_move_with_music_subtitle">O cone pulsa com os graves</string>
     <string name="cassette_whole_reels">Bobinas inteiras na horizontal</string>
     <string name="cassette_whole_reels_subtitle">Na horizontal, mostra as duas bobinas inteiras em vez de cortadas pelas bordas da tela</string>
     <string name="cassette_reels_level">Alinhar as bobinas</string>

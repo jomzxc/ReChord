@@ -206,6 +206,7 @@ import com.music.bitchord.ui.player.lyricsStyleLabel
 import com.music.bitchord.ui.player.nowPlayingLayoutLabel
 import com.music.bitchord.ui.player.VinylAppearanceEditor
 import com.music.bitchord.ui.player.CassetteAppearanceEditor
+import com.music.bitchord.ui.player.SpeakerAppearanceEditor
 import com.music.bitchord.ui.player.fullBleedArtworkAvailable
 import com.music.bitchord.data.AppDiagnostics
 import kotlinx.coroutines.Dispatchers
@@ -1538,6 +1539,15 @@ fun SettingsScreen(
                             )
                         }
                     }
+                    val speakerTitle = stringResource(R.string.speaker_appearance)
+                    row(speakerTitle, "speaker", "cone", "woofer", "bass", "beat", "driver") {
+                        SettingsRow(
+                            icon = SfIcons.Appearance,
+                            title = speakerTitle,
+                            subtitle = nowPlayingLayoutLabel(NowPlayingLayout.SPEAKER),
+                            onClick = { onOpenChoice(SettingsChoiceKind.SPEAKER_APPEARANCE) },
+                        )
+                    }
                     val posterInteractiveLyricsTitle = stringResource(R.string.poster_interactive_lyrics)
                     row(posterInteractiveLyricsTitle, "poster", "interactive", "lyrics", "animated", "spotlight") {
                         SettingsRow(
@@ -1552,6 +1562,7 @@ fun SettingsScreen(
                         NowPlayingLayout.VINYL to SettingsChoiceKind.VINYL_LAYOUT_SETTINGS,
                         NowPlayingLayout.POSTER to SettingsChoiceKind.POSTER_LAYOUT_SETTINGS,
                         NowPlayingLayout.CASSETTE to SettingsChoiceKind.CASSETTE_LAYOUT_SETTINGS,
+                        NowPlayingLayout.SPEAKER to SettingsChoiceKind.SPEAKER_LAYOUT_SETTINGS,
                     )) {
                         val label = stringResource(R.string.hide_volume_bar)
                         val skin = nowPlayingLayoutLabel(layout)
@@ -3839,9 +3850,11 @@ enum class SettingsChoiceKind(@param:StringRes val title: Int) {
     VINYL_LAYOUT_SETTINGS(R.string.now_playing_layout),
     POSTER_LAYOUT_SETTINGS(R.string.now_playing_layout),
     CASSETTE_LAYOUT_SETTINGS(R.string.now_playing_layout),
+    SPEAKER_LAYOUT_SETTINGS(R.string.now_playing_layout),
     VINYL_APPEARANCE(R.string.vinyl_appearance),
     TURNTABLE_WIDGET(R.string.turntable_widget),
     CASSETTE_APPEARANCE(R.string.cassette_appearance),
+    SPEAKER_APPEARANCE(R.string.speaker_appearance),
     LYRICS_STYLE(R.string.lyrics_style),
 }
 
@@ -4110,7 +4123,7 @@ fun SettingsChoicePage(
     val localOnly = appMode == com.music.bitchord.data.settings.AppMode.LOCAL_ONLY
     val landscapeWindow = windowWidth > windowHeight && windowWidth >= 560.dp
     val editorPage = choice == SettingsChoiceKind.VINYL_APPEARANCE || choice == SettingsChoiceKind.TURNTABLE_WIDGET ||
-        choice == SettingsChoiceKind.CASSETTE_APPEARANCE
+        choice == SettingsChoiceKind.CASSETTE_APPEARANCE || choice == SettingsChoiceKind.SPEAKER_APPEARANCE
     val fixedPage = editorPage || (
         landscapeWindow && choice in listOf(
             SettingsChoiceKind.NOW_PLAYING_LAYOUT,
@@ -4118,6 +4131,7 @@ fun SettingsChoicePage(
             SettingsChoiceKind.VINYL_LAYOUT_SETTINGS,
             SettingsChoiceKind.POSTER_LAYOUT_SETTINGS,
             SettingsChoiceKind.CASSETTE_LAYOUT_SETTINGS,
+            SettingsChoiceKind.SPEAKER_LAYOUT_SETTINGS,
         )
         )
     val pageScroll = rememberScrollState()
@@ -4246,7 +4260,8 @@ fun SettingsChoicePage(
             SettingsChoiceKind.DEFAULT_LAYOUT_SETTINGS,
             SettingsChoiceKind.VINYL_LAYOUT_SETTINGS,
             SettingsChoiceKind.POSTER_LAYOUT_SETTINGS,
-            SettingsChoiceKind.CASSETTE_LAYOUT_SETTINGS -> {
+            SettingsChoiceKind.CASSETTE_LAYOUT_SETTINGS,
+            SettingsChoiceKind.SPEAKER_LAYOUT_SETTINGS -> {
                 val layout by AppSettings.nowPlayingLayout.collectAsStateWithLifecycle()
                 var defaultHide by rememberSaveable { mutableStateOf(AppSettings.hideVolumeBar.value) }
                 var vinylHide by rememberSaveable { mutableStateOf(AppSettings.hideVinylVolumeBar.value) }
@@ -4266,6 +4281,7 @@ fun SettingsChoicePage(
                         NowPlayingLayout.VINYL -> vinylHide
                         NowPlayingLayout.POSTER -> posterHide
                         NowPlayingLayout.CASSETTE -> vinylHide
+                        NowPlayingLayout.SPEAKER -> vinylHide
                     }
                 }
                 NowPlayingLayoutPicker(
@@ -4275,6 +4291,7 @@ fun SettingsChoicePage(
                         SettingsChoiceKind.VINYL_LAYOUT_SETTINGS -> NowPlayingLayout.VINYL
                         SettingsChoiceKind.POSTER_LAYOUT_SETTINGS -> NowPlayingLayout.POSTER
                         SettingsChoiceKind.CASSETTE_LAYOUT_SETTINGS -> NowPlayingLayout.CASSETTE
+                        SettingsChoiceKind.SPEAKER_LAYOUT_SETTINGS -> NowPlayingLayout.SPEAKER
                         else -> layout
                     },
                     onApply = {
@@ -4304,6 +4321,14 @@ fun SettingsChoicePage(
                             if (skin == NowPlayingLayout.CASSETTE) {
                                 CassetteAppearanceRow { onOpenChoice(SettingsChoiceKind.CASSETTE_APPEARANCE) }
                             }
+                            if (skin == NowPlayingLayout.SPEAKER) {
+                                SettingsRow(
+                                    icon = SfIcons.Appearance,
+                                    title = stringResource(R.string.speaker_appearance),
+                                    trailing = { Chevron() },
+                                    onClick = { onOpenChoice(SettingsChoiceKind.SPEAKER_APPEARANCE) },
+                                )
+                            }
                             val volumeHidden = hideVolume(skin)
                             val setVolumeHidden: (Boolean) -> Unit = { hidden ->
                                 when (skin) {
@@ -4311,6 +4336,7 @@ fun SettingsChoicePage(
                                     NowPlayingLayout.VINYL -> vinylHide = hidden
                                     NowPlayingLayout.POSTER -> posterHide = hidden
                                     NowPlayingLayout.CASSETTE -> vinylHide = hidden
+                                    NowPlayingLayout.SPEAKER -> vinylHide = hidden
                                 }
                             }
                             SettingsRow(
@@ -4438,6 +4464,9 @@ fun SettingsChoicePage(
                 bottomContentPadding = if (landscapeWindow) 0.dp else contentPadding.calculateBottomPadding(),
             )
             SettingsChoiceKind.CASSETTE_APPEARANCE -> CassetteAppearancePage(
+                currentArtwork, windowHeight, if (landscapeWindow) 0.dp else contentPadding.calculateBottomPadding(),
+            )
+            SettingsChoiceKind.SPEAKER_APPEARANCE -> SpeakerAppearancePage(
                 currentArtwork, windowHeight, if (landscapeWindow) 0.dp else contentPadding.calculateBottomPadding(),
             )
             SettingsChoiceKind.LYRICS_STYLE -> {
@@ -4573,6 +4602,33 @@ private fun CassetteWholeReelsRow() {
             subtitle = stringResource(R.string.cassette_reels_level_subtitle),
             trailing = { IosSwitch(checked = level, onCheckedChange = AppSettings::setCassetteReelsLevel) },
             onClick = { AppSettings.setCassetteReelsLevel(!level) },
+        )
+    }
+}
+
+/** The Speaker appearance page, laid out as the Cassette one is, with the cone's "Move with the music" switch. */
+@Composable
+private fun androidx.compose.foundation.layout.ColumnScope.SpeakerAppearancePage(
+    artwork: String?,
+    windowHeight: androidx.compose.ui.unit.Dp,
+    bottomClearance: androidx.compose.ui.unit.Dp,
+) {
+    val appearance by AppSettings.speakerAppearance.collectAsStateWithLifecycle()
+    SpeakerAppearanceEditor(
+        appearance, AppSettings::setSpeakerAppearance, artwork,
+        Modifier.fillMaxWidth().weight(1f).padding(horizontal = ROW_INSET),
+        availableHeight = windowHeight,
+        bottomContentPadding = bottomClearance,
+    ) {
+        val moving = appearance.moveWithMusic
+        SettingsRow(
+            icon = SfIcons.GraphicEq,
+            title = stringResource(R.string.speaker_move_with_music),
+            subtitle = stringResource(R.string.speaker_move_with_music_subtitle),
+            trailing = {
+                IosSwitch(checked = moving, onCheckedChange = { AppSettings.setSpeakerAppearance(appearance.copy(moveWithMusic = it)) })
+            },
+            onClick = { AppSettings.setSpeakerAppearance(appearance.copy(moveWithMusic = !moving)) },
         )
     }
 }

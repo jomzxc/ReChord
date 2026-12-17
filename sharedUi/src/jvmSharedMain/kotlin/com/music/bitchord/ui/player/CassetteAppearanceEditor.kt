@@ -219,8 +219,9 @@ fun CassetteAppearanceEditor(
     }
 }
 
+/** A selectable finish: a swatch over its name. Shared by the Cassette and Speaker appearance pages. */
 @Composable
-private fun FinishTile(
+internal fun FinishTile(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,

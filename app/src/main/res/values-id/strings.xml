@@ -1971,6 +1971,9 @@
     <string name="drive_over_cellular_subtitle">Jika nonaktif, sinkronisasi otomatis menunggu Wi-Fi</string>
     <string name="radio">Radio</string>
     <string name="cassette_appearance">Tampilan kaset</string>
+    <string name="speaker_appearance">Tampilan speaker</string>
+    <string name="speaker_move_with_music">Bergerak mengikuti musik</string>
+    <string name="speaker_move_with_music_subtitle">Kerucut berdenyut mengikuti bass</string>
     <string name="cassette_whole_reels">Gulungan utuh di lanskap</string>
     <string name="cassette_whole_reels_subtitle">Di mode lanskap, tampilkan kedua gulungan utuh, bukan terpotong tepi layar</string>
     <string name="cassette_reels_level">Sejajarkan gulungan</string>

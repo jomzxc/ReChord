@@ -2009,6 +2009,9 @@
     <string name="drive_over_cellular_subtitle">כשכבוי, סנכרונים אוטומטיים ממתינים ל-Wi-Fi</string>
     <string name="radio">רדיו</string>
     <string name="cassette_appearance">מראה הקלטת</string>
+    <string name="speaker_appearance">מראה הרמקול</string>
+    <string name="speaker_move_with_music">זז עם המוזיקה</string>
+    <string name="speaker_move_with_music_subtitle">הקונוס פועם עם הבס</string>
     <string name="cassette_whole_reels">סלילים שלמים במצב לרוחב</string>
     <string name="cassette_whole_reels_subtitle">במצב לרוחב, הצגת שני הסלילים במלואם במקום חיתוך בקצוות המסך</string>
     <string name="cassette_reels_level">יישור הסלילים זה לצד זה</string>

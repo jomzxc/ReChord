@@ -210,6 +210,14 @@
     <string name="layout_vinyl">विनाइल</string>
     <string name="layout_poster">पोस्टर</string>
     <string name="layout_cassette">कैसेट</string>
+    <string name="layout_speaker">स्पीकर</string>
+    <string name="speaker_cone_finish">कोन फ़िनिश</string>
+    <string name="speaker_finish_paper">पेपर</string>
+    <string name="speaker_finish_woven">बुना हुआ</string>
+    <string name="speaker_color">स्पीकर का रंग</string>
+    <string name="speaker_color_graphite">ग्रेफ़ाइट</string>
+    <string name="speaker_cover_cap">बीच की टोपी</string>
+    <string name="speaker_cover_whole">पूरा कोन</string>
     <string name="apply_layout">लागू करें</string>
     <string name="video_mode">वीडियो मोड</string>
     <string name="video_searching">संगीत वीडियो खोज रहे हैं…</string>
