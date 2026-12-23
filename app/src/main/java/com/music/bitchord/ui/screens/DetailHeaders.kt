@@ -130,7 +130,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.geometry.Offset
@@ -168,6 +167,7 @@ import coil3.compose.LocalPlatformContext
 import coil3.compose.AsyncImagePainter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.music.bitchord.ui.effects.effectShadow
 import com.music.bitchord.ui.graphics.rememberCompactArtworkRequest
 import com.music.bitchord.ui.graphics.takeIfKnownArtwork
 import coil3.request.transformations
@@ -552,7 +552,7 @@ private fun ReleaseHeader(
             Box(
                 Modifier
                     .size(sideSleeveSize)
-                    .shadow(10.dp, SLEEVE_SHAPE)
+                    .effectShadow(10.dp, SLEEVE_SHAPE)
                     .background(palette.elevated)
                     .thumbnailBorder(SLEEVE_SHAPE),
             ) {
@@ -849,7 +849,7 @@ private fun ReleaseHeader(
         } else if (showSleeve) Box(
             Modifier
                 .size(sleeveSize)
-                .shadow(SLEEVE_SHADOW, SLEEVE_SHAPE)
+                .effectShadow(SLEEVE_SHADOW, SLEEVE_SHAPE)
                 .background(palette.elevated)
                 .thumbnailBorder(SLEEVE_SHAPE),
         ) {

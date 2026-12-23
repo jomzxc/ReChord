@@ -1,7 +1,6 @@
 package com.music.bitchord.ui.player.layouts.speaker
 
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,6 +43,8 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.SpeakerAppearance
+import com.music.bitchord.ui.effects.LocalGraphicsEffects
+import com.music.bitchord.ui.effects.rememberFramePacer
 import com.music.bitchord.ui.player.PlayerPlatform
 import com.music.bitchord.ui.player.PlayerSettings
 import com.music.bitchord.ui.player.layouts.common.LayoutArtwork
@@ -173,9 +174,11 @@ internal fun SpeakerDriver(
             onDispose { PlayerPlatform.host.setVisualizerActive(false) }
         }
     }
+    val effects = LocalGraphicsEffects.current
+    val pacer = rememberFramePacer()
     // The cone's clock. It runs while the music moves the cone, and wakes for a song change or a tap; once the cone
     // has rung out and nothing else is going on, it stops.
-    LaunchedEffect(spin, motionAllowed, reduced, foreground, current, trackKey, motion.poke.intValue) {
+    LaunchedEffect(spin, motionAllowed, reduced, foreground, current, trackKey, motion.poke.intValue, pacer) {
         if (!foreground || reduced) {
             motion.spring.reset()
             motion.follower.reset()
@@ -184,12 +187,12 @@ internal fun SpeakerDriver(
             if (current) SpeakerStage.jolt.floatValue = 0f
             return@LaunchedEffect
         }
-        var previous = withInfiniteAnimationFrameNanos { it }
+        var previous = pacer.awaitFrame()
         var lastHeard = previous
         var seconds = 0f
         try {
             while (true) {
-                val now = withInfiniteAnimationFrameNanos { it }
+                val now = pacer.awaitFrame()
                 val dt = ((now - previous) / 1e9f).coerceIn(0f, 0.05f)
                 previous = now
                 seconds += dt
@@ -288,7 +291,7 @@ internal fun SpeakerDriver(
             }
         }
         if (g.radius > 0f) {
-            if (!centered) {
+            if (!centered && effects.shadows) {
                 Box(
                     Modifier.fillMaxSize().then(joltLayer(g.center)).drawWithCache {
                         val shadow = speakerShadow(g)
@@ -306,7 +309,7 @@ internal fun SpeakerDriver(
                     .then(joltLayer(middle))
                     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                     .drawWithCache {
-                        val grain = SpeakerGrain.brush()
+                        val grain = if (effects.detailedTextures) SpeakerGrain.brush() else null
                         onDrawBehind { drawSpeakerFrame(g, middle, shownColors.value, grain) }
                     },
             )
@@ -315,7 +318,7 @@ internal fun SpeakerDriver(
             Modifier.fillMaxSize().then(joltLayer(g.center)).drawWithCache {
                 val frame = SpeakerGeometry(size, mountTopInset, maxDiscBottom, landscape, whole, centered, look.fullSpeaker)
                 val light = SurroundLight(frame.center)
-                val grain = SpeakerGrain.brush()
+                val grain = if (effects.detailedTextures) SpeakerGrain.brush() else null
                 onDrawBehind {
                     if (frame.radius <= 0f) return@onDrawBehind
                     val glow = SpeakerStage.glow.floatValue.takeIf { current } ?: 1f
@@ -344,8 +347,8 @@ internal fun SpeakerDriver(
                 Box(
                     Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithCache {
                         if (size.minDimension <= 0f) return@drawWithCache onDrawBehind {}
-                        val texture = ConeTexture(size, look.finish, density.density)
-                        val grain = SpeakerGrain.brush()
+                        val texture = ConeTexture(size, look.finish, density.density, effects.detailedTextures)
+                        val grain = if (effects.detailedTextures) SpeakerGrain.brush() else null
                         onDrawBehind { drawSpeakerCone(texture, shownColors.value, look.finish, grain, density.density) }
                     },
                 )
@@ -474,14 +477,15 @@ private val FlatCap: () -> Float = { 0f }
 internal fun SpeakerFinishSwatch(appearance: SpeakerAppearance, palette: Color, modifier: Modifier) {
     val colors = remember(appearance, palette) { speakerColors(appearance, palette) }
     val density = LocalDensity.current.density
+    val effects = LocalGraphicsEffects.current
     Box(
         modifier.drawWithCache {
             val g = SpeakerGeometry(size, centered = true)
             if (g.radius <= 0f || g.capRadius <= 0f) return@drawWithCache onDrawBehind {}
-            val grain = SpeakerGrain.brush()
+            val grain = if (effects.detailedTextures) SpeakerGrain.brush() else null
             val light = SurroundLight(g.center)
             val coneSize = Size(g.coneRadius * 2f, g.coneRadius * 2f)
-            val texture = ConeTexture(coneSize, appearance.finish, density * 0.5f)
+            val texture = ConeTexture(coneSize, appearance.finish, density * 0.5f, effects.detailedTextures)
             val bezel = BezelLight(g.center, g.capRadius)
             onDrawBehind {
                 drawSpeakerFrame(g, g.center, colors, grain)

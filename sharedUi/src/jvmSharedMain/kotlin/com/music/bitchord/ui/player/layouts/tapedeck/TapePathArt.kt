@@ -31,7 +31,7 @@ internal class RollerArt(val center: Offset, val radius: Float) {
     )
 }
 
-internal class DeckArt(val g: ReelsGeometry) {
+internal class DeckArt(val g: ReelsGeometry, val shadows: Boolean) {
     private val u = g.partUnit.coerceAtLeast(1f)
     val headSteel: Brush = Brush.horizontalGradient(
         0f to metalMid, 0.35f to metalLight, 0.7f to metalMid, 1f to metalDark,
@@ -180,7 +180,7 @@ internal fun DrawScope.drawTape(
         measure.getSegment(startAt, endAt.coerceAtLeast(startAt), deck.segmentTapePath, true)
         path = deck.segmentTapePath
     }
-    drawPath(path, Color.Black.copy(alpha = 0.45f), style = deck.tapeShadowStroke)
+    if (deck.shadows) drawPath(path, Color.Black.copy(alpha = 0.45f), style = deck.tapeShadowStroke)
     drawPath(path, colors.tapeLight, style = deck.tapeMainStroke)
     val period = deck.glint + deck.gap
     if (period > 0.5f && deck.glint >= 1f && deck.gap >= 1f) {

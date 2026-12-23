@@ -190,12 +190,12 @@ internal fun speakerShadow(g: SpeakerGeometry): Brush = Brush.radialGradient(
 )
 
 /** The frame, gasket and screws round [c]: everything of the speaker that does not move. */
-internal fun DrawScope.drawSpeakerFrame(g: SpeakerGeometry, c: Offset, colors: SpeakerColors, grain: Brush) {
+internal fun DrawScope.drawSpeakerFrame(g: SpeakerGeometry, c: Offset, colors: SpeakerColors, grain: Brush?) {
     val r = g.radius
     // A cast metal frame, brushed in rings, catching the light on two sides.
     drawCircle(Brush.linearGradient(listOf(colors.frameLight, colors.frameDark), c - Offset(r, r), c + Offset(r, r)), r, c)
     drawCircle(lobes(c, floatArrayOf(LIGHT, AWAY), 0.08f, 50f), r, c)
-    drawCircle(grain, r, c, alpha = 0.07f)
+    grain?.let { drawCircle(it, r, c, alpha = 0.07f) }
     // The raised outer lip and the step down into the gasket.
     drawCircle(bevel(c, 0.26f, 0.5f), r * 0.985f, c, style = Stroke(r * 0.028f))
     drawCircle(bevel(c, 0.16f, 0.4f, toward = AWAY), r * 0.905f, c, style = Stroke(r * 0.02f))
@@ -227,7 +227,7 @@ internal fun DrawScope.drawSpeakerSurround(
     g: SpeakerGeometry,
     colors: SpeakerColors,
     light: SurroundLight,
-    grain: Brush,
+    grain: Brush?,
     push: Float,
     glow: Float = 1f,
 ) {
@@ -249,7 +249,7 @@ internal fun DrawScope.drawSpeakerSurround(
         ),
         mid, c, style = Stroke(width),
     )
-    drawCircle(grain, mid, c, alpha = 0.05f, style = Stroke(width))
+    grain?.let { drawCircle(it, mid, c, alpha = 0.05f, style = Stroke(width)) }
     // Each is a few soft strokes, widest and faintest first, that fade out along the roll rather than stop.
     val crest = inner + width * crestAt
     val room = 2f * min(crest - inner, outer - crest)
@@ -296,12 +296,12 @@ private fun DrawScope.drawScrew(at: Offset, sr: Float, angle: Float, colors: Spe
     }
 }
 
-/** What [drawSpeakerCone] reuses from draw to draw: its texture paths and brushes. */
-internal class ConeTexture(size: Size, finish: SpeakerConeFinish, density: Float) {
+/** What [drawSpeakerCone] reuses from draw to draw: its texture paths and brushes. Not [detailed], it is smooth. */
+internal class ConeTexture(size: Size, finish: SpeakerConeFinish, density: Float, val detailed: Boolean) {
     val center = Offset(size.width / 2f, size.height / 2f)
     val radius = size.minDimension / 2f
     val clip = Path().apply { addOval(Rect(center, radius)) }
-    val weave: Brush? = if (finish == SpeakerConeFinish.WOVEN) SpeakerTiles.weave(density) else null
+    val weave: Brush? = if (detailed && finish == SpeakerConeFinish.WOVEN) SpeakerTiles.weave(density) else null
     val fibresLight: Path?
     val fibresDark: Path?
     val sheen = lobes(
@@ -311,7 +311,7 @@ internal class ConeTexture(size: Size, finish: SpeakerConeFinish, density: Float
     )
 
     init {
-        if (finish == SpeakerConeFinish.PAPER) {
+        if (detailed && finish == SpeakerConeFinish.PAPER) {
             val random = Random(11)
             val cap = radius * SPEAKER_CAP_FRACTION / SPEAKER_CONE_FRACTION * BEZEL
             val light = Path()
@@ -341,7 +341,7 @@ internal fun DrawScope.drawSpeakerCone(
     t: ConeTexture,
     colors: SpeakerColors,
     finish: SpeakerConeFinish,
-    grain: Brush,
+    grain: Brush?,
     density: Float,
 ) {
     val c = t.center
@@ -360,16 +360,16 @@ internal fun DrawScope.drawSpeakerCone(
         ),
         rc, c,
     )
-    clipPath(t.clip) {
+    if (t.detailed) clipPath(t.clip) {
         when (finish) {
             SpeakerConeFinish.PAPER -> {
-                drawCircle(grain, rc, c, alpha = 0.10f)
+                grain?.let { drawCircle(it, rc, c, alpha = 0.10f) }
                 t.fibresLight?.let { drawPath(it, Color.White.copy(alpha = 0.06f), style = Stroke(0.6f * density)) }
                 t.fibresDark?.let { drawPath(it, Color.Black.copy(alpha = 0.10f), style = Stroke(0.6f * density)) }
             }
             SpeakerConeFinish.WOVEN -> {
                 t.weave?.let { drawCircle(it, rc, c) }
-                drawCircle(grain, rc, c, alpha = 0.05f)
+                grain?.let { drawCircle(it, rc, c, alpha = 0.05f) }
             }
             SpeakerConeFinish.ALUMINUM -> {
                 var ring = capR

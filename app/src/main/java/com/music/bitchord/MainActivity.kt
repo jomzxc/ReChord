@@ -98,6 +98,8 @@ import com.music.bitchord.ui.components.handleDacVolumeKey
 import com.music.bitchord.ui.components.isGlassSupported
 import com.music.bitchord.ui.components.topBarContentPadding
 import com.music.bitchord.ui.navigation.AppRoute
+import com.music.bitchord.ui.effects.LocalGraphicsEffects
+import com.music.bitchord.ui.performance.rememberGraphicsEffects
 import com.music.bitchord.ui.performance.resolvePerformanceRefreshRate
 import com.music.bitchord.ui.rememberIsForeground
 import com.music.bitchord.ui.screens.rememberLocalPlaylistExportLauncher
@@ -177,6 +179,7 @@ class MainActivity : AppCompatActivity() {
                     LocalOverscrollFactory provides iosOverscrollFactory,
                     LocalLiquidGlassEnabled provides liquidGlassEnabled,
                     LocalAppBackdrop provides appBackdrop,
+                    LocalGraphicsEffects provides rememberGraphicsEffects(),
                 ) {
                     Box(
                         Modifier

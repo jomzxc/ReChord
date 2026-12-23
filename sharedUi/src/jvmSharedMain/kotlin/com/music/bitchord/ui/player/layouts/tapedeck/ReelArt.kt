@@ -30,11 +30,13 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import com.music.bitchord.data.settings.GraphicsEffects
 import com.music.bitchord.data.settings.ReelColorMode
 import com.music.bitchord.data.settings.ReelCover
 import com.music.bitchord.data.settings.ReelFinish
 import com.music.bitchord.data.settings.TapeColor
 import com.music.bitchord.data.settings.TapeDeckAppearance
+import com.music.bitchord.ui.effects.LocalGraphicsEffects
 import java.lang.ref.WeakReference
 import kotlin.math.cos
 import kotlin.math.sin
@@ -142,8 +144,9 @@ internal fun flangeWindows(center: Offset, inner: Float, outer: Float, sweep: Fl
     return windows
 }
 
-// The wound tape's picture: its size in pixels.
+// The wound tape's picture: its size in pixels, and with detailed textures off.
 private const val WOUND_PX = 1024
+private const val LIGHT_WOUND_PX = 512
 
 /**
  * A full pack of wound tape, painted once and then only turned and cropped, so its many layers cost
@@ -151,14 +154,14 @@ private const val WOUND_PX = 1024
  * come off, rather than the pack shrinking. Uneven light along each layer, a few pale joins and faint
  * streaks across them make its turning visible.
  */
-private fun woundTape(colors: ReelColors): ImageBitmap {
-    val image = ImageBitmap(WOUND_PX, WOUND_PX)
-    val half = WOUND_PX / 2f
+private fun woundTape(colors: ReelColors, px: Int): ImageBitmap {
+    val image = ImageBitmap(px, px)
+    val half = px / 2f
     val c = Offset(half, half)
     val core = half * REEL_CORE_FRACTION
     val layer = half * TAPE_THICKNESS
     val random = Random(11)
-    CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(WOUND_PX.toFloat(), WOUND_PX.toFloat())) {
+    CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(px.toFloat(), px.toFloat())) {
         drawCircle(colors.tapeMid, half, c)
         fun arc(radius: Float, start: Float, sweep: Float, color: Color, width: Float) = drawArc(
             color, start, sweep, false, c - Offset(radius, radius), Size(radius * 2f, radius * 2f), style = Stroke(width),
@@ -198,8 +201,18 @@ private fun woundTape(colors: ReelColors): ImageBitmap {
     return image
 }
 
-/** Everything one reel needs to draw, built once per size and colour; [wound] is the picture from [woundTape]. */
-internal class ReelArt(center: Offset, val radius: Float, val colors: ReelColors, density: Float, wound: ImageBitmap?) {
+/**
+ * Everything one reel needs to draw, built once per size and colour; [wound] is the picture from [woundTape].
+ * [effects] says whether it casts shadows and shows the finest lines of its finish.
+ */
+internal class ReelArt(
+    center: Offset,
+    val radius: Float,
+    val colors: ReelColors,
+    density: Float,
+    wound: ImageBitmap?,
+    effects: GraphicsEffects,
+) {
     val c = center
     private val safeR = radius.coerceAtLeast(1f)
     private val safeHub = (safeR * REEL_HUB_FRACTION).coerceAtLeast(1f)
@@ -227,7 +240,9 @@ internal class ReelArt(center: Offset, val radius: Float, val colors: ReelColors
         center = center,
     )
     val tape = if (wound == null) SolidColor(colors.tapeMid) else ShaderBrush(ImageShader(wound))
-    val shadow = Brush.radialGradient(
+    /** Half the width of the picture [tape] paints from. */
+    val tapeHalf = (wound?.width ?: WOUND_PX) / 2f
+    val shadow = if (!effects.shadows) null else Brush.radialGradient(
         0.80f to Color.Black.copy(alpha = 0.55f), 1f to Color.Transparent,
         center = center + Offset(0f, safeR * 0.04f), radius = (safeR * 1.10f).coerceAtLeast(1f),
     )
@@ -258,7 +273,7 @@ internal class ReelArt(center: Offset, val radius: Float, val colors: ReelColors
         )
     }
     // The fine rings a lathe leaves, running on from the cover into the rim.
-    val turned = Brush.radialGradient(
+    val turned = if (!effects.detailedTextures) null else Brush.radialGradient(
         *Array(TURNED_RINGS * 2) { i ->
             val strength = (0.05f + 0.05f * ((i * 7) % 5) / 4f) * colors.grain
             i / (TURNED_RINGS * 2f - 1f) to (if (i % 2 == 0) Color.White else Color.Black).copy(alpha = strength)
@@ -282,11 +297,11 @@ internal fun DrawScope.drawReelBase(art: ReelArt, pack: Float, angle: Float, ont
     val c = art.c
     val r = art.radius
     if (r <= 0f || pack <= 0f) return
-    drawCircle(art.shadow, r * 1.10f, c + Offset(0f, r * 0.04f))
+    art.shadow?.let { drawCircle(it, r * 1.10f, c + Offset(0f, r * 0.04f)) }
     drawCircle(Color(0xFF0B0B0D), r, c)
     // The pack throws a soft shadow on the reel's back, so it reads as a thick roll.
-    drawCircle(Color.Black.copy(alpha = 0.6f), pack + art.rim * 2f, c + Offset(0f, art.rim))
-    val half = WOUND_PX / 2f
+    if (art.shadow != null) drawCircle(Color.Black.copy(alpha = 0.6f), pack + art.rim * 2f, c + Offset(0f, art.rim))
+    val half = art.tapeHalf
     withTransform({
         translate(c.x, c.y)
         rotate(angle, Offset.Zero)
@@ -335,14 +350,18 @@ internal fun DrawScope.drawReelFront(art: ReelArt, angle: Float, blankHub: Boole
 /** The last wound-tape picture made, shared by every reel on screen and freed once none uses it. */
 internal object WoundTapeCache {
     private var key: Color? = null
+    private var size = 0
     private var image = WeakReference<ImageBitmap>(null)
 
     @Synchronized
-    fun ready(colors: ReelColors): ImageBitmap? = image.get()?.takeIf { key == colors.tapeMid }
+    fun ready(colors: ReelColors, px: Int): ImageBitmap? = image.get()?.takeIf { key == colors.tapeMid && size == px }
 
     @Synchronized
-    fun get(colors: ReelColors): ImageBitmap =
-        ready(colors) ?: woundTape(colors).also { key = colors.tapeMid; image = WeakReference(it) }
+    fun get(colors: ReelColors, px: Int): ImageBitmap = ready(colors, px) ?: woundTape(colors, px).also {
+        key = colors.tapeMid
+        size = px
+        image = WeakReference(it)
+    }
 
     @Synchronized
     fun clear() {
@@ -354,9 +373,10 @@ internal object WoundTapeCache {
 /** The wound-tape picture for [colors], painted off the main thread; null for the moment before it is ready. */
 @Composable
 internal fun rememberWoundTape(colors: ReelColors): ImageBitmap? {
-    val image = remember(colors.tapeMid) { mutableStateOf(WoundTapeCache.ready(colors)) }
+    val px = if (LocalGraphicsEffects.current.detailedTextures) WOUND_PX else LIGHT_WOUND_PX
+    val image = remember(colors.tapeMid, px) { mutableStateOf(WoundTapeCache.ready(colors, px)) }
     LaunchedEffect(image) {
-        if (image.value == null) image.value = withContext(Dispatchers.Default) { WoundTapeCache.get(colors) }
+        if (image.value == null) image.value = withContext(Dispatchers.Default) { WoundTapeCache.get(colors, px) }
     }
     return image.value
 }
@@ -367,9 +387,10 @@ internal fun ReelFinishSwatch(appearance: TapeDeckAppearance, palette: Color, mo
     val density = LocalDensity.current
     val colors = remember(appearance, palette) { reelColors(appearance, palette) }
     val wound = rememberWoundTape(colors)
+    val effects = LocalGraphicsEffects.current
     Box(modifier.drawWithCache {
         val r = size.minDimension / 2f
-        val art = ReelArt(Offset(size.width / 2f, size.height / 2f), r, colors, density.density, wound)
+        val art = ReelArt(Offset(size.width / 2f, size.height / 2f), r, colors, density.density, wound, effects)
         onDrawBehind {
             if (r <= 0f) return@onDrawBehind
             drawReelBase(art, r * 0.62f, 0f, onto = false)
@@ -402,7 +423,7 @@ private fun DrawScope.drawCoverFinish(art: ReelArt, angle: Float, cover: ReelCov
     val r = art.radius
     fun finish() {
         drawCircle(art.coverLight, r, c)
-        drawCircle(art.turned, r, c)
+        art.turned?.let { drawCircle(it, r, c) }
         drawCircle(art.coverGloss, r, c)
     }
     if (cover == ReelCover.FULL) finish() else rotate(angle, c) {

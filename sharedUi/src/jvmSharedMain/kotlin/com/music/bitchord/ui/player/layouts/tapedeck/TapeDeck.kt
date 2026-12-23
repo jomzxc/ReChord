@@ -3,7 +3,6 @@ package com.music.bitchord.ui.player.layouts.tapedeck
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +34,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.ReelCover
 import com.music.bitchord.data.settings.TapeDeckAppearance
+import com.music.bitchord.ui.effects.FramePacer
+import com.music.bitchord.ui.effects.LocalGraphicsEffects
+import com.music.bitchord.ui.effects.rememberFramePacer
 import com.music.bitchord.ui.player.PlayerSettings
 
 // A pack this much smaller than the bare core is hidden under the hub: a reel with no tape on it.
@@ -213,12 +215,15 @@ internal fun TapeDeck(
             else -> spinRate.snapTo(0f)
         }
     }
-    LaunchedEffect(spin, coastOnPause, scrubbing, foreground, trackKey) {
+    val clock = rememberFramePacer()
+    // Under a finger the reels keep up with it.
+    val pacer = if (scrubbing) remember { FramePacer(0) } else clock
+    LaunchedEffect(spin, coastOnPause, scrubbing, foreground, trackKey, pacer) {
         if (!foreground || (!spin && !coastOnPause && !scrubbing)) return@LaunchedEffect
-        var previousFrame = withInfiniteAnimationFrameNanos { it }
+        var previousFrame = pacer.awaitFrame()
         var previousShown = latestShown()
         while (spin || scrubbing || spinRate.value > 0f) {
-            val frame = withInfiniteAnimationFrameNanos { it }
+            val frame = pacer.awaitFrame()
             val seconds = ((frame - previousFrame) / 1_000_000_000f).coerceIn(0f, 0.05f)
             previousFrame = frame
             val progress = latestShown()
@@ -238,6 +243,7 @@ internal fun TapeDeck(
     val colors = remember(look, palette) { reelColors(look, palette) }
     val oldColors = remember(look, previousPalette) { reelColors(look, previousPalette) }
     val wound = rememberWoundTape(colors)
+    val effects = LocalGraphicsEffects.current
     val density = LocalDensity.current
     val artAngle = remember(reels) { { reels.supplyAngle } }
 
@@ -251,11 +257,11 @@ internal fun TapeDeck(
         }
         Box(Modifier.fillMaxSize().drawWithCache {
             val g = ReelsGeometry(size, landscape, maxDiscBottom, whole, level)
-            val deck = DeckArt(g)
-            val supplyArt = ReelArt(g.supply, g.radius, colors, density.density, wound)
-            val takeUpArt = ReelArt(g.takeUp, g.radius, colors, density.density, wound)
-            val oldSupplyArt = ReelArt(g.supply, g.radius, oldColors, density.density, wound)
-            val oldTakeUpArt = ReelArt(g.takeUp, g.radius, oldColors, density.density, wound)
+            val deck = DeckArt(g, effects.shadows)
+            val supplyArt = ReelArt(g.supply, g.radius, colors, density.density, wound, effects)
+            val takeUpArt = ReelArt(g.takeUp, g.radius, colors, density.density, wound, effects)
+            val oldSupplyArt = ReelArt(g.supply, g.radius, oldColors, density.density, wound, effects)
+            val oldTakeUpArt = ReelArt(g.takeUp, g.radius, oldColors, density.density, wound, effects)
             val oldSupplyAway = oldSupplyAway(g)
             val oldTakeUpAway = oldTakeUpAway(g)
             val supplyAway = newSupplyAway(g)
@@ -378,12 +384,12 @@ internal fun TapeDeck(
         }
         Box(Modifier.fillMaxSize().drawWithCache {
             val g = ReelsGeometry(size, landscape, maxDiscBottom, whole, level)
-            val supplyArt = ReelArt(g.supply, g.radius, colors, density.density, wound)
-            val takeUpArt = ReelArt(g.takeUp, g.radius, colors, density.density, wound)
+            val supplyArt = ReelArt(g.supply, g.radius, colors, density.density, wound, effects)
+            val takeUpArt = ReelArt(g.takeUp, g.radius, colors, density.density, wound, effects)
             val supplyAway = newSupplyAway(g)
             val takeUpAway = newTakeUpAway(g)
-            val oldSupplyArt = ReelArt(g.supply, g.radius, oldColors, density.density, wound)
-            val oldTakeUpArt = ReelArt(g.takeUp, g.radius, oldColors, density.density, wound)
+            val oldSupplyArt = ReelArt(g.supply, g.radius, oldColors, density.density, wound, effects)
+            val oldTakeUpArt = ReelArt(g.takeUp, g.radius, oldColors, density.density, wound, effects)
             val oldAway = oldSupplyAway(g)
             val oldTakeUpAway = oldTakeUpAway(g)
             onDrawBehind {

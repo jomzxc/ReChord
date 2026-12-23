@@ -47,7 +47,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -74,6 +73,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
 import com.music.bitchord.playback.cast.CastController
+import com.music.bitchord.ui.effects.effectShadow
 import com.music.bitchord.wear.WearBridge
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -288,7 +288,7 @@ private fun DacVolumeHudOverlay(
                 }
                 .height(HUD_HEIGHT)
                 .width(width)
-                .shadow(10.dp, RoundedCornerShape(percent = 50), clip = false)
+                .effectShadow(10.dp, RoundedCornerShape(percent = 50), clip = false)
                 .clip(RoundedCornerShape(percent = 50))
                 .then(
                     if (reduceBlur || hazeState == null) {

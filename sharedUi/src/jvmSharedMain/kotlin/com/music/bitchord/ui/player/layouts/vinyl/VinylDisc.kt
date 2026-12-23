@@ -8,7 +8,6 @@ package com.music.bitchord.ui.player.layouts.vinyl
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -51,6 +50,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.VinylAppearance
 import com.music.bitchord.data.settings.VinylFinish
+import com.music.bitchord.ui.effects.LocalGraphicsEffects
+import com.music.bitchord.ui.effects.rememberFramePacer
 import com.music.bitchord.ui.player.LocalPlayerAccent
 import com.music.bitchord.ui.player.PlayerSettings
 import com.music.bitchord.ui.player.layouts.common.LayoutArtwork
@@ -128,6 +129,8 @@ internal fun VinylDisc(
     var rotation by remember(trackKey) { mutableFloatStateOf(lastRecordPhases[trackKey] ?: 0f) }
     val foreground = com.music.bitchord.ui.rememberIsForeground()
     val coverAngle: () -> Float = remember(trackKey) { { rotation } }
+    val effects = LocalGraphicsEffects.current
+    val pacer = rememberFramePacer()
     val spinRate = remember(trackKey) { Animatable(if (spin) VINYL_SPIN_DEG_PER_SEC else 0f) }
     DisposableEffect(trackKey) {
         onDispose { lastRecordPhases[trackKey] = rotation }
@@ -140,11 +143,11 @@ internal fun VinylDisc(
             else -> spinRate.snapTo(0f)
         }
     }
-    LaunchedEffect(spin, coastOnPause, foreground, trackKey) {
+    LaunchedEffect(spin, coastOnPause, foreground, trackKey, pacer) {
         if (!foreground || (!spin && !coastOnPause)) return@LaunchedEffect
-        var previousFrame = withInfiniteAnimationFrameNanos { it }
+        var previousFrame = pacer.awaitFrame()
         while (spin || spinRate.value > 0f) {
-            val frame = withInfiniteAnimationFrameNanos { it }
+            val frame = pacer.awaitFrame()
             val seconds = ((frame - previousFrame) / 1_000_000_000f).coerceIn(0f, 0.05f)
             previousFrame = frame
             rotation = (rotation + spinRate.value * seconds) % 360f
@@ -161,9 +164,9 @@ internal fun VinylDisc(
     // Lock the pattern seed per track so async metadata backfills never regenerate the wax pattern.
     val stableSeed = remember(trackKey) { albumKey }
 
-    // Flatten textured/patterned wax into a single 640x640 ImageBitmap off the UI thread so
+    // Flatten textured/patterned wax into a single square ImageBitmap off the UI thread so
     // rotating a textured vinyl draws 1 single GPU quad (zero vector DisplayList replay!).
-    val waxKey = remember(style.finish, stableSeed, base, tint, darkTint, accentColor, picture && artwork != null) {
+    val waxKey = remember(style.finish, stableSeed, base, tint, darkTint, accentColor, picture && artwork != null, effects.detailedTextures) {
         if (staticPlatter || (picture && artwork != null)) null else WaxBitmapKey(
             finish = style.finish,
             albumKey = stableSeed,
@@ -172,6 +175,7 @@ internal fun VinylDisc(
             darkTintValue = darkTint.value,
             accentValue = accentColor.value,
             hasArtwork = picture && artwork != null,
+            size = waxBitmapSize(effects.detailedTextures),
         )
     }
     val cachedNow = waxKey?.let { getCachedWaxBitmap(it) }
@@ -203,7 +207,7 @@ internal fun VinylDisc(
         val label = radius * 0.516f
         // Soft drop shadow behind the disc: dynamically softens, widens, and offsets while the
         // vinyl is dropping down onto the platter, then tightens right underneath as it lands.
-        Box(Modifier.fillMaxSize().drawWithCache {
+        if (effects.shadows) Box(Modifier.fillMaxSize().drawWithCache {
             val g = RecordGeometry(size, mountTopInset, maxDiscBottom, landscape, wholeDisc)
             val baseShadowAt = g.center + Offset(g.radius * 0.024f, g.radius * 0.057f)
             val baseOuter = (g.radius * 1.16f).coerceAtLeast(1f)
@@ -267,7 +271,7 @@ internal fun VinylDisc(
                         val r = size.minDimension / 2f
                         val center = Offset(size.width / 2f, size.height / 2f)
                         val cache = buildVinylWaxCache(style.finish, stableSeed, r, center, base, tint, darkTint, accentColor)
-                        val grooveCache = buildGrooveOverlayCache(center, r.coerceAtLeast(1f), 1.2.dp.toPx(), 2.2.dp.toPx())
+                        val grooveCache = buildGrooveOverlayCache(center, r.coerceAtLeast(1f), 1.2.dp.toPx(), 2.2.dp.toPx(), effects.detailedTextures)
                         val gapStrokePx = 1.dp.toPx()
                         val sheenStrokePx = 1.3.dp.toPx()
                         val finish = style.finish
@@ -285,7 +289,7 @@ internal fun VinylDisc(
                     })
                 }
             } else {
-                // Patterned/textured finishes: rotate ONE flat 640x640 ImageBitmap quad!
+                // Patterned/textured finishes: rotate ONE flat ImageBitmap quad!
                 if (!pictureCover) {
                     Box(Modifier.fillMaxSize().graphicsLayer { rotationZ = rotation }) {
                         Canvas(Modifier.fillMaxSize()) {
@@ -307,7 +311,7 @@ internal fun VinylDisc(
                     Box(Modifier.fillMaxSize().drawWithCache {
                         val r = size.minDimension / 2f
                         val center = Offset(size.width / 2f, size.height / 2f)
-                        val grooveCache = buildGrooveOverlayCache(center, r.coerceAtLeast(1f), 1.2.dp.toPx(), 2.2.dp.toPx())
+                        val grooveCache = buildGrooveOverlayCache(center, r.coerceAtLeast(1f), 1.2.dp.toPx(), 2.2.dp.toPx(), effects.detailedTextures)
                         val gapStrokePx = 1.dp.toPx()
                         val sheenStrokePx = 1.3.dp.toPx()
                         val isPicture = pictureCover

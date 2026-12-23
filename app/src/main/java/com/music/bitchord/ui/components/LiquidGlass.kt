@@ -40,6 +40,7 @@ import com.music.bitchord.ui.components.backdrop.highlight.HighlightElement
 import com.music.bitchord.ui.components.backdrop.internal.ShapeProvider
 import com.music.bitchord.ui.components.backdrop.shadow.Shadow
 import androidx.compose.ui.unit.dp
+import com.music.bitchord.ui.effects.castsShadows
 
 /** Whether the liquid glass nav bar is turned on — see [AppSettings.liquidGlass]. */
 val LocalLiquidGlassEnabled = staticCompositionLocalOf { false }
@@ -260,12 +261,13 @@ fun Modifier.liquidGlass(
     val surface: DrawScope.() -> Unit = remember(surfaceTintColor) {
         { drawRect(color = surfaceTintColor, size = size) }
     }
+    val shadows = castsShadows
     return drawBackdrop(
         backdrop = backdrop,
         shape = shapeBlock,
         effects = effects,
         highlight = { Highlight.Default },
-        shadow = { Shadow.Default },
+        shadow = { if (shadows) Shadow.Default else null },
         onDrawSurface = surface,
         exportedBackdrop = exportedBackdrop,
         backdropScale = resolutionScale,

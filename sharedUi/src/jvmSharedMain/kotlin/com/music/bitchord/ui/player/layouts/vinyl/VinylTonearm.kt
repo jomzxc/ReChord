@@ -44,6 +44,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import com.music.bitchord.ui.effects.castsShadows
 import com.music.bitchord.ui.player.formatTime
 import com.music.bitchord.ui.player.layouts.common.artworkSeekControls
 import com.music.bitchord.ui.player.layouts.common.seekArtwork
@@ -163,6 +164,7 @@ internal fun VinylTonearm(
             else -> shown()
         }
     }
+    val shadows = castsShadows
     val gesture = Modifier.seekArtwork(
         armPosition, onScrub, onFinish, onCancel, claimDown = true,
         accepts = { bounds, down, tolerance, fraction ->
@@ -222,7 +224,7 @@ internal fun VinylTonearm(
             )
             onDrawBehind {
                 if (g.radius <= 1f) return@onDrawBehind
-                for (i in 1..4) {
+                if (shadows) for (i in 1..4) {
                     val spread = i * u * 0.003f
                     drawRoundRect(
                         Color.Black.copy(alpha = 0.07f),
@@ -259,8 +261,8 @@ internal fun VinylTonearm(
             val dim = if (blurReduced) 0.20f else 0.28f
             val shift = u * (0.014f + 0.018f * raised)
             // Soft, zero-blur layered shadow (no half-screen GPU BlurEffect buffer).
-            val shadowPasses = if (blurReduced) 1 else 3
-            val passAlpha = ((dim - raised * 0.06f).coerceIn(0.10f, 0.30f)) / shadowPasses
+            val shadowPasses = if (!shadows) 0 else if (blurReduced) 1 else 3
+            val passAlpha = ((dim - raised * 0.06f).coerceIn(0.10f, 0.30f)) / shadowPasses.coerceAtLeast(1)
             for (i in 0 until shadowPasses) {
                 val spread = u * i * (0.0035f + 0.002f * raised)
                 val p = g.pivot + Offset(shift + spread, shift * 1.45f + spread * 0.85f)

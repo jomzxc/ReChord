@@ -35,6 +35,10 @@ import kotlin.random.Random
 import kotlinx.coroutines.flow.first
 
 private const val WAX_BITMAP_SIZE = 640
+private const val LIGHT_WAX_BITMAP_SIZE = 384
+
+/** How large to paint the wax: smaller with detailed textures off, for less memory and less to turn. */
+internal fun waxBitmapSize(detailed: Boolean): Int = if (detailed) WAX_BITMAP_SIZE else LIGHT_WAX_BITMAP_SIZE
 
 internal data class WaxBitmapKey(
     val finish: VinylFinish,
@@ -44,6 +48,7 @@ internal data class WaxBitmapKey(
     val darkTintValue: ULong,
     val accentValue: ULong,
     val hasArtwork: Boolean,
+    val size: Int,
 )
 
 private val waxBitmapCache = object : LinkedHashMap<WaxBitmapKey, ImageBitmap>(10, 0.75f, true) {
@@ -62,7 +67,7 @@ internal fun bakeVinylWaxBitmap(
     accent: Color,
 ): ImageBitmap {
     getCachedWaxBitmap(key)?.let { return it }
-    val size = WAX_BITMAP_SIZE
+    val size = key.size
     val bitmap = ImageBitmap(size, size)
     val canvas = ComposeCanvas(bitmap)
     val r = size / 2f
@@ -90,6 +95,7 @@ internal fun prebakeVinylWax(
     albumKey: String,
     palette: Color,
     hasArtwork: Boolean,
+    detailed: Boolean = true,
 ) {
     if (style.finish.isRadiallySymmetric()) return
     if (style.finish == VinylFinish.PICTURE_DISC && hasArtwork) return
@@ -102,6 +108,7 @@ internal fun prebakeVinylWax(
         darkTintValue = colors.darkTint.value,
         accentValue = colors.accent.value,
         hasArtwork = style.finish == VinylFinish.PICTURE_DISC && hasArtwork,
+        size = waxBitmapSize(detailed),
     )
     if (getCachedWaxBitmap(key) != null) return
     bakeVinylWaxBitmap(key, colors.base, colors.tint, colors.darkTint, colors.accent)
@@ -400,11 +407,18 @@ internal fun DrawScope.drawVinylWax(
 internal class GrooveOverlayCache(
     val sheen: Brush,
     val bands: Brush,
-    val fine: Brush,
+    /** The finest grooves; none with detailed textures off. */
+    val fine: Brush?,
     val rimSheen: Brush,
 )
 
-internal fun buildGrooveOverlayCache(center: Offset, radius: Float, finePeriodPx: Float, bandWidthPx: Float): GrooveOverlayCache {
+internal fun buildGrooveOverlayCache(
+    center: Offset,
+    radius: Float,
+    finePeriodPx: Float,
+    bandWidthPx: Float,
+    detailed: Boolean = true,
+): GrooveOverlayCache {
     val sheen = Brush.sweepGradient(
         0.00f to Color.Transparent,
         0.10f to Color.Black.copy(alpha = 0.24f),
@@ -437,7 +451,7 @@ internal fun buildGrooveOverlayCache(center: Offset, radius: Float, finePeriodPx
     }
     stops += 1f to Color.Transparent
     val bands = Brush.radialGradient(*stops.toTypedArray(), center = center, radius = radius)
-    val fine = Brush.radialGradient(
+    val fine = if (!detailed) null else Brush.radialGradient(
         0f to Color.Transparent,
         0.52f to Color.Black.copy(alpha = 0.16f),
         1f to Color.Transparent,
@@ -460,7 +474,7 @@ internal fun DrawScope.drawGrooveOverlay(
     val band = Stroke(r * 0.415f)
     drawCircle(cache.sheen, r * 0.755f, c, alpha = grooveAlpha, style = band)
     drawCircle(cache.bands, r * 0.755f, c, alpha = grooveAlpha, style = band)
-    drawCircle(cache.fine, r * 0.755f, c, alpha = grooveAlpha, style = band)
+    cache.fine?.let { drawCircle(it, r * 0.755f, c, alpha = grooveAlpha, style = band) }
     val gapStroke = Stroke(gapStrokePx)
     val sheenStroke = Stroke(sheenStrokePx)
     for (i in 0..5) {

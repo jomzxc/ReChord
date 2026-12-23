@@ -27,6 +27,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.VinylAppearance
+import com.music.bitchord.ui.effects.LocalGraphicsEffects
 import com.music.bitchord.ui.player.PlayerSettings
 import com.music.bitchord.ui.player.layouts.common.BACKDROP_BASE
 import com.music.bitchord.ui.player.layouts.common.DockCoverRotation
@@ -157,17 +158,18 @@ private fun PrebakeNeighbors(
 ) {
     val previous = args.previousSong
     val next = args.nextSong
+    val detailed = LocalGraphicsEffects.current.detailedTextures
     LaunchedEffect(
-        openSettled, appearance, previous?.swipeIdentity, next?.swipeIdentity,
+        openSettled, appearance, detailed, previous?.swipeIdentity, next?.swipeIdentity,
         covers.previousColor, covers.nextColor, covers.previousUrl, covers.nextUrl,
     ) {
         if (!openSettled) return@LaunchedEffect
         delay(150L)
         withContext(Dispatchers.Default) {
             if (previous != null) {
-                prebakeVinylWax(appearance, previous.videoId, covers.previousColor, covers.previousUrl != null)
+                prebakeVinylWax(appearance, previous.videoId, covers.previousColor, covers.previousUrl != null, detailed)
             }
-            if (next != null) prebakeVinylWax(appearance, next.videoId, covers.nextColor, covers.nextUrl != null)
+            if (next != null) prebakeVinylWax(appearance, next.videoId, covers.nextColor, covers.nextUrl != null, detailed)
         }
     }
 }

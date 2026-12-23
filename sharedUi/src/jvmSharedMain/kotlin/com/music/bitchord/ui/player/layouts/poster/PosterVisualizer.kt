@@ -13,13 +13,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.dp
+import com.music.bitchord.ui.effects.rememberFramePacer
 import com.music.bitchord.ui.player.PlayerPlatform
 import kotlin.math.exp
 
@@ -89,7 +89,7 @@ internal const val POSTER_RIM_VISUALIZER_OFFSET_DP = 6.5f
 private const val VISUALIZER_BANDS = 24
 
 /** The shortest time between two steps: about 60 a second, whatever the display runs at. */
-private const val VISUALIZER_STEP_NS = 14_000_000L
+private const val VISUALIZER_MAX_FPS = 60
 
 /** The levels of the bars along the cover's rim, easing toward what is being heard. */
 internal class PosterVisualizerLevels {
@@ -133,15 +133,15 @@ internal fun rememberPosterVisualizer(active: Boolean, isPlaying: Boolean, reduc
             onDispose { PlayerPlatform.host.setVisualizerActive(false) }
         }
     }
-    LaunchedEffect(active, isPlaying, reduced) {
+    val pacer = rememberFramePacer(VISUALIZER_MAX_FPS)
+    LaunchedEffect(active, isPlaying, reduced, pacer) {
         if (!active || reduced) {
             levels.clear()
             return@LaunchedEffect
         }
         var last = 0L
         while (true) {
-            val now = withFrameNanos { it }
-            if (last != 0L && now - last < VISUALIZER_STEP_NS) continue
+            val now = pacer.awaitFrame()
             val seconds = if (last == 0L) 0.016f else ((now - last) / 1e9f).coerceIn(0.001f, 0.08f)
             last = now
             val tallest = levels.step(now, seconds, listening = isPlaying)

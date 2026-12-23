@@ -56,7 +56,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -77,6 +76,7 @@ import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.lightweightLiquidGlass
 import com.music.bitchord.ui.components.liquidGlassRim
 import com.music.bitchord.ui.components.menuAnchor
+import com.music.bitchord.ui.effects.effectShadow
 import com.music.bitchord.ui.icons.BitChordIcons
 import com.music.bitchord.ui.theme.AccentRed
 import com.music.bitchord.ui.theme.ArtworkPalette
@@ -648,7 +648,7 @@ internal fun LocalFolderSelectionBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 52.dp)
-                .shadow(10.dp, shape)
+                .effectShadow(10.dp, shape)
                 .then(
                     if (reduceDynamicBlur) {
                         Modifier

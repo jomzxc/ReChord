@@ -93,7 +93,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlurEffect
@@ -119,6 +118,7 @@ import com.music.bitchord.ui.components.LocalGlassExport
 import com.music.bitchord.ui.components.backdrop.backdrops.layerBackdrop
 import com.music.bitchord.ui.components.backdrop.backdrops.rememberLayerBackdrop
 import com.music.bitchord.ui.components.isGlassSupported
+import com.music.bitchord.ui.effects.effectShadow
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import kotlin.math.roundToInt
@@ -507,7 +507,7 @@ private fun SharedTransitionScope.InlineTab(
                 animatedVisibilityScope = animatedVisibilityScope,
                 zIndexInOverlay = 1f
             )
-            .shadow(
+            .effectShadow(
                 shape = shapes.tabBarShape,
                 elevation = elevations.inlineElevation
             )
@@ -566,7 +566,7 @@ private fun SharedTransitionScope.InlineStandaloneTab(
                 animatedVisibilityScope = animatedVisibilityScope,
                 zIndexInOverlay = 1f
             )
-            .shadow(
+            .effectShadow(
                 shape = shapes.standaloneTabShape,
                 elevation = elevations.inlineElevation
             )
@@ -614,7 +614,7 @@ private fun SharedTransitionScope.InlineAccessory(
             accessory(
                 Modifier
                     .fillMaxSize()
-                    .shadow(
+                    .effectShadow(
                         shape = shapes.accessoryShape,
                         elevation = elevations.inlineElevation
                     )
@@ -732,7 +732,7 @@ private fun SharedTransitionScope.ExpandedAccessory(
     ) {
         accessory(
             Modifier
-                .shadow(
+                .effectShadow(
                     shape = shapes.accessoryShape,
                     elevation = elevations.expandedElevation
                 )
@@ -850,7 +850,7 @@ private fun SharedTransitionScope.ExpandedTabs(
         CompositionLocalProvider(LocalGlassExport provides barGlass) {
             Box(
                 modifier = Modifier
-                    .shadow(
+                    .effectShadow(
                         shape = shapes.tabBarShape,
                         elevation = elevations.expandedElevation
                     )
@@ -1029,7 +1029,7 @@ private fun SharedTransitionScope.ExpandedStandaloneTab(
                 animatedVisibilityScope = animatedVisibilityScope,
                 zIndexInOverlay = 1f
             )
-            .shadow(
+            .effectShadow(
                 shape = shapes.standaloneTabShape,
                 elevation = elevations.expandedElevation
             )
