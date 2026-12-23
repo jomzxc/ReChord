@@ -835,6 +835,15 @@ object AppSettings {
     /** Blurs unfocused lyric lines, keeping the active line sharp. */
     val lyricsBlur = MutableStateFlow(true)
 
+    /** Shadows under covers, bars, menus and the player's records, reels and speaker. */
+    val graphicsShadows = MutableStateFlow(true)
+
+    /** Fine grooves, grain and full-size record and tape textures, rather than lighter ones. */
+    val detailedTextures = MutableStateFlow(true)
+
+    /** The most frames a second that continuous player animations draw. */
+    val motionFrameRate = MutableStateFlow(MotionFrameRate.DISPLAY)
+
     /** Positive values delay synced lyrics; negative values bring them forward. */
     val lyricsOffsetMs = MutableStateFlow(0)
 
@@ -1626,6 +1635,11 @@ object AppSettings {
         glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, false)
         progressiveBlur.value = prefs.getBoolean(KEY_PROGRESSIVE_BLUR, false)
         lyricsBlur.value = prefs.getBoolean(KEY_LYRICS_BLUR, true)
+        graphicsShadows.value = prefs.getBoolean(KEY_GRAPHICS_SHADOWS, true)
+        detailedTextures.value = prefs.getBoolean(KEY_DETAILED_TEXTURES, true)
+        motionFrameRate.value = runCatching {
+            MotionFrameRate.valueOf(prefs.getString(KEY_MOTION_FRAME_RATE, null) ?: MotionFrameRate.DISPLAY.name)
+        }.getOrDefault(MotionFrameRate.DISPLAY)
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
@@ -2486,6 +2500,50 @@ object AppSettings {
     fun setLyricsBlur(value: Boolean) {
         lyricsBlur.value = value
         prefs.edit().putBoolean(KEY_LYRICS_BLUR, value).apply()
+    }
+
+    fun setGraphicsShadows(value: Boolean) {
+        graphicsShadows.value = value
+        prefs.edit().putBoolean(KEY_GRAPHICS_SHADOWS, value).apply()
+    }
+
+    fun setDetailedTextures(value: Boolean) {
+        detailedTextures.value = value
+        prefs.edit().putBoolean(KEY_DETAILED_TEXTURES, value).apply()
+    }
+
+    fun setMotionFrameRate(value: MotionFrameRate) {
+        motionFrameRate.value = value
+        prefs.edit().putString(KEY_MOTION_FRAME_RATE, value.name).apply()
+    }
+
+    /** Sets every effect a graphics preset decides, saved together so a preset is never left half applied. */
+    fun applyGraphicsEffects(effects: GraphicsEffects) {
+        graphicsShadows.value = effects.shadows
+        reduceDynamicBlur.value = !effects.blur
+        lyricsBlur.value = effects.lyricsBlur
+        disableBlendEffects.value = !effects.colorBlending
+        animatedCanvas.value = effects.animatedCovers
+        detailedTextures.value = effects.detailedTextures
+        motionFrameRate.value = effects.motionFrameRate
+        liquidGlass.value = effects.liquidGlass
+        progressiveBlur.value = effects.progressiveBlur
+        val editor = prefs.edit()
+            .putBoolean(KEY_GRAPHICS_SHADOWS, effects.shadows)
+            .putBoolean(KEY_REDUCE_BLUR, !effects.blur)
+            .putBoolean(KEY_LYRICS_BLUR, effects.lyricsBlur)
+            .putBoolean(KEY_DISABLE_BLEND_EFFECTS, !effects.colorBlending)
+            .putBoolean(KEY_ANIMATED_CANVAS, effects.animatedCovers)
+            .putBoolean(KEY_DETAILED_TEXTURES, effects.detailedTextures)
+            .putString(KEY_MOTION_FRAME_RATE, effects.motionFrameRate.name)
+            .putBoolean(KEY_LIQUID_GLASS, effects.liquidGlass)
+            .putBoolean(KEY_PROGRESSIVE_BLUR, effects.progressiveBlur)
+        if (!effects.blur) {
+            // The two exclude each other, as in setReduceDynamicBlur.
+            highPerformanceMode.value = false
+            editor.putBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
+        }
+        editor.apply()
     }
 
     fun setLyricsOffsetMs(value: Int) {
@@ -4063,6 +4121,9 @@ object AppSettings {
     private const val KEY_AUTO_ROMANIZE_LYRICS = "auto_romanize_lyrics"
     private const val KEY_SWAP_TRANSLATED_LYRICS = "swap_translated_lyrics"
     private const val KEY_ANIMATED_CANVAS = "animated_canvas"
+    private const val KEY_GRAPHICS_SHADOWS = "graphics_shadows"
+    private const val KEY_DETAILED_TEXTURES = "detailed_textures"
+    private const val KEY_MOTION_FRAME_RATE = "motion_frame_rate"
     private const val KEY_CANVAS_OVER_CELLULAR = "canvas_over_cellular"
     private const val KEY_DISABLE_SPOTIFY_CANVAS = "disable_spotify_canvas"
     private const val KEY_SPOTIFY_CANVAS_AUTO_HIDE = "spotify_canvas_auto_hide"
