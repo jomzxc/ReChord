@@ -233,10 +233,6 @@
     <string name="theme">Design</string>
     <string name="reduce_animation">Animationen reduzieren</string>
     <string name="reduce_animation_subtitle">Friert den Farbverlauf des Hauptplayers ein, statt ihn treiben zu lassen</string>
-    <string name="reduce_dynamic_blur">Dynamische Unschärfe reduzieren</string>
-    <string name="reduce_dynamic_blur_subtitle">Ersetzt Milchglas-Effekte durch einfarbige Flächen in der ganzen App</string>
-    <string name="disable_blend_effects">Mischeffekte deaktivieren</string>
-    <string name="disable_blend_effects_subtitle">Zeigt Player-Symbole, Text und dunkle Menüs in reinem Weiß, statt sie mit dem Cover einzufärben</string>
     <string name="full_screen_cover_art">Vollbild-Cover</string>
     <string name="animated_cover_art">Animiertes Cover</string>
     <string name="synced_lyrics">Synchronisierte Songtexte</string>
@@ -2089,4 +2085,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">Trennen</string>
     <string name="jellyfin_test_failed">Verbindung fehlgeschlagen: %1$s</string>
+    <string name="graphics_quality">Grafikqualität</string>
+    <string name="graphics_quality_footer">Eine Voreinstellung legt jeden Effekt unten fest. Jeder bleibt einzeln änderbar.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Benutzerdefiniert</string>
+    <string name="graphics_low_subtitle">Am leichtesten, für langsamere Smartphones</string>
+    <string name="graphics_medium_subtitle">Die meisten Effekte, mit ruhigerer Animation</string>
+    <string name="graphics_high_subtitle">Das volle Erlebnis</string>
+    <string name="graphics_ultra_subtitle">Fügt Liquid Glass hinzu, für schnelle Smartphones</string>
+    <string name="graphics_custom_subtitle">Deine eigene Mischung aus Effekten</string>
+    <string name="graphics_effects">Effekte</string>
+    <string name="graphics_shadows">Schatten</string>
+    <string name="graphics_shadows_subtitle">Gibt Covern, Leisten und Player-Layouts Tiefe</string>
+    <string name="graphics_blur">Unschärfe</string>
+    <string name="graphics_blur_subtitle">Milchglas hinter Leisten und Menüs</string>
+    <string name="graphics_color_blending">Farbmischung</string>
+    <string name="graphics_color_blending_subtitle">Färbt Player-Symbole, Text und dunkle Menüs mit dem Cover</string>
+    <string name="graphics_detailed_textures">Detaillierte Texturen</string>
+    <string name="graphics_detailed_textures_subtitle">Feine Rillen und Körnung auf Schallplatte, Kassette und Lautsprecher</string>
+    <string name="graphics_frame_rate">Animationsbildrate</string>
+    <string name="graphics_frame_rate_subtitle">Bilder pro Sekunde für bewegte Layouts und Songtexte</string>
+    <string name="graphics_frame_rate_max">Max</string>
 </resources>

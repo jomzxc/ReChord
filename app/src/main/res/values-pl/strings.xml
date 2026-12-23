@@ -239,10 +239,6 @@
     <string name="theme">Motyw</string>
     <string name="reduce_animation">Zmniejsz animację</string>
     <string name="reduce_animation_subtitle">Zatrzymuje gradient głównego odtwarzacza zamiast dryfowania</string>
-    <string name="reduce_dynamic_blur">Zmniejsz rozmycie dynamiczne</string>
-    <string name="reduce_dynamic_blur_subtitle">Zastępuje matowe szkło jednolitymi wypełnieniami w całej aplikacji</string>
-    <string name="disable_blend_effects">Wyłącz efekty mieszania</string>
-    <string name="disable_blend_effects_subtitle">Pokazuje ikony, tekst i ciemne menu odtwarzacza w czystej bieli zamiast barwić je kolorem okładki</string>
     <string name="full_screen_cover_art">Pełnoekranowa okładka</string>
     <string name="animated_cover_art">Animowana okładka</string>
     <string name="synced_lyrics">Zsynchronizowany tekst</string>
@@ -2147,4 +2143,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">Rozłącz</string>
     <string name="jellyfin_test_failed">Nie udało się połączyć: %1$s</string>
+    <string name="graphics_quality">Jakość grafiki</string>
+    <string name="graphics_quality_footer">Ustawienie wstępne określa wszystkie poniższe efekty. Każdy nadal można zmienić.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Niestandardowe</string>
+    <string name="graphics_low_subtitle">Najlżejsze, dla wolniejszych telefonów</string>
+    <string name="graphics_medium_subtitle">Większość efektów, z lżejszą animacją</string>
+    <string name="graphics_high_subtitle">Pełny wygląd</string>
+    <string name="graphics_ultra_subtitle">Dodaje Liquid Glass, dla szybkich telefonów</string>
+    <string name="graphics_custom_subtitle">Twoja własna mieszanka efektów</string>
+    <string name="graphics_effects">Efekty</string>
+    <string name="graphics_shadows">Cienie</string>
+    <string name="graphics_shadows_subtitle">Nadaje okładkom, paskom i układom odtwarzacza głębię</string>
+    <string name="graphics_blur">Rozmycie</string>
+    <string name="graphics_blur_subtitle">Matowe szkło za paskami i menu</string>
+    <string name="graphics_color_blending">Mieszanie kolorów</string>
+    <string name="graphics_color_blending_subtitle">Barwi ikony, tekst i ciemne menu odtwarzacza kolorem okładki</string>
+    <string name="graphics_detailed_textures">Szczegółowe tekstury</string>
+    <string name="graphics_detailed_textures_subtitle">Drobne rowki i ziarno na płycie, kasecie i głośniku</string>
+    <string name="graphics_frame_rate">Liczba klatek animacji</string>
+    <string name="graphics_frame_rate_subtitle">Klatki na sekundę dla ruchomych układów i tekstów</string>
+    <string name="graphics_frame_rate_max">Maks.</string>
 </resources>

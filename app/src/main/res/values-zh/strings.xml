@@ -224,10 +224,6 @@
     <string name="theme">主题</string>
     <string name="reduce_animation">减少动画</string>
     <string name="reduce_animation_subtitle">让主播放器的渐变保持静止，而不是流动</string>
-    <string name="reduce_dynamic_blur">减少动态模糊</string>
-    <string name="reduce_dynamic_blur_subtitle">在整个应用中用纯色填充替代磨砂玻璃效果</string>
-    <string name="disable_blend_effects">关闭混合效果</string>
-    <string name="disable_blend_effects_subtitle">播放器图标、文字和深色菜单以纯白显示，不再混入封面颜色</string>
     <string name="full_screen_cover_art">全屏封面</string>
     <string name="animated_cover_art">动态封面</string>
     <string name="synced_lyrics">同步歌词</string>
@@ -2056,4 +2052,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">断开连接</string>
     <string name="jellyfin_test_failed">无法连接：%1$s</string>
+    <string name="graphics_quality">画质</string>
+    <string name="graphics_quality_footer">预设会设定下方所有效果，每项仍可单独调整。</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">自定义</string>
+    <string name="graphics_low_subtitle">最轻量，适合较慢的手机</string>
+    <string name="graphics_medium_subtitle">大部分效果，动画更轻</string>
+    <string name="graphics_high_subtitle">完整效果</string>
+    <string name="graphics_ultra_subtitle">加入 Liquid Glass，适合性能较强的手机</string>
+    <string name="graphics_custom_subtitle">您自定义的效果组合</string>
+    <string name="graphics_effects">效果</string>
+    <string name="graphics_shadows">阴影</string>
+    <string name="graphics_shadows_subtitle">为封面、导航栏和播放器布局增加层次感</string>
+    <string name="graphics_blur">模糊</string>
+    <string name="graphics_blur_subtitle">导航栏和菜单后的磨砂玻璃</string>
+    <string name="graphics_color_blending">混色</string>
+    <string name="graphics_color_blending_subtitle">用封面颜色为播放器图标、文字和深色菜单着色</string>
+    <string name="graphics_detailed_textures">精细纹理</string>
+    <string name="graphics_detailed_textures_subtitle">唱片、磁带和扬声器上的细纹与颗粒</string>
+    <string name="graphics_frame_rate">动画帧率</string>
+    <string name="graphics_frame_rate_subtitle">动态布局和歌词的每秒帧数</string>
+    <string name="graphics_frame_rate_max">最大</string>
 </resources>

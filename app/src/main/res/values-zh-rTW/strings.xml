@@ -224,10 +224,6 @@
     <string name="theme">主題</string>
     <string name="reduce_animation">減少動畫</string>
     <string name="reduce_animation_subtitle">讓主播放器的漸變保持靜止，而不是流動</string>
-    <string name="reduce_dynamic_blur">減少動態模糊</string>
-    <string name="reduce_dynamic_blur_subtitle">在整個應用中用純色填充替代磨砂玻璃效果</string>
-    <string name="disable_blend_effects">關閉混合效果</string>
-    <string name="disable_blend_effects_subtitle">播放器圖示、文字和深色選單以純白顯示，不再混入封面顏色</string>
     <string name="full_screen_cover_art">全屏封面</string>
     <string name="animated_cover_art">動態封面</string>
     <string name="synced_lyrics">同步歌詞</string>
@@ -2056,4 +2052,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">中斷連線</string>
     <string name="jellyfin_test_failed">無法連線：%1$s</string>
+    <string name="graphics_quality">畫質</string>
+    <string name="graphics_quality_footer">預設會設定下方所有效果，每項仍可個別調整。</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">自訂</string>
+    <string name="graphics_low_subtitle">最輕量，適合較慢的手機</string>
+    <string name="graphics_medium_subtitle">大部分效果，動畫較輕</string>
+    <string name="graphics_high_subtitle">完整效果</string>
+    <string name="graphics_ultra_subtitle">加入 Liquid Glass，適合快速的手機</string>
+    <string name="graphics_custom_subtitle">你自訂的效果組合</string>
+    <string name="graphics_effects">效果</string>
+    <string name="graphics_shadows">陰影</string>
+    <string name="graphics_shadows_subtitle">為封面、導覽列和播放器版面增添層次</string>
+    <string name="graphics_blur">模糊</string>
+    <string name="graphics_blur_subtitle">導覽列和選單後的磨砂玻璃</string>
+    <string name="graphics_color_blending">混色</string>
+    <string name="graphics_color_blending_subtitle">用封面顏色為播放器圖示、文字和深色選單上色</string>
+    <string name="graphics_detailed_textures">精細紋理</string>
+    <string name="graphics_detailed_textures_subtitle">唱片、卡帶和喇叭上的細紋與顆粒</string>
+    <string name="graphics_frame_rate">動畫影格率</string>
+    <string name="graphics_frame_rate_subtitle">動態版面和歌詞的每秒影格數</string>
+    <string name="graphics_frame_rate_max">最大</string>
 </resources>

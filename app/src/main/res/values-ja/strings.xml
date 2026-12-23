@@ -224,10 +224,6 @@
     <string name="theme">テーマ</string>
     <string name="reduce_animation">アニメーションを減らす</string>
     <string name="reduce_animation_subtitle">メインプレイヤーのグラデーションを動かさず固定します</string>
-    <string name="reduce_dynamic_blur">動的なぼかしを減らす</string>
-    <string name="reduce_dynamic_blur_subtitle">アプリ全体ですりガラス効果を単色の塗りつぶしに置き換えます</string>
-    <string name="disable_blend_effects">ブレンド効果をオフ</string>
-    <string name="disable_blend_effects_subtitle">プレーヤーのアイコン、テキスト、ダークメニューをアートワークの色に染めず、白で表示します</string>
     <string name="full_screen_cover_art">全画面カバーアート</string>
     <string name="animated_cover_art">アニメーションカバーアート</string>
     <string name="synced_lyrics">同期歌詞</string>
@@ -2057,4 +2053,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">切断</string>
     <string name="jellyfin_test_failed">接続できませんでした: %1$s</string>
+    <string name="graphics_quality">グラフィック品質</string>
+    <string name="graphics_quality_footer">プリセットで下のすべての効果が設定されます。個別に変更することもできます。</string>
+    <string name="graphics_ultra">ウルトラ</string>
+    <string name="graphics_custom">カスタム</string>
+    <string name="graphics_low_subtitle">最も軽量、低速な端末向け</string>
+    <string name="graphics_medium_subtitle">ほとんどの効果、アニメーションは軽め</string>
+    <string name="graphics_high_subtitle">完全な見た目</string>
+    <string name="graphics_ultra_subtitle">Liquid Glass を追加、高速な端末向け</string>
+    <string name="graphics_custom_subtitle">効果を自分好みに組み合わせ</string>
+    <string name="graphics_effects">効果</string>
+    <string name="graphics_shadows">影</string>
+    <string name="graphics_shadows_subtitle">ジャケット、バー、プレーヤーのレイアウトに奥行きを出します</string>
+    <string name="graphics_blur">ぼかし</string>
+    <string name="graphics_blur_subtitle">バーやメニューの後ろのすりガラス効果</string>
+    <string name="graphics_color_blending">カラーブレンド</string>
+    <string name="graphics_color_blending_subtitle">プレーヤーのアイコン、テキスト、ダークメニューをアートワークの色で染めます</string>
+    <string name="graphics_detailed_textures">詳細なテクスチャ</string>
+    <string name="graphics_detailed_textures_subtitle">レコード、テープ、スピーカーの細かな溝と質感</string>
+    <string name="graphics_frame_rate">アニメーションのフレームレート</string>
+    <string name="graphics_frame_rate_subtitle">動くレイアウトと歌詞の毎秒フレーム数</string>
+    <string name="graphics_frame_rate_max">最大</string>
 </resources>

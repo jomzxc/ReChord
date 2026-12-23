@@ -224,10 +224,6 @@
     <string name="theme">Tema</string>
     <string name="reduce_animation">Kurangi animasi</string>
     <string name="reduce_animation_subtitle">Membekukan gradien pemutar utama alih-alih bergerak</string>
-    <string name="reduce_dynamic_blur">Kurangi blur dinamis</string>
-    <string name="reduce_dynamic_blur_subtitle">Mengganti kaca buram dengan warna solid di seluruh aplikasi</string>
-    <string name="disable_blend_effects">Nonaktifkan efek campuran</string>
-    <string name="disable_blend_effects_subtitle">Menampilkan ikon, teks, dan menu gelap pemutar dalam warna putih polos, tanpa diwarnai sampul</string>
     <string name="full_screen_cover_art">Sampul layar penuh</string>
     <string name="animated_cover_art">Sampul animasi</string>
     <string name="synced_lyrics">Lirik tersinkron</string>
@@ -2056,4 +2052,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">Putuskan</string>
     <string name="jellyfin_test_failed">Gagal terhubung: %1$s</string>
+    <string name="graphics_quality">Kualitas grafis</string>
+    <string name="graphics_quality_footer">Preset mengatur semua efek di bawah. Setiap efek tetap bisa diubah.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Kustom</string>
+    <string name="graphics_low_subtitle">Paling ringan, untuk ponsel yang lebih lambat</string>
+    <string name="graphics_medium_subtitle">Sebagian besar efek, dengan animasi lebih ringan</string>
+    <string name="graphics_high_subtitle">Tampilan lengkap</string>
+    <string name="graphics_ultra_subtitle">Menambahkan Liquid Glass, untuk ponsel cepat</string>
+    <string name="graphics_custom_subtitle">Campuran efek buatan Anda</string>
+    <string name="graphics_effects">Efek</string>
+    <string name="graphics_shadows">Bayangan</string>
+    <string name="graphics_shadows_subtitle">Memberi kedalaman pada sampul, bilah, dan tata letak pemutar</string>
+    <string name="graphics_blur">Blur</string>
+    <string name="graphics_blur_subtitle">Kaca buram di belakang bilah dan menu</string>
+    <string name="graphics_color_blending">Pencampuran warna</string>
+    <string name="graphics_color_blending_subtitle">Mewarnai ikon, teks, dan menu gelap pemutar dengan sampul</string>
+    <string name="graphics_detailed_textures">Tekstur detail</string>
+    <string name="graphics_detailed_textures_subtitle">Alur halus dan butiran pada piringan, pita, dan speaker</string>
+    <string name="graphics_frame_rate">Frekuensi bingkai animasi</string>
+    <string name="graphics_frame_rate_subtitle">Bingkai per detik untuk tata letak bergerak dan lirik</string>
+    <string name="graphics_frame_rate_max">Maks</string>
 </resources>

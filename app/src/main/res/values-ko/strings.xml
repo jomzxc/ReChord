@@ -373,10 +373,6 @@
     <string name="theme">테마</string>
     <string name="reduce_animation">애니메이션 줄이기</string>
     <string name="reduce_animation_subtitle">메인 플레이어의 그라데이션 움직임을 멈춥니다</string>
-    <string name="reduce_dynamic_blur">동적 흐림 줄이기</string>
-    <string name="reduce_dynamic_blur_subtitle">앱 전체의 반투명 유리 효과를 단색으로 교체합니다</string>
-    <string name="disable_blend_effects">블렌드 효과 끄기</string>
-    <string name="disable_blend_effects_subtitle">플레이어 아이콘, 텍스트, 어두운 메뉴를 앨범 아트 색으로 물들이지 않고 흰색으로 표시합니다</string>
     <string name="liquid_glass">Liquid Glass</string>
     <string name="liquid_glass_subtitle">플로팅 탐색 막대에 사실적인 유리 질감을 적용합니다. Android 12 이상, GPU 사용량 증가.</string>
     <string name="liquid_glass_unavailable">Android 12 이상 필요</string>
@@ -1936,4 +1932,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">연결 해제</string>
     <string name="jellyfin_test_failed">연결할 수 없습니다: %1$s</string>
+    <string name="graphics_quality">그래픽 품질</string>
+    <string name="graphics_quality_footer">프리셋이 아래 모든 효과를 설정합니다. 각 효과는 따로 바꿀 수 있습니다.</string>
+    <string name="graphics_ultra">울트라</string>
+    <string name="graphics_custom">사용자 지정</string>
+    <string name="graphics_low_subtitle">가장 가볍고, 느린 휴대폰용</string>
+    <string name="graphics_medium_subtitle">대부분의 효과, 가벼운 애니메이션</string>
+    <string name="graphics_high_subtitle">완전한 모습</string>
+    <string name="graphics_ultra_subtitle">Liquid Glass 추가, 빠른 휴대폰용</string>
+    <string name="graphics_custom_subtitle">나만의 효과 조합</string>
+    <string name="graphics_effects">효과</string>
+    <string name="graphics_shadows">그림자</string>
+    <string name="graphics_shadows_subtitle">앨범 아트, 바, 플레이어 레이아웃에 입체감을 줍니다</string>
+    <string name="graphics_blur">흐림</string>
+    <string name="graphics_blur_subtitle">바와 메뉴 뒤의 반투명 유리</string>
+    <string name="graphics_color_blending">색상 블렌딩</string>
+    <string name="graphics_color_blending_subtitle">앨범 아트 색으로 플레이어 아이콘, 텍스트, 어두운 메뉴를 물들입니다</string>
+    <string name="graphics_detailed_textures">세부 질감</string>
+    <string name="graphics_detailed_textures_subtitle">레코드, 테이프, 스피커의 미세한 홈과 결</string>
+    <string name="graphics_frame_rate">애니메이션 프레임 레이트</string>
+    <string name="graphics_frame_rate_subtitle">움직이는 레이아웃과 가사의 초당 프레임 수</string>
+    <string name="graphics_frame_rate_max">최대</string>
 </resources>

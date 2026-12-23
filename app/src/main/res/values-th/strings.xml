@@ -245,10 +245,6 @@
     <string name="theme">ธีม</string>
     <string name="reduce_animation">ลดแอนิเมชัน</string>
     <string name="reduce_animation_subtitle">หยุดเกรเดียนต์ของเครื่องเล่นหลักแทนการเคลื่อนไหว</string>
-    <string name="reduce_dynamic_blur">ลดเบลอแบบไดนามิก</string>
-    <string name="reduce_dynamic_blur_subtitle">เปลี่ยนกระจกฝ้าเป็นพื้นทึบทั่วทั้งแอป</string>
-    <string name="disable_blend_effects">ปิดเอฟเฟกต์ผสมสี</string>
-    <string name="disable_blend_effects_subtitle">แสดงไอคอน ข้อความ และเมนูสีเข้มของเครื่องเล่นเป็นสีขาวล้วน แทนการย้อมด้วยสีจากปกอัลบั้ม</string>
     <string name="liquid_glass">Liquid Glass</string>
     <string name="liquid_glass_subtitle">กระจกหักเหแสงจริงบนแถบนำทางแบบลอย ใช้ได้เฉพาะ Android 12 ขึ้นไป และใช้ GPU มากขึ้น</string>
     <string name="liquid_glass_unavailable">ต้องใช้ Android 12 ขึ้นไป</string>
@@ -2062,4 +2058,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">ยกเลิกการเชื่อมต่อ</string>
     <string name="jellyfin_test_failed">ไม่สามารถเชื่อมต่อได้: %1$s</string>
+    <string name="graphics_quality">คุณภาพกราฟิก</string>
+    <string name="graphics_quality_footer">ค่าตั้งล่วงหน้าจะกำหนดทุกเอฟเฟกต์ด้านล่าง และยังปรับแต่ละรายการได้</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">กำหนดเอง</string>
+    <string name="graphics_low_subtitle">เบาที่สุด สำหรับโทรศัพท์ที่ช้ากว่า</string>
+    <string name="graphics_medium_subtitle">เอฟเฟกต์ส่วนใหญ่ พร้อมแอนิเมชันที่เบากว่า</string>
+    <string name="graphics_high_subtitle">ลุคเต็มรูปแบบ</string>
+    <string name="graphics_ultra_subtitle">เพิ่ม Liquid Glass สำหรับโทรศัพท์ที่เร็ว</string>
+    <string name="graphics_custom_subtitle">การผสมเอฟเฟกต์ของคุณเอง</string>
+    <string name="graphics_effects">เอฟเฟกต์</string>
+    <string name="graphics_shadows">เงา</string>
+    <string name="graphics_shadows_subtitle">ทำให้ปกอัลบั้ม แถบ และเลย์เอาต์เครื่องเล่นมีมิติ</string>
+    <string name="graphics_blur">เบลอ</string>
+    <string name="graphics_blur_subtitle">กระจกฝ้าอยู่หลังแถบและเมนู</string>
+    <string name="graphics_color_blending">การผสมสี</string>
+    <string name="graphics_color_blending_subtitle">ย้อมไอคอน ข้อความ และเมนูสีเข้มของเครื่องเล่นด้วยสีจากปกอัลบั้ม</string>
+    <string name="graphics_detailed_textures">พื้นผิวละเอียด</string>
+    <string name="graphics_detailed_textures_subtitle">ร่องและเม็ดละเอียดบนแผ่นเสียง เทป และลำโพง</string>
+    <string name="graphics_frame_rate">อัตราเฟรมแอนิเมชัน</string>
+    <string name="graphics_frame_rate_subtitle">เฟรมต่อวินาทีสำหรับเลย์เอาต์ที่เคลื่อนไหวและเนื้อเพลง</string>
+    <string name="graphics_frame_rate_max">สูงสุด</string>
 </resources>

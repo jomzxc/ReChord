@@ -411,10 +411,6 @@
     <string name="keep_screen_on_off">Off</string>
     <string name="keep_screen_on_now_playing">Now Playing</string>
     <string name="keep_screen_on_always">Always</string>
-    <string name="reduce_dynamic_blur">Reduce dynamic blur</string>
-    <string name="reduce_dynamic_blur_subtitle">Swaps frosted glass for solid fills across the app</string>
-    <string name="disable_blend_effects">Disable blend effects</string>
-    <string name="disable_blend_effects_subtitle">Shows player icons, text and dark menus in plain white instead of tinting them with the artwork</string>
     <string name="liquid_glass">Liquid Glass</string>
     <string name="liquid_glass_subtitle">Real refracting glass on the floating nav bar. Android 12+ only; uses more GPU.</string>
     <string name="progressive_blur">Progressive Blur</string>
@@ -1967,4 +1963,25 @@
     <string name="usb_group_output_volume">Output &amp; Volume</string>
     <string name="usb_group_driver_precision">Driver &amp; Precision</string>
     <string name="usb_group_direct_tuning">Direct USB Tuning</string>
+    <string name="graphics_quality">Graphics quality</string>
+    <string name="graphics_quality_footer">A preset sets every effect below. You can still change each one.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Custom</string>
+    <string name="graphics_low_subtitle">Lightest, for slower phones</string>
+    <string name="graphics_medium_subtitle">Most effects, with lighter animation</string>
+    <string name="graphics_high_subtitle">The full look</string>
+    <string name="graphics_ultra_subtitle">Adds Liquid Glass, for fast phones</string>
+    <string name="graphics_custom_subtitle">Your own mix of effects</string>
+    <string name="graphics_effects">Effects</string>
+    <string name="graphics_shadows">Shadows</string>
+    <string name="graphics_shadows_subtitle">Gives covers, bars and player layouts depth</string>
+    <string name="graphics_blur">Blur</string>
+    <string name="graphics_blur_subtitle">Frosted glass behind bars and menus</string>
+    <string name="graphics_color_blending">Color blending</string>
+    <string name="graphics_color_blending_subtitle">Tints player icons, text and dark menus with the artwork</string>
+    <string name="graphics_detailed_textures">Detailed textures</string>
+    <string name="graphics_detailed_textures_subtitle">Fine grooves and grain on the record, tape and speaker</string>
+    <string name="graphics_frame_rate">Animation frame rate</string>
+    <string name="graphics_frame_rate_subtitle">Frames per second for moving layouts and lyrics</string>
+    <string name="graphics_frame_rate_max">Max</string>
 </resources>

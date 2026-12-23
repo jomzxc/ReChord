@@ -678,6 +678,8 @@ fun SettingsChoicePage(
             SettingsChoiceKind.SECURE_DNS -> {
                 SecureDnsChoiceSection(onChosen = onChosen)
             }
+
+            SettingsChoiceKind.GRAPHICS_QUALITY -> GraphicsQualityPage(localOnly)
         }
         if (!fixedPage) Spacer(Modifier.height(32.dp))
     }

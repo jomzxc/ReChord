@@ -170,7 +170,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
 import com.music.bitchord.ui.components.PillSegmentedControl
-import com.music.bitchord.ui.components.isGlassSupported
 import com.music.bitchord.ui.components.languageDisplayNameRes
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.SearchField
@@ -264,7 +263,6 @@ fun SettingsScreen(
     val context = LocalContext.current
     val prefs = rememberSettingsPrefs()
     with(prefs) {
-    val liquidGlassSupported = isGlassSupported()
     val playingDolbyAtmos = playingFormat?.isDolbyAtmos == true
     val localOnly = appMode == com.music.bitchord.data.settings.AppMode.LOCAL_ONLY
     var showLocalFolderPicker by remember { mutableStateOf(false) }
@@ -657,7 +655,6 @@ fun SettingsScreen(
                 search = search,
                 searching = searching,
                 localOnly = localOnly,
-                liquidGlassSupported = liquidGlassSupported,
                 onOpenChoice = onOpenChoice,
                 onEditSignatureApi = onEditSignatureApi,
                 onSpotifyCanvasAuth = onSpotifyCanvasAuth,
@@ -673,6 +670,7 @@ fun SettingsScreen(
                 supportedRefreshRates = supportedRefreshRates,
                 selectedPerformanceRefreshRate = selectedPerformanceRefreshRate,
                 onRequestPerformanceWarning = { showPerformanceWarning = true },
+                onOpenChoice = onOpenChoice,
             )
         }
 

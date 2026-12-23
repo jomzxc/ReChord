@@ -233,10 +233,6 @@
     <string name="theme">थीम</string>
     <string name="reduce_animation">एनिमेशन कम करें</string>
     <string name="reduce_animation_subtitle">मुख्य प्लेयर के ग्रेडिएंट को बहने के बजाय स्थिर रखता है</string>
-    <string name="reduce_dynamic_blur">डायनामिक ब्लर कम करें</string>
-    <string name="reduce_dynamic_blur_subtitle">पूरे ऐप में फ्रॉस्टेड ग्लास की जगह ठोस रंग लगाता है</string>
-    <string name="disable_blend_effects">ब्लेंड इफ़ेक्ट बंद करें</string>
-    <string name="disable_blend_effects_subtitle">प्लेयर आइकन, टेक्स्ट और डार्क मेनू को आर्टवर्क के रंग में रंगने के बजाय सादे सफ़ेद में दिखाता है</string>
     <string name="full_screen_cover_art">फ़ुल-स्क्रीन कवर आर्ट</string>
     <string name="animated_cover_art">एनिमेटेड कवर आर्ट</string>
     <string name="synced_lyrics">सिंक किए गए लिरिक्स</string>
@@ -2089,4 +2085,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">डिस्कनेक्ट करें</string>
     <string name="jellyfin_test_failed">कनेक्ट नहीं हो सका: %1$s</string>
+    <string name="graphics_quality">ग्राफ़िक्स गुणवत्ता</string>
+    <string name="graphics_quality_footer">एक प्रीसेट नीचे के सभी इफ़ेक्ट तय करता है। हर एक को अब भी बदला जा सकता है।</string>
+    <string name="graphics_ultra">अल्ट्रा</string>
+    <string name="graphics_custom">कस्टम</string>
+    <string name="graphics_low_subtitle">सबसे हल्का, धीमे फ़ोन के लिए</string>
+    <string name="graphics_medium_subtitle">ज़्यादातर इफ़ेक्ट, हल्के एनिमेशन के साथ</string>
+    <string name="graphics_high_subtitle">पूरा लुक</string>
+    <string name="graphics_ultra_subtitle">Liquid Glass जोड़ता है, तेज़ फ़ोन के लिए</string>
+    <string name="graphics_custom_subtitle">इफ़ेक्ट्स का आपका अपना मिश्रण</string>
+    <string name="graphics_effects">इफ़ेक्ट</string>
+    <string name="graphics_shadows">छाया</string>
+    <string name="graphics_shadows_subtitle">कवर, बार और प्लेयर लेआउट को गहराई देता है</string>
+    <string name="graphics_blur">ब्लर</string>
+    <string name="graphics_blur_subtitle">बार और मेनू के पीछे फ़्रॉस्टेड ग्लास</string>
+    <string name="graphics_color_blending">रंग ब्लेंडिंग</string>
+    <string name="graphics_color_blending_subtitle">प्लेयर आइकन, टेक्स्ट और गहरे मेनू को आर्टवर्क के रंग से रंगता है</string>
+    <string name="graphics_detailed_textures">विस्तृत टेक्सचर</string>
+    <string name="graphics_detailed_textures_subtitle">रिकॉर्ड, टेप और स्पीकर पर बारीक खांचे और दाने</string>
+    <string name="graphics_frame_rate">एनिमेशन फ़्रेम रेट</string>
+    <string name="graphics_frame_rate_subtitle">चलते लेआउट और बोल के लिए प्रति सेकंड फ़्रेम</string>
+    <string name="graphics_frame_rate_max">अधिकतम</string>
 </resources>

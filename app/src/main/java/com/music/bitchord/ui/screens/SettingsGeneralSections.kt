@@ -175,7 +175,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
 import com.music.bitchord.ui.components.PillSegmentedControl
-import com.music.bitchord.ui.components.isGlassSupported
 import com.music.bitchord.ui.components.languageDisplayNameRes
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.SearchField
@@ -225,7 +224,6 @@ internal fun SettingsAppearanceSection(
     search: SettingsSearch,
     searching: Boolean,
     localOnly: Boolean,
-    liquidGlassSupported: Boolean,
     onOpenChoice: (SettingsChoiceKind) -> Unit,
     onEditSignatureApi: () -> Unit,
     onSpotifyCanvasAuth: () -> Unit,
@@ -272,83 +270,6 @@ internal fun SettingsAppearanceSection(
                         },
                         onClick = { AppSettings.setReduceAnimation(!reduceAnimation) },
                     )
-                }
-                val reduceDynamicBlurTitle = stringResource(R.string.reduce_dynamic_blur)
-                row(reduceDynamicBlurTitle, "blur", "performance") {
-                    SettingsRow(
-                        icon = SfIcons.BlurOff,
-                        title = reduceDynamicBlurTitle,
-                        subtitle = stringResource(R.string.reduce_dynamic_blur_subtitle),
-                        trailing = {
-                            IosSwitch(
-                                checked = reduceDynamicBlur,
-                                onCheckedChange = AppSettings::setReduceDynamicBlur,
-                            )
-                        },
-                        onClick = { AppSettings.setReduceDynamicBlur(!reduceDynamicBlur) },
-                    )
-                }
-                val disableBlendEffectsTitle = stringResource(R.string.disable_blend_effects)
-                row(disableBlendEffectsTitle, "blend", "blending", "colour", "color", "tint", "player", "menu") {
-                    SettingsRow(
-                        icon = SfIcons.Gradient,
-                        title = disableBlendEffectsTitle,
-                        subtitle = stringResource(R.string.disable_blend_effects_subtitle),
-                        trailing = {
-                            IosSwitch(
-                                checked = disableBlendEffects,
-                                onCheckedChange = AppSettings::setDisableBlendEffects,
-                            )
-                        },
-                        onClick = { AppSettings.setDisableBlendEffects(!disableBlendEffects) },
-                    )
-                }
-                val liquidGlassTitle = stringResource(R.string.liquid_glass)
-                row(liquidGlassTitle, "glass", "blur") {
-                    SettingsRow(
-                        icon = SfIcons.AutoAwesome,
-                        title = liquidGlassTitle,
-                        subtitle = stringResource(
-                            if (liquidGlassSupported) {
-                                R.string.liquid_glass_subtitle
-                            } else {
-                                R.string.liquid_glass_unavailable
-                            },
-                        ),
-                        enabled = liquidGlassSupported,
-                        trailing = {
-                            IosSwitch(
-                                checked = liquidGlass,
-                                onCheckedChange = AppSettings::setLiquidGlass,
-                                enabled = liquidGlassSupported,
-                            )
-                        },
-                        onClick = { AppSettings.setLiquidGlass(!liquidGlass) },
-                    )
-                }
-                // One line each, like Direct Source Stream under Sources, and only
-                // while Liquid Glass is on: they qualify the glass rather than standing
-                // on their own. Progressive Blur has its own switch because it costs
-                // frames of its own. Reduce dynamic blur turns it off.
-                if (liquidGlass && liquidGlassSupported) {
-                    val glassPerformanceTitle = stringResource(R.string.glass_performance)
-                    row(glassPerformanceTitle, "glass", "performance", "refraction", "frosted", "lag", divided = false) {
-                        SettingsSubRow(
-                            icon = SfIcons.Performance,
-                            title = glassPerformanceTitle,
-                            checked = glassPerformance,
-                            onCheckedChange = AppSettings::setGlassPerformance,
-                        )
-                    }
-                    val progressiveBlurTitle = stringResource(R.string.progressive_blur)
-                    row(progressiveBlurTitle, "blur", "status bar", "top", divided = false) {
-                        SettingsSubRow(
-                            icon = SfIcons.BlurOn,
-                            title = progressiveBlurTitle,
-                            checked = progressiveBlur,
-                            onCheckedChange = AppSettings::setProgressiveBlur,
-                        )
-                    }
                 }
                 // Listed at every width: the page itself keeps the framed sleeve
                 // wherever a square the window's width wouldn't fit — see
@@ -882,9 +803,17 @@ internal fun SettingsPerformanceSection(
     supportedRefreshRates: List<Int>,
     selectedPerformanceRefreshRate: Int,
     onRequestPerformanceWarning: () -> Unit,
+    onOpenChoice: (SettingsChoiceKind) -> Unit,
 ) {
     with(prefs) {
         SearchableSettingsGroup(search, header = stringResource(R.string.performance)) {
+            row(
+                stringResource(R.string.graphics_quality),
+                "graphics", "quality", "preset", "effects", "low", "ultra", "fps", "lag", "slow", "smooth",
+            ) {
+                GraphicsQualityRow(onOpen = { onOpenChoice(SettingsChoiceKind.GRAPHICS_QUALITY) })
+            }
+            GraphicsSearchRows(onOpenChoice)
             val highPerformanceModeTitle = stringResource(R.string.high_performance_mode)
             row(highPerformanceModeTitle, "frame rate", "refresh rate", "hz", "battery", "smooth") {
                 SettingsRow(

@@ -255,10 +255,6 @@
     <string name="theme">Tema</string>
     <string name="reduce_animation">Animasyonu azalt</string>
     <string name="reduce_animation_subtitle">Ana oynatıcının gradyanını kaymak yerine dondurur</string>
-    <string name="reduce_dynamic_blur">Dinamik bulanıklığı azalt</string>
-    <string name="reduce_dynamic_blur_subtitle">Uygulama genelinde buzlu camı düz dolgularla değiştirir</string>
-    <string name="disable_blend_effects">Karışım efektlerini kapat</string>
-    <string name="disable_blend_effects_subtitle">Oynatıcı simgelerini, metni ve koyu menüleri kapak rengiyle boyamak yerine düz beyaz gösterir</string>
     <string name="liquid_glass">Liquid Glass</string>
     <string name="liquid_glass_subtitle">Yüzen gezinme çubuğunda gerçek kırılan cam. Yalnızca Android 12+; daha fazla GPU kullanır.</string>
     <string name="liquid_glass_unavailable">Android 12 veya daha yenisini gerektirir</string>
@@ -2046,4 +2042,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">Bağlantıyı kes</string>
     <string name="jellyfin_test_failed">Bağlanılamadı: %1$s</string>
+    <string name="graphics_quality">Grafik kalitesi</string>
+    <string name="graphics_quality_footer">Bir ön ayar aşağıdaki tüm efektleri belirler. Her biri ayrıca değiştirilebilir.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Özel</string>
+    <string name="graphics_low_subtitle">En hafif, daha yavaş telefonlar için</string>
+    <string name="graphics_medium_subtitle">Çoğu efekt, daha hafif animasyonla</string>
+    <string name="graphics_high_subtitle">Tam görünüm</string>
+    <string name="graphics_ultra_subtitle">Liquid Glass ekler, hızlı telefonlar için</string>
+    <string name="graphics_custom_subtitle">Kendi efekt karışımınız</string>
+    <string name="graphics_effects">Efektler</string>
+    <string name="graphics_shadows">Gölgeler</string>
+    <string name="graphics_shadows_subtitle">Kapaklara, çubuklara ve oynatıcı düzenlerine derinlik katar</string>
+    <string name="graphics_blur">Bulanıklık</string>
+    <string name="graphics_blur_subtitle">Çubuklar ve menüler arkasında buzlu cam</string>
+    <string name="graphics_color_blending">Renk karıştırma</string>
+    <string name="graphics_color_blending_subtitle">Oynatıcı simgelerini, metni ve koyu menüleri kapak rengiyle boyar</string>
+    <string name="graphics_detailed_textures">Ayrıntılı dokular</string>
+    <string name="graphics_detailed_textures_subtitle">Plakta, kasette ve hoparlörde ince oluklar ve doku</string>
+    <string name="graphics_frame_rate">Animasyon kare hızı</string>
+    <string name="graphics_frame_rate_subtitle">Hareketli düzenler ve sözler için saniyedeki kare sayısı</string>
+    <string name="graphics_frame_rate_max">Maks</string>
 </resources>

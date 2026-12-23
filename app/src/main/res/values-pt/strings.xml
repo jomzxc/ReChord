@@ -235,10 +235,6 @@
     <string name="theme">Tema</string>
     <string name="reduce_animation">Reduzir animação</string>
     <string name="reduce_animation_subtitle">Congela o gradiente do player principal em vez de mover</string>
-    <string name="reduce_dynamic_blur">Reduzir desfoque dinâmico</string>
-    <string name="reduce_dynamic_blur_subtitle">Troca o vidro fosco por preenchimentos sólidos em todo o app</string>
-    <string name="disable_blend_effects">Desativar efeitos de mesclagem</string>
-    <string name="disable_blend_effects_subtitle">Mostra ícones, texto e menus escuros do player em branco, sem tingi-los com a capa</string>
     <string name="full_screen_cover_art">Capa em tela cheia</string>
     <string name="animated_cover_art">Capa animada</string>
     <string name="synced_lyrics">Letras sincronizadas</string>
@@ -2094,4 +2090,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">Desconectar</string>
     <string name="jellyfin_test_failed">Não foi possível conectar: %1$s</string>
+    <string name="graphics_quality">Qualidade gráfica</string>
+    <string name="graphics_quality_footer">Uma predefinição ajusta todos os efeitos abaixo. Cada um continua ajustável.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Personalizada</string>
+    <string name="graphics_low_subtitle">O mais leve, para celulares mais lentos</string>
+    <string name="graphics_medium_subtitle">A maioria dos efeitos, com animação mais leve</string>
+    <string name="graphics_high_subtitle">O visual completo</string>
+    <string name="graphics_ultra_subtitle">Adiciona Liquid Glass, para celulares rápidos</string>
+    <string name="graphics_custom_subtitle">Sua própria mistura de efeitos</string>
+    <string name="graphics_effects">Efeitos</string>
+    <string name="graphics_shadows">Sombras</string>
+    <string name="graphics_shadows_subtitle">Dá profundidade a capas, barras e layouts do player</string>
+    <string name="graphics_blur">Desfoque</string>
+    <string name="graphics_blur_subtitle">Vidro fosco atrás de barras e menus</string>
+    <string name="graphics_color_blending">Mesclagem de cores</string>
+    <string name="graphics_color_blending_subtitle">Tinge ícones, texto e menus escuros do player com a capa</string>
+    <string name="graphics_detailed_textures">Texturas detalhadas</string>
+    <string name="graphics_detailed_textures_subtitle">Sulcos finos e granulação no disco, na fita e no alto-falante</string>
+    <string name="graphics_frame_rate">Taxa de quadros da animação</string>
+    <string name="graphics_frame_rate_subtitle">Quadros por segundo para layouts animados e letras</string>
+    <string name="graphics_frame_rate_max">Máx.</string>
 </resources>

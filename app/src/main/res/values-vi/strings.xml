@@ -255,10 +255,6 @@
     <string name="theme">Giao diện</string>
     <string name="reduce_animation">Giảm hiệu ứng chuyển động</string>
     <string name="reduce_animation_subtitle">Cố định dải màu của trình phát thay vì chuyển động</string>
-    <string name="reduce_dynamic_blur">Giảm độ mờ động</string>
-    <string name="reduce_dynamic_blur_subtitle">Dùng màu nền đặc thay cho hiệu ứng kính mờ trong toàn bộ ứng dụng</string>
-    <string name="disable_blend_effects">Tắt hiệu ứng hòa màu</string>
-    <string name="disable_blend_effects_subtitle">Hiển thị biểu tượng, chữ và menu tối của trình phát bằng màu trắng thay vì nhuộm theo ảnh bìa</string>
     <string name="liquid_glass">Kính lỏng (Liquid Glass)</string>
     <string name="liquid_glass_subtitle">Hiệu ứng kính khúc xạ trên thanh điều hướng nổi. Chỉ dành cho Android 12+; sử dụng nhiều GPU hơn.</string>
     <string name="liquid_glass_unavailable">Yêu cầu Android 12 trở lên</string>
@@ -1996,4 +1992,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">Ngắt kết nối</string>
     <string name="jellyfin_test_failed">Không thể kết nối: %1$s</string>
+    <string name="graphics_quality">Chất lượng đồ họa</string>
+    <string name="graphics_quality_footer">Một cài đặt sẵn sẽ đặt mọi hiệu ứng bên dưới. Bạn vẫn có thể đổi từng hiệu ứng.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Tùy chỉnh</string>
+    <string name="graphics_low_subtitle">Nhẹ nhất, cho điện thoại chậm hơn</string>
+    <string name="graphics_medium_subtitle">Đa số hiệu ứng, hoạt ảnh nhẹ hơn</string>
+    <string name="graphics_high_subtitle">Giao diện đầy đủ</string>
+    <string name="graphics_ultra_subtitle">Thêm Liquid Glass, cho điện thoại nhanh</string>
+    <string name="graphics_custom_subtitle">Tổ hợp hiệu ứng theo ý bạn</string>
+    <string name="graphics_effects">Hiệu ứng</string>
+    <string name="graphics_shadows">Bóng đổ</string>
+    <string name="graphics_shadows_subtitle">Tạo chiều sâu cho ảnh bìa, thanh và bố cục trình phát</string>
+    <string name="graphics_blur">Mờ</string>
+    <string name="graphics_blur_subtitle">Kính mờ phía sau thanh và menu</string>
+    <string name="graphics_color_blending">Pha màu</string>
+    <string name="graphics_color_blending_subtitle">Nhuộm biểu tượng, chữ và menu tối của trình phát theo ảnh bìa</string>
+    <string name="graphics_detailed_textures">Kết cấu chi tiết</string>
+    <string name="graphics_detailed_textures_subtitle">Rãnh mịn và hạt trên đĩa, băng và loa</string>
+    <string name="graphics_frame_rate">Tốc độ khung hình hoạt ảnh</string>
+    <string name="graphics_frame_rate_subtitle">Số khung hình mỗi giây cho bố cục chuyển động và lời bài hát</string>
+    <string name="graphics_frame_rate_max">Tối đa</string>
 </resources>

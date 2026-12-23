@@ -234,10 +234,6 @@
     <string name="theme">Thème</string>
     <string name="reduce_animation">Réduire les animations</string>
     <string name="reduce_animation_subtitle">Fige le dégradé du lecteur principal au lieu de le faire dériver</string>
-    <string name="reduce_dynamic_blur">Réduire le flou dynamique</string>
-    <string name="reduce_dynamic_blur_subtitle">Remplace le verre dépoli par des couleurs unies dans toute l\'application</string>
-    <string name="disable_blend_effects">Désactiver les effets de fusion</string>
-    <string name="disable_blend_effects_subtitle">Affiche les icônes, le texte et les menus sombres du lecteur en blanc pur, sans les teinter avec la pochette</string>
     <string name="full_screen_cover_art">Pochette plein écran</string>
     <string name="animated_cover_art">Pochette animée</string>
     <string name="synced_lyrics">Paroles synchronisées</string>
@@ -2090,4 +2086,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">Déconnecter</string>
     <string name="jellyfin_test_failed">Connexion impossible : %1$s</string>
+    <string name="graphics_quality">Qualité graphique</string>
+    <string name="graphics_quality_footer">Un préréglage définit tous les effets ci-dessous, chacun reste modifiable.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Personnalisée</string>
+    <string name="graphics_low_subtitle">Le plus léger, pour les téléphones plus lents</string>
+    <string name="graphics_medium_subtitle">La plupart des effets, avec une animation plus légère</string>
+    <string name="graphics_high_subtitle">Le rendu complet</string>
+    <string name="graphics_ultra_subtitle">Ajoute Liquid Glass, pour les téléphones rapides</string>
+    <string name="graphics_custom_subtitle">Un mélange d\'effets sur mesure</string>
+    <string name="graphics_effects">Effets</string>
+    <string name="graphics_shadows">Ombres</string>
+    <string name="graphics_shadows_subtitle">Donne du relief aux pochettes, aux barres et aux mises en page du lecteur</string>
+    <string name="graphics_blur">Flou</string>
+    <string name="graphics_blur_subtitle">Verre dépoli derrière les barres et les menus</string>
+    <string name="graphics_color_blending">Mélange des couleurs</string>
+    <string name="graphics_color_blending_subtitle">Teinte les icônes, le texte et les menus sombres du lecteur avec la pochette</string>
+    <string name="graphics_detailed_textures">Textures détaillées</string>
+    <string name="graphics_detailed_textures_subtitle">Fins sillons et grain sur le disque, la cassette et le haut-parleur</string>
+    <string name="graphics_frame_rate">Fréquence d\'animation</string>
+    <string name="graphics_frame_rate_subtitle">Images par seconde pour les mises en page animées et les paroles</string>
+    <string name="graphics_frame_rate_max">Max</string>
 </resources>

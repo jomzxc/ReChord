@@ -232,11 +232,6 @@ internal class SettingsPrefs(
     val nerdStats: Boolean,
     val bestPart: Boolean,
     val reduceAnimation: Boolean,
-    val reduceDynamicBlur: Boolean,
-    val disableBlendEffects: Boolean,
-    val liquidGlass: Boolean,
-    val glassPerformance: Boolean,
-    val progressiveBlur: Boolean,
     val lyricsBlur: Boolean,
     val signatureApiEnabled: Boolean,
     val signatureApiUrl: String,
@@ -338,11 +333,6 @@ internal fun rememberSettingsPrefs(): SettingsPrefs {
     val nerdStats by AppSettings.showNerdStats.collectAsStateWithLifecycle()
     val bestPart by AppSettings.showBestPart.collectAsStateWithLifecycle()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
-    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
-    val disableBlendEffects by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
-    val liquidGlass by AppSettings.liquidGlass.collectAsStateWithLifecycle()
-    val glassPerformance by AppSettings.glassPerformance.collectAsStateWithLifecycle()
-    val progressiveBlur by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
     val lyricsBlur by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
     val signatureApiEnabled by AppSettings.signatureApiEnabled.collectAsStateWithLifecycle()
     val signatureApiUrl by AppSettings.signatureApiUrl.collectAsStateWithLifecycle()
@@ -434,11 +424,6 @@ internal fun rememberSettingsPrefs(): SettingsPrefs {
         nerdStats = nerdStats,
         bestPart = bestPart,
         reduceAnimation = reduceAnimation,
-        reduceDynamicBlur = reduceDynamicBlur,
-        disableBlendEffects = disableBlendEffects,
-        liquidGlass = liquidGlass,
-        glassPerformance = glassPerformance,
-        progressiveBlur = progressiveBlur,
         lyricsBlur = lyricsBlur,
         signatureApiEnabled = signatureApiEnabled,
         signatureApiUrl = signatureApiUrl,
@@ -1364,6 +1349,7 @@ enum class SettingsChoiceKind(@param:StringRes val title: Int) {
     SPEAKER_APPEARANCE(R.string.speaker_appearance),
     LYRICS_STYLE(R.string.lyrics_style),
     SECURE_DNS(R.string.secure_dns),
+    GRAPHICS_QUALITY(R.string.graphics_quality),
 }
 
 @Composable

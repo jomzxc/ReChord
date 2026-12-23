@@ -243,10 +243,6 @@
     <string name="theme">Tema</string>
     <string name="reduce_animation">Reducir animaciones</string>
     <string name="reduce_animation_subtitle">Detiene el degradado del reproductor principal</string>
-    <string name="reduce_dynamic_blur">Reducir desenfoque dinámico</string>
-    <string name="reduce_dynamic_blur_subtitle">Cambia el cristal esmerilado por fondos sólidos</string>
-    <string name="disable_blend_effects">Desactivar efectos de fusión</string>
-    <string name="disable_blend_effects_subtitle">Muestra los iconos, el texto y los menús oscuros del reproductor en blanco, sin teñirlos con la portada</string>
     <string name="liquid_glass">Liquid Glass</string>
     <string name="liquid_glass_subtitle">Cristal refractante real en la barra de navegación flotante. Solo Android 12+; usa más GPU.</string>
     <string name="liquid_glass_unavailable">Requiere Android 12 o posterior</string>
@@ -2061,4 +2057,25 @@
     <string name="jellyfin_server_url_hint">https://jellyfin.example.com</string>
     <string name="jellyfin_disconnect">Desconectar</string>
     <string name="jellyfin_test_failed">No se pudo conectar: %1$s</string>
+    <string name="graphics_quality">Calidad gráfica</string>
+    <string name="graphics_quality_footer">Un preajuste define todos los efectos de abajo. Cada uno sigue siendo editable.</string>
+    <string name="graphics_ultra">Ultra</string>
+    <string name="graphics_custom">Personalizada</string>
+    <string name="graphics_low_subtitle">Lo más ligero, para móviles más lentos</string>
+    <string name="graphics_medium_subtitle">La mayoría de efectos, con animación más ligera</string>
+    <string name="graphics_high_subtitle">El aspecto completo</string>
+    <string name="graphics_ultra_subtitle">Añade Liquid Glass, para móviles rápidos</string>
+    <string name="graphics_custom_subtitle">Tu propia mezcla de efectos</string>
+    <string name="graphics_effects">Efectos</string>
+    <string name="graphics_shadows">Sombras</string>
+    <string name="graphics_shadows_subtitle">Da profundidad a portadas, barras y diseños del reproductor</string>
+    <string name="graphics_blur">Desenfoque</string>
+    <string name="graphics_blur_subtitle">Cristal esmerilado detrás de barras y menús</string>
+    <string name="graphics_color_blending">Mezcla de color</string>
+    <string name="graphics_color_blending_subtitle">Tiñe los iconos, el texto y los menús oscuros del reproductor con la portada</string>
+    <string name="graphics_detailed_textures">Texturas detalladas</string>
+    <string name="graphics_detailed_textures_subtitle">Surcos finos y grano en el disco, la cinta y el altavoz</string>
+    <string name="graphics_frame_rate">Fotogramas de animación</string>
+    <string name="graphics_frame_rate_subtitle">Fotogramas por segundo para diseños animados y letras</string>
+    <string name="graphics_frame_rate_max">Máx</string>
 </resources>
