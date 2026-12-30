@@ -138,7 +138,8 @@ object OfflinePlaylists {
     internal fun distinctPlaylistSongs(songs: List<Song>): List<Song> =
         songs.filter { it.localUri != null }.distinctBy { it.playlistKey() }.map { it.stored() }
 
-    private fun Song.playlistKey(): String =
+    /** What makes two rows the same file: tracks split from one image share its address. */
+    internal fun Song.playlistKey(): String =
         if (clipStartMs != null || clipEndMs != null) {
             "${localUri.orEmpty()}#${clipStartMs ?: 0L}:${clipEndMs ?: -1L}"
         } else {

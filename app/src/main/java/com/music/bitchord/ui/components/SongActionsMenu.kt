@@ -203,7 +203,7 @@ fun SongActionsMenu(
     onVideoMode: (() -> Unit)? = null,
     /** Queue rows already belong to the queue, so hide its insertion actions. */
     fromQueue: Boolean = false,
-    /** Enters multi-select mode in the queue with this row checked. */
+    /** Enters multi-select mode with this row checked, in the queue or on the page. */
     onSelectSongs: (() -> Unit)? = null,
 ) {
     var showingSongInfo by remember(song.videoId) { mutableStateOf(false) }
@@ -331,7 +331,8 @@ fun SongActionsMenu(
         // playlist's answer there, not YouTube's, and neither needs an account.
         // Remove stands without an account too: a playlist imported onto
         // this device is the user's to edit while signed out.
-        if (canRate || onRemoveFromPlaylist != null) {
+        val selectSongs = onSelectSongs.takeIf { !fromQueue }
+        if (canRate || onRemoveFromPlaylist != null || selectSongs != null) {
             if (startsGroup()) IosMenuSeparator()
             if (canRate) {
                 ActionRow(
@@ -339,6 +340,14 @@ fun SongActionsMenu(
                     label = stringResource(R.string.add_to_playlist),
                     accent = palette.accent,
                     onClick = onAddToPlaylist,
+                )
+            }
+            selectSongs?.let {
+                ActionRow(
+                    icon = SfIcons.Downloaded,
+                    label = stringResource(R.string.select_songs),
+                    accent = palette.accent,
+                    onClick = it,
                 )
             }
             onRemoveFromPlaylist?.let {

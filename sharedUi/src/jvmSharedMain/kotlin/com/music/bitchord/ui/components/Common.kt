@@ -33,7 +33,6 @@ import androidx.compose.ui.geometry.Size
 import kotlinx.coroutines.delay
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DownloadDone
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -333,6 +332,14 @@ fun SongRow(
     /** True while a Downloads row belongs to the current multi-selection. */
     selected: Boolean = false,
     /**
+     * True while a device folder's own multi-selection is under way: the row
+     * shows a tick in place of its ⋮. The app-wide one needs no telling — see
+     * [LocalSongSelection].
+     */
+    selecting: Boolean = false,
+    /** False where the list tints a selected row itself, out past the row's own edge. */
+    tintSelected: Boolean = true,
+    /**
      * Leads the artist line with the tier the row's source offered — Lossless,
      * Hi-Res Lossless, Dolby Atmos, High quality — for lists where rows from
      * different catalogues sit side by side: the Addons search.
@@ -346,16 +353,19 @@ fun SongRow(
     showDuration: Boolean = true,
     showHiRes: Boolean = true,
 ) {
+    val pick = songPick(song)
+    val picking = selecting || pick != null
+    val swipe = onSwipeToQueue.takeIf { !picking }
     SwipeToQueueBox(
-        onSwipeToQueue = onSwipeToQueue,
+        onSwipeToQueue = swipe,
         modifier = modifier,
     ) {
         SongRowContent(
             song = song,
-            onClick = onClick,
-            onLongPress = onLongPress,
-            onMore = onMore ?: onLongPress,
-            modifier = if (onSwipeToQueue != null) Modifier.background(rowBackground) else modifier,
+            onClick = pick?.toggle ?: onClick,
+            onLongPress = pick?.toggle ?: onLongPress,
+            onMore = (onMore ?: onLongPress).takeIf { !picking },
+            modifier = if (swipe != null) Modifier.background(rowBackground) else modifier,
             trackNumber = trackNumber,
             titleColor = titleColor,
             subtitleColor = subtitleColor,
@@ -364,11 +374,13 @@ fun SongRow(
             isPlaying = isPlaying,
             activeTint = activeTint,
             searchPlayingStyle = searchPlayingStyle,
-            selected = selected,
+            selected = pick?.selected ?: selected,
+            selecting = picking,
+            tintSelected = tintSelected,
             showSourceQuality = showSourceQuality,
-            trailing = trailing,
-            showDuration = showDuration,
-            showHiRes = showHiRes,
+            trailing = trailing.takeIf { !picking },
+            showDuration = showDuration && !picking,
+            showHiRes = showHiRes && !picking,
         )
     }
 }
@@ -506,6 +518,8 @@ private fun SongRowContent(
     activeTint: Color = MaterialTheme.colorScheme.primary,
     searchPlayingStyle: Boolean = false,
     selected: Boolean = false,
+    selecting: Boolean = false,
+    tintSelected: Boolean = true,
     showSourceQuality: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
     showDuration: Boolean = true,
@@ -513,7 +527,7 @@ private fun SongRowContent(
 ) {
     // Plain color reads instead of per-row animateColorAsState keep fast list flings allocation-free on low-spec DAPs.
     val resolvedTitleColor = if (isCurrent && !searchPlayingStyle) activeTint else titleColor
-    val activeBackground = if ((isCurrent && !searchPlayingStyle) || selected) activeTint.copy(alpha = 0.14f) else Color.Transparent
+    val activeBackground = if ((isCurrent && !searchPlayingStyle) || (selected && tintSelected)) activeTint.copy(alpha = 0.14f) else Color.Transparent
     // A Spotify track still being matched to a YouTube Music song, or one that
     // has no match: shown, but not something a tap or a menu can act on.
     val matching = song.isMatchPending
@@ -623,15 +637,6 @@ private fun SongRowContent(
         if (downloadedTint != null) {
             DownloadedBadge(song.videoId, downloadedTint)
         }
-        if (selected) {
-            Spacer(Modifier.width(8.dp))
-            Icon(
-                Icons.Rounded.CheckCircle,
-                contentDescription = stringResource(Res.string.selected),
-                tint = activeTint,
-                modifier = Modifier.size(20.dp),
-            )
-        }
         if (isCurrent && trackNumber == null && !searchPlayingStyle) {
             Spacer(Modifier.width(8.dp))
             Icon(
@@ -649,7 +654,7 @@ private fun SongRowContent(
                 color = subtitleColor,
             )
         } else {
-            if (!selected && showHiRes && song.localUri != null && song.sourceHiRes) {
+            if (showHiRes && song.localUri != null && song.sourceHiRes) {
                 Spacer(Modifier.width(6.dp))
                 HiResBadge(tint = titleColor.copy(alpha = 0.88f))
             }
@@ -667,6 +672,10 @@ private fun SongRowContent(
         if (trailing != null && !matching && !unavailable) {
             Spacer(Modifier.width(4.dp))
             trailing()
+        }
+        if (selecting && !matching && !unavailable) {
+            Spacer(Modifier.width(8.dp))
+            SelectionTick(selected = selected, tint = titleColor, ringTint = subtitleColor)
         }
         // Same sheet the long-press opens, for anyone who doesn't think to hold.
         if (onMore != null && !matching && !unavailable) {

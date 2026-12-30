@@ -230,7 +230,10 @@ import com.music.bitchord.ui.components.RowMoreButton
 import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SHELF_CARD_WIDTH
 import com.music.bitchord.ui.components.SongRow
+import com.music.bitchord.ui.components.PublishFolderSelection
 import com.music.bitchord.ui.components.SearchPlayingBars
+import com.music.bitchord.ui.components.SelectionTick
+import com.music.bitchord.ui.components.songPick
 import com.music.bitchord.ui.components.libraryGrid
 import com.music.bitchord.ui.components.LocalAppBackdrop
 import com.music.bitchord.ui.components.LocalLiquidGlassEnabled
@@ -1331,7 +1334,7 @@ fun DetailScreen(
                 // stays strictly inside horizontal safe insets so the front camera
                 // cutout or side navigation bar never blocks interactive rows in landscape.
                 val canPinTabs = !isLocalHub && folder != null && folderState != null && folder.tabs.size > 1 &&
-                    !folder.isNotConfigured && !folderState.selecting
+                    !folder.isNotConfigured
                 val stickyTopPx = with(LocalDensity.current) { topBarContentPadding().roundToPx() }
                 val pinnedBarHeight = if (isCompactLandscape) 48.dp else 56.dp
                 val pinnedBarHeightPx = with(LocalDensity.current) { pinnedBarHeight.toPx().coerceAtLeast(1f) }
@@ -1552,6 +1555,7 @@ fun DetailScreen(
                 is UiState.Loading -> if (isLocalHub && folder != null && folderState != null) {
                     localMusicHubItems(
                         folder = folder,
+                        state = folderState,
                         allSongs = emptyList(),
                         counts = hubCounts,
                         query = query,
@@ -1577,6 +1581,7 @@ fun DetailScreen(
                 ) {
                     localMusicHubItems(
                         folder = folder,
+                        state = folderState,
                         allSongs = emptyList(),
                         counts = hubCounts,
                         query = query,
@@ -1600,6 +1605,7 @@ fun DetailScreen(
                 is UiState.Success -> if (isLocalHub && folder != null && folderState != null) {
                     localMusicHubItems(
                         folder = folder,
+                        state = folderState,
                         allSongs = rawSongs,
                         counts = hubCounts,
                         query = effectiveQuery,
@@ -1790,9 +1796,13 @@ fun DetailScreen(
                         }
                         // Artwork fallback is identical for every scroll frame;
                         // don't create another Song object on each recomposition.
-                        val displaySong = remember(song, numbered, page.thumbnailUrl) {
-                            if (numbered || song.thumbnailUrl != null || page.thumbnailUrl == null) song
-                            else song.copy(thumbnailUrl = page.thumbnailUrl)
+                        val displaySong = remember(song, numbered, page.title, page.thumbnailUrl) {
+                            when {
+                                // Named after the page, for a song picked here and downloaded elsewhere.
+                                numbered && song.albumName == null -> song.copy(albumName = page.title)
+                                numbered || song.thumbnailUrl != null || page.thumbnailUrl == null -> song
+                                else -> song.copy(thumbnailUrl = page.thumbnailUrl)
+                            }
                         }
                         SongRow(
                             song = displaySong,
@@ -1919,11 +1929,10 @@ fun DetailScreen(
                 }
 
                 // The filter field's own pin, for a local search: it takes over from the
-                // one in the list as that one reaches the top bar. Not while a selection
-                // is under way, whose bar occupies the same place.
-                val showPinnedSearch by remember(effectiveListState, stickyTopPx, pinSearch, folderState, showStickyTabs) {
+                // one in the list as that one reaches the top bar.
+                val showPinnedSearch by remember(effectiveListState, stickyTopPx, pinSearch, showStickyTabs) {
                     derivedStateOf {
-                        if (!pinSearch || folderState?.selecting == true) {
+                        if (!pinSearch) {
                             false
                         } else if (showStickyTabs) {
                             // The tabs are pinned below it, so it is always up with them.
@@ -1976,9 +1985,7 @@ fun DetailScreen(
                     if (!showPinnedSearch) focusPinned = false
                     if (showPinnedSearch) {
                         if (keyboardUp) focusPinned = true
-                    } else if (pinSearch && keyboardUp && folderState?.selecting != true) {
-                        // Not for a selection starting, which also takes the pinned copy
-                        // away while the field in the list is far off screen.
+                    } else if (pinSearch && keyboardUp) {
                         focusSearch = true
                     }
                 }
@@ -2022,7 +2029,6 @@ fun DetailScreen(
                     val pinnedHeaderExtra = when {
                         canPinTabs -> pinnedBarHeight + if (pinSearch) SEARCH_BAR_HEIGHT else 0.dp
                         showPinnedSearch -> SEARCH_BAR_HEIGHT
-                        folderState?.selecting == true -> pinnedBarHeight
                         else -> 0.dp
                     }
                     val railTopInset = topBarContentPadding() + pinnedHeaderExtra
@@ -2097,8 +2103,7 @@ fun DetailScreen(
                 // its sticky resting position. Under Liquid Glass + Progressive Blur (when not
                 // searching), TopFadeBlur provides real progressive blur so we skip the opaque shield.
                 val floatingGlassTabs = glassTabsActive && stickyTabsBackdrop != null && !showPinnedSearch
-                if (folderState?.selecting != true &&
-                    (canPinTabs || showPinnedSearch) &&
+                if ((canPinTabs || showPinnedSearch) &&
                     !(floatingGlassTabs && progressiveBlurTabs)
                 ) {
                     Box(
@@ -2177,21 +2182,14 @@ fun DetailScreen(
                     }
                 }
 
-                if (folder != null && folderState != null && folderState.selecting) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .fillMaxWidth()
-                            .background(pageColor)
-                            .windowInsetsPadding(horizontalSafeInsets)
-                            .padding(top = topBarContentPadding(), start = PAGE_GUTTER, end = PAGE_GUTTER, bottom = 6.dp),
-                    ) {
-                        LocalFolderSelectionBar(
-                            folder = folder,
-                            state = folderState,
-                            songs = songs,
-                        )
-                    }
+                // Its bar is the app's to draw, above the mini player and tabs.
+                if (folder != null && folderState != null) {
+                    PublishFolderSelection(
+                        folder = folder,
+                        state = folderState,
+                        allSongs = rawSongs,
+                        songs = if (isLocalHub) hubSearchResult.songs else queue,
+                    )
                 }
 
     }
@@ -4027,10 +4025,11 @@ private fun CompactSongRow(
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
 ) {
+    val pick = songPick(song)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
+            .longPressMenuClickable(onClick = pick?.toggle ?: onClick, onLongClick = pick?.toggle ?: onLongPress)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -4065,7 +4064,12 @@ private fun CompactSongRow(
         if (downloadedTint != null) {
             DownloadedBadge(song.videoId, downloadedTint)
         }
-        RowMoreButton(onClick = onLongPress, tint = palette.onBackgroundVariant)
+        if (pick != null) {
+            Spacer(Modifier.width(8.dp))
+            SelectionTick(pick.selected, tint = palette.onBackground, ringTint = palette.onBackgroundVariant)
+        } else {
+            RowMoreButton(onClick = onLongPress, tint = palette.onBackgroundVariant)
+        }
     }
 }
 
@@ -4087,12 +4091,13 @@ private fun SuggestedSongRow(
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
 ) {
+    val pick = songPick(song)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .longPressMenuClickable(
-                onClick = onClick,
-                onLongClick = onLongPress,
+                onClick = pick?.toggle ?: onClick,
+                onLongClick = pick?.toggle ?: onLongPress,
                 liftPadding = PaddingValues(horizontal = PAGE_GUTTER),
             )
             .padding(horizontal = PAGE_GUTTER, vertical = 4.dp),
@@ -4131,7 +4136,9 @@ private fun SuggestedSongRow(
             DownloadedBadge(song.videoId, downloadedTint)
         }
         Spacer(Modifier.width(8.dp))
-        Box(
+        if (pick != null) {
+            SelectionTick(pick.selected, tint = palette.onBackground, ringTint = palette.onBackgroundVariant)
+        } else Box(
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)

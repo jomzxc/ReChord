@@ -262,6 +262,7 @@ import com.music.bitchord.playback.playBoundedContext
 import com.music.bitchord.playback.contextEntryKey
 import com.music.bitchord.playback.toMediaItem
 import com.music.bitchord.playback.MusicOnlyPlayback
+import com.music.bitchord.data.model.toSong
 import com.music.bitchord.playback.toSong
 import com.music.bitchord.playback.toDirectYouTubeMediaItem
 import com.music.bitchord.playback.pruneArtistAutoplay
@@ -284,7 +285,6 @@ import com.music.bitchord.ui.components.ConfirmationAlert
 import com.music.bitchord.ui.components.InfoAlert
 import com.music.bitchord.ui.components.DownloadManagerPage
 import com.music.bitchord.ui.components.PlaylistPickerSheet
-import com.music.bitchord.ui.components.QueuePlaylistPicker
 import com.music.bitchord.ui.components.ReorderPlaylistPage
 import com.music.bitchord.ui.components.LongPressOrigin
 import com.music.bitchord.ui.components.MenuAnchor
@@ -325,7 +325,18 @@ import com.music.bitchord.ui.components.ChoiceAlert
 import com.music.bitchord.ui.components.ListenBrainzTokenAlert
 import com.music.bitchord.ui.components.MiniPlayer
 import com.music.bitchord.ui.components.QueueActionNotice
+import com.music.bitchord.ui.components.PlaylistRoute
+import com.music.bitchord.ui.components.ProvideSongSelection
 import com.music.bitchord.ui.components.QueueActionNoticeHost
+import com.music.bitchord.ui.components.SelectionPlaylistPicker
+import com.music.bitchord.ui.components.SongSelectionBar
+import com.music.bitchord.ui.components.SongSelectionBarArgs
+import com.music.bitchord.ui.components.SongSelectionEffects
+import com.music.bitchord.ui.components.SongSelectionHost
+import com.music.bitchord.ui.components.canBePicked
+import com.music.bitchord.ui.components.folderPlaylistAction
+import com.music.bitchord.ui.components.playlistRoute
+import com.music.bitchord.ui.components.selectableSongs
 import com.music.bitchord.ui.components.TopBarAccountButton
 import com.music.bitchord.ui.screens.SegmentedControl
 import com.music.bitchord.ui.components.SearchField
@@ -358,7 +369,6 @@ import com.music.bitchord.ui.player.NowPlayingLayoutPicker
 import com.music.bitchord.ui.player.NowPlayingScreen
 import com.music.bitchord.ui.player.rememberMiniAutoMixArtwork
 import com.music.bitchord.ui.player.QueueBulkAction
-import kotlinx.coroutines.CompletableDeferred
 import com.music.bitchord.ui.player.MixViewRequest
 import com.music.bitchord.ui.player.MusicVideoEngine
 import com.music.bitchord.ui.player.PlayerSheetMotion
@@ -830,8 +840,8 @@ private fun BitChordApp(
     var playlistTarget by remember { mutableStateOf<Song?>(null) }
     // The album whose complete track list is being added to selected playlists.
     var albumPlaylistTarget by remember { mutableStateOf<BrowseTarget?>(null) }
-    var queuePlaylistSongs by remember { mutableStateOf<List<Song>?>(null) }
-    var queuePlaylistCompletion by remember { mutableStateOf<CompletableDeferred<Boolean>?>(null) }
+    // Songs being selected on any page, and the playlist picker they and the queue's go to.
+    val songSelection = remember { SongSelectionHost() }
     // The picker opened from the Library tab, where there is no track and
     // creating the playlist is the whole errand.
     var creatingPlaylist by remember { mutableStateOf(false) }
@@ -2210,25 +2220,6 @@ private fun BitChordApp(
     }
 
     /**
-     * The track a song card stands for, or null if the card is a collection.
-     *
-     * The card's own subtitle is billed as "Song • Chelsea Wolfe"; only the
-     * credit belongs in the field the player, mini player and everything
-     * downstream read.
-     */
-    val shelfSong: (ShelfItem) -> Song? = { item ->
-        item.videoId?.let { videoId ->
-            Song(
-                videoId = videoId,
-                title = item.title,
-                artist = InnertubeParser.artistFromSubtitle(item.subtitle),
-                thumbnailUrl = item.thumbnailUrl,
-                isVideo = item.isVideo,
-            )
-        }
-    }
-
-    /**
      * Holding a card on a feed whose shelves mix tracks with collections —
      * Quick picks and Recently played are songs, Listen again is either.
      *
@@ -2239,7 +2230,7 @@ private fun BitChordApp(
      * opens a page offers the album / playlist one.
      */
     val onShelfLongPress: (ShelfItem) -> Unit = { item ->
-        val song = shelfSong(item)
+        val song = item.toSong()
         if (song != null) openSongMenu(song) else onBrowseLongPress(item)
     }
 
@@ -2404,19 +2395,10 @@ private fun BitChordApp(
     val performQueueBulkAction: suspend (List<Song>, QueueBulkAction) -> Boolean = { songs, action ->
         try {
             when (action) {
-                QueueBulkAction.PLAYLIST -> if (queuePlaylistSongs != null) false else {
-                    val completion = CompletableDeferred<Boolean>()
-                    queuePlaylistCompletion = completion
-                    queuePlaylistSongs = songs
-                    try {
-                        completion.await()
-                    } finally {
-                        if (queuePlaylistCompletion === completion) {
-                            queuePlaylistCompletion = null
-                            queuePlaylistSongs = null
-                        }
-                    }
-                }
+                QueueBulkAction.PLAYLIST -> songSelection.awaitPlaylists(
+                    songs,
+                    playlistRoute(songs, accountPlaylists = signedIn && !localOnly) ?: PlaylistRoute.ACCOUNT,
+                ) != null
                 QueueBulkAction.DOWNLOAD -> {
                     val requested = songs.filter { it.localUri == null }.distinctBy { it.videoId }
                     if (requested.isEmpty()) {
@@ -2433,6 +2415,8 @@ private fun BitChordApp(
         }
     }
 
+    // A device folder has a selection of its own, and settings nothing to select.
+    val selectionHidden = activeLocalPage?.browseId.hasOwnSelection() || isSettingsOrIntegrationRoute(route)
     // Content padding leaves room for the frosted bar above and the tab bar
     // (plus mini player) below, so nothing is ever trapped under the glass.
     //
@@ -2442,8 +2426,30 @@ private fun BitChordApp(
     // See [topBarContentPadding].
     val listPadding = PaddingValues(
         top = topBarContentPadding(),
-        bottom = if (player.song != null) 210.dp else 140.dp,
+        bottom = (if (player.song != null) 210.dp else 140.dp) +
+            songSelection.bottomSpace(selectionHidden),
     )
+    val songSelectionBar: @Composable () -> Unit = {
+        SongSelectionBar(
+            songSelection,
+            SongSelectionBarArgs(
+                hazeState = hazeState,
+                compact = landscapeChrome(windowWidth, windowHeight),
+                hidden = selectionHidden,
+                accountPlaylists = signedIn && !localOnly,
+                // Not over a filtered list, where it would take rows nobody can see.
+                pageSongs = {
+                    when {
+                        route == AppRoute.History -> (historyState as? UiState.Success)?.data
+                        detailSearching -> null
+                        else -> selectableSongs(detail)
+                    }
+                },
+                onAddToQueue = addSongsToQueue,
+                onDownload = { songs -> startDownload(songs.filter { it.localUri == null }, null) },
+            ),
+        )
+    }
 
     // What colour the page currently under the bars is. The fades either end
     // of the screen are flat colour wherever their blur has least to say, so
@@ -2958,6 +2964,7 @@ private fun BitChordApp(
         // and dialog further down registers its own handler as it opens, and
         // so outranks all of these while it is up.
         BackHandler(enabled = canGoBack, onBack = goBack)
+        SongSelectionEffects(songSelection, backClears = !canGoBack && !selectionHidden, account = account?.email)
         // Replay's stories and its share sheet are drawn over everything, and
         // unwind in the order they were opened. Only while there is a summary
         // to draw them from — otherwise back would spend a step closing
@@ -3324,8 +3331,13 @@ private fun BitChordApp(
                                         showLocalFolderPicker = true
                                     }) else null,
                                     onPlayNext = if (isDevice) ({ sel -> sel.asReversed().forEach(playNext) }) else null,
-                                    onAddToQueue = if (isDevice) ({ sel -> sel.forEach(addToQueue) }) else null,
-                                    onAddToPlaylist = if (isDevice) ({ sel -> offlinePlaylistTarget = sel }) else null,
+                                    onAddToQueue = if (isDevice) addSongsToQueue else null,
+                                    onAddToPlaylist = folderPlaylistAction(
+                                        songSelection,
+                                        device = isDevice,
+                                        offered = isDownloads || isDevice || (isCache && signedIn && !localOnly),
+                                        accountPlaylists = signedIn && !localOnly,
+                                    ),
                                     onFavoriteSelected = if (isDevice) ({ sel ->
                                         sel.forEach { s -> if (!OfflinePlaylists.isLiked(s)) OfflinePlaylists.toggleLike(s) }
                                     }) else null,
@@ -3457,7 +3469,7 @@ private fun BitChordApp(
                                     }
                                 },
                                 onSectionItemClick = { item ->
-                                    val video = shelfSong(item)?.takeIf { item.browseId == null }
+                                    val video = item.toSong()?.takeIf { item.browseId == null }
                                     if (video != null) {
                                         // An artist's Videos shelf plays, from the page it is on.
                                         playRadio(video, QueueSource(page.title, PlaybackSourceType.BROWSE, page.browseId))
@@ -3569,7 +3581,7 @@ private fun BitChordApp(
                                 signedIn = signedIn,
                                 onSignIn = { webSession = WebSessionMode.SIGN_IN },
                                 onItemClick = { item, shelfTitle ->
-                                    val song = shelfSong(item)
+                                    val song = item.toSong()
                                     // Hoisted because ShelfItem lives in :shared, and
                                     // Kotlin will not smart-cast a public nullable
                                     // property declared in another module.
@@ -3879,7 +3891,9 @@ private fun BitChordApp(
                         key = key,
                         pageKeysSeen = pageKeysSeen,
                         pageStates = pageStates,
-                        pageContent = pageContent,
+                        pageContent = {
+                            ProvideSongSelection(songSelection, page?.browseId.hasOwnSelection(), pageContent)
+                        },
                     )
                 }
 
@@ -4366,6 +4380,7 @@ private fun BitChordApp(
                 ) {
                     Isolated {
                         QueueActionNoticeHost(queueNotice)
+                        songSelectionBar()
                         // Liquid glass replaces the two stacked bars with the single
                         // component they are stacked to imitate: the now playing
                         // controls dock into the tab bar rather than riding above it,
@@ -4415,6 +4430,7 @@ private fun BitChordApp(
                     ) {
                         Isolated {
                             QueueActionNoticeHost(queueNotice)
+                            songSelectionBar()
                             if (sideBySideChrome) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -4638,6 +4654,14 @@ private fun BitChordApp(
                         val index = menuQueueIndex
                         songActions = null
                         queueSelectTarget = index to song
+                    }
+                } else if (!fromPlayer && !fromQueue && song.canBePicked) {
+                    {
+                        songActions = null
+                        val folderId = activeLocalPage?.browseId?.takeIf { it.hasOwnSelection() }
+                        val folderState = folderId?.let { localFolderStates[it] }
+                        if (folderState != null) folderState.select(song)
+                        else songSelection.songs.addAll(listOf(song))
                     }
                 } else null,
                 signedIn = signedIn,
@@ -5271,21 +5295,8 @@ private fun BitChordApp(
             }
         }
 
-        queuePlaylistSongs?.let { targets ->
-            val completion = queuePlaylistCompletion
-            val finish: (Boolean) -> Unit = { completed ->
-                completion?.complete(completed)
-                if (queuePlaylistCompletion === completion) queuePlaylistSongs = null
-            }
-            key(completion) {
-                QueuePlaylistPicker(
-                    songs = targets,
-                    viewModel = viewModel,
-                    onNotice = { message -> Toast.makeText(context, message, Toast.LENGTH_LONG).show() },
-                    onComplete = { finish(true) },
-                    onDismiss = { finish(false) },
-                )
-            }
+        SelectionPlaylistPicker(songSelection, viewModel) { message ->
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
 
         // ---- Add to playlist / new playlist ----
@@ -7343,6 +7354,11 @@ private fun String?.isDeviceFolder(): Boolean =
     this != null && startsWith("local:") &&
         !startsWith(Downloads.PLAYLIST_PREFIX) && !startsWith(LocalGroups.PREFIX) &&
         !startsWith(OfflinePlaylists.PREFIX)
+
+/** Whether this device folder's rows are selected for its own actions, rather than the app's. */
+private fun String?.hasOwnSelection(): Boolean =
+    this == "local:downloads" || this == CACHE_FOLDER_BROWSE_ID || this == "local:all" ||
+        (this != null && LocalFolderTab.fromCategoryBrowseId(this) != null)
 
 /**
  * Whether [videoId] is the track playing, and is known to be playing YouTube's

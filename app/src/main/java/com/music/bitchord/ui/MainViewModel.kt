@@ -48,6 +48,7 @@ import com.music.bitchord.data.lyrics.LyricsRepository
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.navigation.AppNavigator
+import com.music.bitchord.ui.components.summarizeAdds
 import com.music.bitchord.data.innertube.Innertube
 import com.music.bitchord.data.innertube.PlaybackTracker
 import com.music.bitchord.data.innertube.StreamResolver
@@ -1202,7 +1203,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Adds every distinct song in [songs] to each selected playlist, serially. */
+    /**
+     * Adds every distinct song in [songs] to each selected playlist, serially.
+     * [onResult] counts songs, not adds: one song into two playlists is one.
+     */
     fun addSongsToPlaylists(
         playlists: List<UserPlaylist>,
         songs: List<Song>,
@@ -1212,15 +1216,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // Answered either way: the queue's picker waits on this to close.
         if (!requireSignIn() || playlists.isEmpty()) return onResult(0, 0, songs.size)
         viewModelScope.launch {
-            var addedCount = 0
-            var alreadyThereCount = 0
-            var failedCount = 0
+            val added = HashSet<String>()
+            val failed = HashSet<String>()
             val uniqueSongs = songs.distinctBy { it.videoId }
             playlists.forEach { playlist ->
                 val knownIds = knownPlaylistSongs(playlist.browseId)
                     .mapTo(HashSet()) { it.videoId }
                 val missing = uniqueSongs.filterNot { it.videoId in knownIds }
-                alreadyThereCount += uniqueSongs.size - missing.size
                 missing.chunked(50).forEach { chunk ->
                     YtMusicRepository.addToPlaylist(playlist.playlistId, chunk.map { it.videoId }).fold(
                         onSuccess = { returned ->
@@ -1228,7 +1230,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                             chunk.forEach { song ->
                                 appendToOpenPlaylist(playlist.browseId, song, returned[song.videoId])
                             }
-                            addedCount += chunk.size
+                            chunk.mapTo(added) { it.videoId }
                         },
                         onFailure = {
                             // The request can time out after YouTube accepted some or all
@@ -1237,18 +1239,19 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                                 .getOrNull()?.associateBy { it.videoId }.orEmpty()
                             chunk.forEach { song ->
                                 val entry = confirmed[song.videoId]
-                                if (entry == null) failedCount++
+                                if (entry == null) failed += song.videoId
                                 else {
                                     libraryStale = true
                                     appendToOpenPlaylist(playlist.browseId, entry, entry.setVideoId)
-                                    addedCount++
+                                    added += song.videoId
                                 }
                             }
                         },
                     )
                 }
             }
-            onResult(addedCount, alreadyThereCount, failedCount)
+            val summary = summarizeAdds(uniqueSongs.mapTo(HashSet()) { it.videoId }, added, failed)
+            onResult(summary.added, summary.alreadyThere, summary.failed)
         }
     }
 

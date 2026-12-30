@@ -86,4 +86,24 @@ class LocalMusicPolishTest {
         assertTrue(state.selectedIds.isEmpty())
         assertFalse(state.selecting)
     }
+
+    @Test fun selectAllAddsTheRowsOnShowToWhatWasPicked() {
+        val state = LocalFolderState()
+        state.select(song("a"))
+
+        state.selectAll(listOf(song("b"), song("c")))
+
+        assertEquals(setOf("a", "b", "c"), state.selectedIds)
+    }
+
+    @Test fun onlyWhatCouldNotBeFiledStaysSelected() {
+        val state = LocalFolderState()
+        state.selectAll(listOf(song("a"), song("b")))
+
+        state.keepOnly(setOf("b", "elsewhere"))
+        assertEquals(setOf("b"), state.selectedIds)
+
+        state.keepOnly(emptySet())
+        assertFalse(state.selecting)
+    }
 }

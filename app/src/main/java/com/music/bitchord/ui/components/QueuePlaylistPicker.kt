@@ -15,7 +15,7 @@ import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.ui.MainViewModel
 
 /**
- * One picker transaction over a frozen queue selection. Submission removes the
+ * One picker transaction over a frozen selection, the queue's or a page's. Submission removes the
  * sheet, not this host: only an acknowledged result calls [onComplete]. The
  * base sheet's asynchronous hide callback must never turn submission into a
  * cancellation while account writes are still in flight.
@@ -23,15 +23,16 @@ import com.music.bitchord.ui.MainViewModel
 @Composable
 fun QueuePlaylistPicker(
     songs: List<Song>,
+    route: PlaylistRoute,
     viewModel: MainViewModel,
     onNotice: (String) -> Unit,
-    onComplete: () -> Unit,
+    onComplete: (PlaylistPick) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
     val selected = remember { songs.toList() }
-    val device = remember { selected.isNotEmpty() && selected.all(::usesDevicePlaylist) }
-    val compatible = remember { if (device) selected else selected.filterNot(::usesDevicePlaylist) }
+    val device = route == PlaylistRoute.DEVICE
+    val compatible = remember { selected.filter(route::accepts) }
     val incompatible = selected.size - compatible.size
     var submitted by remember { mutableStateOf(false) }
     var finished by remember { mutableStateOf(false) }
@@ -51,7 +52,7 @@ fun QueuePlaylistPicker(
                     R.string.queue_playlist_partial, base, incompatible, alreadyThere, failed,
                 ),
             )
-            onComplete()
+            onComplete(PlaylistPick(keepSelectedAfter(selected, route, added, failed)))
         }
     }
 
@@ -112,7 +113,7 @@ fun QueuePlaylistPicker(
                     device -> {
                         // A new playlist holds each file once; a repeated queue row is already there.
                         val created = runCatching { OfflinePlaylists.create(title, compatible) }.isSuccess
-                        val distinct = compatible.distinctBy { it.localUri }.size
+                        val distinct = with(OfflinePlaylists) { compatible.distinctBy { it.playlistKey() } }.size
                         if (created) complete(distinct, compatible.size - distinct, 0)
                         else complete(0, 0, compatible.size)
                     }
@@ -123,10 +124,6 @@ fun QueuePlaylistPicker(
     )
 }
 
-/** Match MainActivity's existing single-song dispatcher, not generic locality. */
-private fun usesDevicePlaylist(song: Song): Boolean = song.localUri != null &&
-    (song.videoId.startsWith("content://") || song.videoId.startsWith("file://"))
-
 /**
  * Adds [songs] to the device playlists picked, counting songs rather than
  * playlists: one every picked playlist already held is already there, and a
@@ -135,13 +132,13 @@ private fun usesDevicePlaylist(song: Song): Boolean = song.localUri != null &&
 private fun addToDevicePlaylists(
     picked: List<UserPlaylist>,
     songs: List<Song>,
-): Triple<Int, Int, Int> {
+): Triple<Int, Int, Int> = with(OfflinePlaylists) {
     val ids = picked.map { it.playlistId }.distinct()
-    if (ids.isEmpty()) return Triple(0, 0, songs.size)
+    if (ids.isEmpty()) return@with Triple(0, 0, songs.size)
     val held = OfflinePlaylists.playlists.value.filter { it.id in ids }
-        .map { playlist -> playlist.songs.mapNotNullTo(HashSet()) { it.localUri } }
-    val distinct = songs.distinctBy { it.localUri }
-    val alreadyThere = distinct.count { song -> held.isNotEmpty() && held.all { song.localUri in it } }
-    if (runCatching { OfflinePlaylists.add(ids, songs) }.isFailure) return Triple(0, 0, songs.size)
-    return Triple(distinct.size - alreadyThere, alreadyThere + songs.size - distinct.size, 0)
+        .map { playlist -> playlist.songs.mapTo(HashSet()) { it.playlistKey() } }
+    val distinct = songs.distinctBy { it.playlistKey() }
+    val alreadyThere = distinct.count { song -> held.isNotEmpty() && held.all { song.playlistKey() in it } }
+    if (runCatching { OfflinePlaylists.add(ids, songs) }.isFailure) return@with Triple(0, 0, songs.size)
+    Triple(distinct.size - alreadyThere, alreadyThere + songs.size - distinct.size, 0)
 }

@@ -7,7 +7,6 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,17 +29,21 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
+import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DownloadDone
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.StarBorder
+import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.GraphicEq
@@ -51,7 +54,6 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -83,7 +85,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -95,8 +96,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
 import com.music.bitchord.data.LocalArtwork
 import com.music.bitchord.ui.graphics.rememberCompactArtworkRequest
 import kotlinx.coroutines.Dispatchers
@@ -112,8 +111,6 @@ import com.music.bitchord.data.LocalGroups
 import com.music.bitchord.data.LocalStorageVolumes
 import com.music.bitchord.data.OfflinePlaylists
 import com.music.bitchord.data.model.BrowseType
-import com.music.bitchord.data.model.CARD_ART_PX
-import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.model.playingRowMatcher
@@ -132,10 +129,14 @@ import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SearchPlayingBars
 import com.music.bitchord.ui.components.SongRow
-import com.music.bitchord.ui.components.lightweightLiquidGlass
 import com.music.bitchord.ui.components.liquidGlassRim
 import com.music.bitchord.ui.components.longPressMenuClickable
+import com.music.bitchord.ui.components.SelectionAction
+import com.music.bitchord.ui.components.SelectionBar
+import com.music.bitchord.ui.components.SelectionTick
 import com.music.bitchord.ui.components.menuAnchor
+import com.music.bitchord.ui.components.songPick
+import dev.chrisbanes.haze.HazeState
 import com.music.bitchord.ui.components.rememberRemoteArtworkUrl
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.icons.BitChordIcons
@@ -207,7 +208,8 @@ class LocalFolder(
     val onManageFolders: (() -> Unit)? = null,
     val onPlayNext: ((List<Song>) -> Unit)? = null,
     val onAddToQueue: ((List<Song>) -> Unit)? = null,
-    val onAddToPlaylist: ((List<Song>) -> Unit)? = null,
+    /** Opens the playlist picker over the selection; the second argument gets the ids still to be added. */
+    val onAddToPlaylist: ((List<Song>, (Set<String>) -> Unit) -> Unit)? = null,
     val onFavoriteSelected: ((List<Song>) -> Unit)? = null,
     val onShuffleSelected: ((List<Song>) -> Unit)? = null,
     val onShareSelected: ((List<Song>) -> Unit)? = null,
@@ -388,8 +390,15 @@ class LocalFolderState {
         }
     }
 
+    /** Adds every one of [songs] — the rows on show — to what is already selected. */
     fun selectAll(songs: List<Song>) {
-        selectedIds = songs.mapTo(linkedSetOf()) { it.videoId }
+        selectedIds = selectedIds + songs.map { it.videoId }
+    }
+
+    /** Leaves only [ids] of what is selected; none left ends selecting. */
+    fun keepOnly(ids: Set<String>) {
+        selectedIds = selectedIds intersect ids
+        selectedGroups = emptySet()
     }
 
     /** Selects what was not selected and the other way round; nothing left selected ends selecting. */
@@ -823,10 +832,16 @@ internal fun LazyListScope.localFolderItems(
             items(songs.size, key = { keys[it] }, contentType = { "local-song" }) { index ->
                 val song = songs[index]
                 val isSelected = state.selecting && song.videoId in state.selectedIds
-                Column(Modifier.fillMaxWidth().then(itemTransitionModifier).padding(end = indexGutter)) {
+                Column(
+                    Modifier.fillMaxWidth().then(itemTransitionModifier)
+                        // Outside the index rail's gutter, so the tint runs edge to edge.
+                        .background(selectionFill(isSelected)).padding(end = indexGutter),
+                ) {
                     SongRow(
                         song = song,
                         selected = isSelected,
+                        selecting = state.selecting,
+                        tintSelected = false,
                         isCurrent = isCurrentRow(song),
                         isPlaying = isCurrentRow(song) && isPlaying,
                         searchPlayingStyle = true,
@@ -837,11 +852,10 @@ internal fun LazyListScope.localFolderItems(
                         // Every row here is on the device already.
                         downloadedTint = null,
                         showDuration = false,
-                        showHiRes = !state.selecting,
                         onClick = { songClick(index) },
                         onLongPress = { songHold(song) },
                         onMore = { onSongLongPress(song) },
-                        onSwipeToQueue = if (state.selecting) null else ({ onSongSwipe(song) }),
+                        onSwipeToQueue = { onSongSwipe(song) },
                         trailing = folder.onDownload?.let { download ->
                             { RowDownloadButton(song, palette) { download(listOf(song)) } }
                         },
@@ -868,7 +882,11 @@ internal fun LazyListScope.localFolderItems(
         } else {
             items(groups, key = { it.browseId }, contentType = { "local-artist" }) { group ->
                 val isSelected = state.selecting && group.browseId in state.selectedGroups
-                Column(Modifier.fillMaxWidth().then(itemTransitionModifier).padding(end = indexGutter)) {
+                Column(
+                    Modifier.fillMaxWidth().then(itemTransitionModifier)
+                        // Outside the index rail's gutter, so the tint runs edge to edge.
+                        .background(selectionFill(isSelected)).padding(end = indexGutter),
+                ) {
                     ArtistRow(
                         group = group,
                         palette = palette,
@@ -901,7 +919,11 @@ internal fun LazyListScope.localFolderItems(
         } else {
             items(groups, key = { it.browseId }, contentType = { "local-album" }) { group ->
                 val isSelected = state.selecting && group.browseId in state.selectedGroups
-                Column(Modifier.fillMaxWidth().then(itemTransitionModifier).padding(end = indexGutter)) {
+                Column(
+                    Modifier.fillMaxWidth().then(itemTransitionModifier)
+                        // Outside the index rail's gutter, so the tint runs edge to edge.
+                        .background(selectionFill(isSelected)).padding(end = indexGutter),
+                ) {
                     AlbumRow(
                         group = group,
                         palette = palette,
@@ -1540,11 +1562,14 @@ private fun SongGridCard(
     onMore: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // Only in a folder without a selection of its own — see [LocalSongSelection].
+    val pick = songPick(song)
+    val ticked = pick?.selected ?: selected
     Column(
         modifier = modifier
             .clip(CARD_SHAPE)
-            .background(selectionFill(selected))
-            .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
+            .background(selectionFill(ticked))
+            .longPressMenuClickable(onClick = pick?.toggle ?: onClick, onLongClick = pick?.toggle ?: onLongPress)
             .padding(4.dp),
     ) {
         Box(
@@ -1575,8 +1600,8 @@ private fun SongGridCard(
                 )
             }
             GridCardCornerAction(
-                selected = selected,
-                selecting = selecting,
+                selected = ticked,
+                selecting = selecting || pick != null,
                 onMore = onMore,
                 modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
             )
@@ -1628,7 +1653,6 @@ private fun ArtistRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(selectionFill(selected))
             .longPressMenuClickable(
                 onClick = onClick,
                 onLongClick = onLongPress,
@@ -1871,7 +1895,6 @@ private fun AlbumRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(selectionFill(selected))
             .longPressMenuClickable(
                 onClick = { onClick(group.copy(thumbnailUrl = art)) },
                 onLongClick = onLongPress,
@@ -1932,12 +1955,7 @@ private fun RowTrailingAction(
     onMore: () -> Unit,
 ) {
     if (selecting) {
-        Icon(
-            imageVector = Icons.Rounded.CheckCircle,
-            contentDescription = if (selected) stringResource(R.string.selected) else null,
-            tint = if (selected) MaterialTheme.colorScheme.primary else palette.onBackgroundVariant.copy(alpha = 0.28f),
-            modifier = Modifier.size(22.dp),
-        )
+        SelectionTick(selected = selected, tint = palette.onBackground, ringTint = palette.onBackgroundVariant)
     } else {
         IconButton(
             onClick = onMore,
@@ -1961,22 +1979,7 @@ private fun GridCardCornerAction(
     modifier: Modifier = Modifier,
 ) {
     if (selecting) {
-        if (selected) {
-            Box(
-                modifier = modifier
-                    .size(24.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.CheckCircle,
-                    contentDescription = stringResource(R.string.selected),
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        }
+        SelectionTick(selected = selected, onArtwork = true, modifier = modifier)
     } else {
         Box(
             modifier = modifier
@@ -2018,205 +2021,88 @@ private fun GroupLabels(title: String, subtitle: String, palette: ArtworkPalette
     }
 }
 
-/** A chevron, since the row opens a page — or a tick while it is part of the selection. */
-@Composable
-private fun TrailingGlyph(selected: Boolean, palette: ArtworkPalette) {
-    Icon(
-        imageVector = if (selected) Icons.Rounded.CheckCircle else BitChordIcons.ChevronRight,
-        contentDescription = if (selected) stringResource(R.string.selected) else null,
-        tint = if (selected) MaterialTheme.colorScheme.primary else palette.onBackgroundVariant,
-        modifier = Modifier.size(if (selected) 22.dp else 16.dp),
-    )
-}
-
 /**
- * The Downloads selection's actions, floated under the top bar while anything
- * is selected — over the list rather than in it, so it stays in reach however
- * far down the selection was made.
+ * The device folder's selection, in the app's one [SelectionBar]: what the
+ * folder offers most as buttons, the rest behind its ⋮.
  */
 @Composable
 internal fun LocalFolderSelectionBar(
     folder: LocalFolder,
     state: LocalFolderState,
-    /** Every track in the folder, for Select all and to resolve the selection against. */
+    /** Every track in the folder, which the selection is resolved against whichever tab is open. */
+    allSongs: List<Song>,
+    /** The tracks on show, for Select all. */
     songs: List<Song>,
-    modifier: Modifier = Modifier,
+    compact: Boolean,
+    hazeState: HazeState,
 ) {
-    val count = state.selectedIds.size
-    val allSelected = songs.isNotEmpty() && songs.all { it.videoId in state.selectedIds }
-    fun chosen() = songs.filter { it.videoId in state.selectedIds }.also { state.clear() }
-    val shape = RoundedCornerShape(14.dp)
-    val scheme = MaterialTheme.colorScheme
-    var overflowOpen by remember { mutableStateOf(false) }
-    // Invert needs tracks to flip, so it is not offered while albums or artists are selected.
-    val canInvert = state.selectedGroups.isEmpty() && songs.isNotEmpty()
-    val hasOverflow = canInvert ||
-        folder.onPlayNext != null ||
-        folder.onShuffleSelected != null ||
-        folder.onFavoriteSelected != null ||
-        folder.onShareSelected != null ||
-        folder.onRemoveFromLibrary != null ||
-        folder.onDeleteFromDevice != null
-
-    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(52.dp)
-            .shadow(10.dp, shape)
-            .then(
-                if (reduceDynamicBlur) {
-                    Modifier
-                        .background(scheme.surface, shape)
-                        .border(1.dp, scheme.outline, shape)
-                } else {
-                    Modifier.lightweightLiquidGlass(shape, fallbackColor = scheme.surface)
-                },
-            )
-            .padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = { state.selectAll(songs) }, enabled = !allSelected) {
-            Icon(
-                Icons.Rounded.Check,
-                contentDescription = stringResource(R.string.select_all),
-                tint = if (allSelected) scheme.onSurface.copy(alpha = 0.35f) else scheme.onSurface,
-                modifier = Modifier.size(20.dp),
-            )
+    val selectedIds = state.selectedIds
+    val chosen = remember(allSongs, selectedIds) { allSongs.filter { it.videoId in selectedIds } }
+    // Kept through the bar's way out, when there is nothing selected to count.
+    val lastCount = remember { intArrayOf(0) }
+    if (selectedIds.isNotEmpty()) lastCount[0] = selectedIds.size
+    // Everything but the playlist picker acts at once, so the selection is done with.
+    fun act(action: (List<Song>) -> Unit): () -> Unit = {
+        state.clear()
+        action(chosen)
+    }
+    val buttons = buildList {
+        folder.onAddToPlaylist?.let { add ->
+            // Only once they are in: a picker backed out of leaves them selected.
+            add(SelectionAction(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.add_to_playlist)) {
+                add(chosen, state::keepOnly)
+            })
         }
-        Text(
-            text = "$count ${stringResource(R.string.selected)}",
-            style = MaterialTheme.typography.titleSmall,
-            color = scheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        folder.onAddToPlaylist?.let { addPlaylist ->
-            SelectionAction(
-                icon = Icons.AutoMirrored.Rounded.PlaylistAdd,
-                label = stringResource(R.string.add_to_playlist),
-                color = scheme.onSurface,
-                enabled = count > 0,
-                onClick = { addPlaylist(chosen()) },
-            )
+        folder.onAddToQueue?.let {
+            add(SelectionAction(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.add_to_queue), onClick = act(it)))
         }
-        folder.onAddToQueue?.let { addQueue ->
-            SelectionAction(
-                icon = Icons.AutoMirrored.Rounded.QueueMusic,
-                label = stringResource(R.string.add_to_queue),
-                color = scheme.onSurface,
-                enabled = count > 0,
-                onClick = { addQueue(chosen()) },
-            )
+        folder.onUpload?.let {
+            add(SelectionAction(Icons.Rounded.FileUpload, stringResource(R.string.upload_to_webdav), onClick = act(it)))
         }
-        folder.onUpload?.let { upload ->
-            SelectionAction(
-                icon = Icons.Rounded.FileUpload,
-                label = stringResource(R.string.upload_to_webdav),
-                color = scheme.onSurface,
-                enabled = count > 0,
-                onClick = { upload(chosen()) },
-            )
+        folder.onDownload?.let {
+            add(SelectionAction(Icons.Rounded.Download, stringResource(R.string.download), onClick = act(it)))
         }
-        folder.onDownload?.let { download ->
-            SelectionAction(
-                icon = Icons.Rounded.Download,
-                label = stringResource(R.string.download),
-                color = scheme.onSurface,
-                enabled = count > 0,
-                onClick = { download(chosen()) },
-            )
+        folder.onRemoveFromCache?.let {
+            add(SelectionAction(Icons.Rounded.Delete, stringResource(R.string.cached_song_remove), destructive = true, onClick = act(it)))
         }
-        folder.onRemoveFromCache?.let { remove ->
-            SelectionAction(
-                icon = Icons.Rounded.Delete,
-                label = stringResource(R.string.cached_song_remove),
-                color = DESTRUCTIVE,
-                enabled = count > 0,
-                onClick = { remove(chosen()) },
-            )
-        }
-        folder.onDelete?.let { delete ->
-            SelectionAction(
-                icon = Icons.Rounded.Delete,
-                label = stringResource(R.string.delete),
-                color = DESTRUCTIVE,
-                enabled = count > 0,
-                onClick = { delete(chosen()) },
-            )
-        }
-        if (hasOverflow) {
-            Box {
-                IconButton(
-                    onClick = { overflowOpen = true },
-                    enabled = count > 0,
-                    modifier = Modifier.menuAnchor(),
-                ) {
-                    Icon(
-                        Icons.Rounded.MoreVert,
-                        contentDescription = stringResource(R.string.local_more_actions),
-                        tint = if (count > 0) scheme.onSurface else scheme.onSurface.copy(alpha = 0.35f),
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-                androidx.compose.material3.DropdownMenu(
-                    expanded = overflowOpen,
-                    onDismissRequest = { overflowOpen = false },
-                    containerColor = scheme.surface,
-                ) {
-                    if (canInvert) {
-                        androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(stringResource(R.string.local_invert_selection), color = scheme.onSurface) },
-                            onClick = { overflowOpen = false; state.invert(songs) },
-                        )
-                    }
-                    folder.onPlayNext?.let { playNext ->
-                        androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(stringResource(R.string.play_next), color = scheme.onSurface) },
-                            onClick = { overflowOpen = false; playNext(chosen()) },
-                        )
-                    }
-                    folder.onShuffleSelected?.let { shuffle ->
-                        androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(stringResource(R.string.local_shuffle_selected), color = scheme.onSurface) },
-                            onClick = { overflowOpen = false; shuffle(chosen()) },
-                        )
-                    }
-                    folder.onFavoriteSelected?.let { fav ->
-                        androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(stringResource(R.string.local_favorite_selected), color = scheme.onSurface) },
-                            onClick = { overflowOpen = false; fav(chosen()) },
-                        )
-                    }
-                    folder.onShareSelected?.let { share ->
-                        androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(stringResource(R.string.local_share_files), color = scheme.onSurface) },
-                            onClick = { overflowOpen = false; share(chosen()) },
-                        )
-                    }
-                    folder.onRemoveFromLibrary?.let { remove ->
-                        androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(stringResource(R.string.local_remove_from_library), color = scheme.onSurface) },
-                            onClick = { overflowOpen = false; remove(chosen()) },
-                        )
-                    }
-                    folder.onDeleteFromDevice?.let { del ->
-                        androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(stringResource(R.string.local_delete_from_device), color = DESTRUCTIVE) },
-                            onClick = { overflowOpen = false; del(chosen()) },
-                        )
-                    }
-                }
-            }
-        }
-        TextButton(
-            onClick = state::clear,
-            colors = ButtonDefaults.textButtonColors(contentColor = scheme.onSurfaceVariant),
-        ) {
-            Text(stringResource(R.string.cancel))
+        folder.onDelete?.let {
+            add(SelectionAction(Icons.Rounded.Delete, stringResource(R.string.delete), destructive = true, onClick = act(it)))
         }
     }
+    val overflow = buildList {
+        // Invert needs tracks to flip, so it is not offered while albums or artists are selected.
+        if (state.selectedGroups.isEmpty() && songs.isNotEmpty()) {
+            add(SelectionAction(Icons.Rounded.SwapVert, stringResource(R.string.local_invert_selection)) { state.invert(songs) })
+        }
+        folder.onPlayNext?.let {
+            add(SelectionAction(Icons.AutoMirrored.Rounded.PlaylistPlay, stringResource(R.string.play_next), onClick = act(it)))
+        }
+        folder.onShuffleSelected?.let {
+            add(SelectionAction(Icons.Rounded.Shuffle, stringResource(R.string.local_shuffle_selected), onClick = act(it)))
+        }
+        folder.onFavoriteSelected?.let {
+            add(SelectionAction(Icons.Rounded.StarBorder, stringResource(R.string.local_favorite_selected), onClick = act(it)))
+        }
+        folder.onShareSelected?.let {
+            add(SelectionAction(Icons.Rounded.Share, stringResource(R.string.local_share_files), onClick = act(it)))
+        }
+        folder.onRemoveFromLibrary?.let {
+            add(SelectionAction(Icons.Rounded.VisibilityOff, stringResource(R.string.local_remove_from_library), onClick = act(it)))
+        }
+        folder.onDeleteFromDevice?.let {
+            add(SelectionAction(Icons.Rounded.Delete, stringResource(R.string.local_delete_from_device), destructive = true, onClick = act(it)))
+        }
+    }
+    SelectionBar(
+        count = if (selectedIds.isNotEmpty()) selectedIds.size else lastCount[0],
+        onClose = state::clear,
+        onSelectAll = { state.selectAll(songs) }.takeIf { songs.isNotEmpty() },
+        allSelected = songs.all { it.videoId in selectedIds },
+        actions = buttons,
+        overflow = overflow,
+        compact = compact,
+        hazeState = hazeState,
+    )
 }
 
 /**
@@ -2280,17 +2166,6 @@ private fun RowDownloadButton(song: Song, palette: ArtworkPalette, onDownload: (
         }
     }
 }
-
-@Composable
-private fun SelectionAction(icon: ImageVector, label: String, color: Color, enabled: Boolean, onClick: () -> Unit) {
-    TextButton(onClick = onClick, enabled = enabled) {
-        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(4.dp))
-        Text(label, color = color)
-    }
-}
-
-private val DESTRUCTIVE = Color(0xFFFF453A)
 
 @Composable
 internal fun LocalMusicSort.localizedLabel(): String = when (this) {
