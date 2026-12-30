@@ -256,6 +256,7 @@ internal val LOCAL_HUB_CATEGORIES: List<LocalHubCategorySpec> = listOf(
  */
 internal fun LazyListScope.localMusicHubItems(
     folder: LocalFolder,
+    state: LocalFolderState,
     allSongs: List<Song>,
     counts: LocalHubCounts,
     query: String,
@@ -410,8 +411,10 @@ internal fun LazyListScope.localMusicHubItems(
                     rowBackground = androidx.compose.ui.graphics.Color.Transparent,
                     downloadedTint = null,
                     showDuration = false,
-                    onClick = { onSongClick(matchedSongs, index) },
-                    onLongPress = { onSongLongPress(song) },
+                    selected = song.videoId in state.selectedIds,
+                    selecting = state.selecting,
+                    onClick = { if (state.selecting) state.toggle(song) else onSongClick(matchedSongs, index) },
+                    onLongPress = { if (state.selecting) state.toggle(song) else onSongLongPress(song) },
                     onMore = { onSongLongPress(song) },
                     onSwipeToQueue = { onSongSwipe(song) },
                 )

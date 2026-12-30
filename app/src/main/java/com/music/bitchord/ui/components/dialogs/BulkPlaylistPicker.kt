@@ -27,9 +27,14 @@ internal class BulkPlaylistPickerState {
     var request by mutableStateOf<Request?>(null)
         private set
 
-    suspend fun pick(songs: List<Song>): Boolean {
-        if (songs.isEmpty() || request != null) return false
-        val active = Request(songs.toList())
+    /**
+     * Waits for [songs] to be filed and answers with the ids worth leaving
+     * selected (see [keepSelectedAfter]), or null when the picker was dismissed.
+     * [deviceOnly] files into this device's playlists even with an account.
+     */
+    suspend fun pick(songs: List<Song>, deviceOnly: Boolean = false): Set<String>? {
+        if (songs.isEmpty() || request != null) return null
+        val active = Request(songs.toList(), deviceOnly)
         request = active
         return try {
             active.result.await()
@@ -38,9 +43,28 @@ internal class BulkPlaylistPickerState {
         }
     }
 
-    class Request(val songs: List<Song>) {
-        val result = CompletableDeferred<Boolean>()
+    class Request(val songs: List<Song>, val deviceOnly: Boolean = false) {
+        val result = CompletableDeferred<Set<String>?>()
     }
+}
+
+/**
+ * What to leave selected after the [sent] part of [songs] went to playlists:
+ * every one when the add failed outright, so it can be tried again, and
+ * otherwise those that belong in the other kind of playlist, which [target]
+ * still has a place for.
+ */
+internal fun keepSelectedAfter(
+    songs: List<Song>,
+    sent: List<Song>,
+    added: Int,
+    failed: Int,
+    target: (Song) -> TrackMutationTarget,
+): Set<String> {
+    if (failed > 0 && added == 0) return songs.mapTo(HashSet()) { it.videoId }
+    val sentIds = sent.mapTo(HashSet()) { it.videoId }
+    return songs.filter { it.videoId !in sentIds && target(it) != TrackMutationTarget.NONE }
+        .mapTo(HashSet()) { it.videoId }
 }
 
 /**
@@ -54,15 +78,17 @@ internal fun BulkPlaylistPicker(
     songs: List<Song>,
     viewModel: MainViewModel,
     onNotice: (String) -> Unit,
-    onComplete: () -> Unit,
+    /** Gets the ids worth leaving selected — see [keepSelectedAfter]. */
+    onComplete: (Set<String>) -> Unit,
     onDismiss: () -> Unit,
+    deviceOnly: Boolean = false,
 ) {
     val context = LocalContext.current
     val selected = songs
     val signedIn = remember { viewModel.signedIn.value }
     val localOnly = remember { AppSettings.appMode.value == AppMode.LOCAL_ONLY }
-    val targets = remember(selected, signedIn, localOnly) {
-        selected.map { it to it.resolveMutationTarget(signedIn = signedIn, localOnlyMode = localOnly) }
+    val targets = remember(selected, signedIn, localOnly, deviceOnly) {
+        selected.map { it to it.resolveMutationTarget(signedIn = signedIn && !deviceOnly, localOnlyMode = localOnly) }
     }
     val youtubeEligible = remember(targets) {
         targets.filter { it.second == TrackMutationTarget.YOUTUBE }.map { it.first }
@@ -97,7 +123,11 @@ internal fun BulkPlaylistPicker(
                     R.string.queue_playlist_partial, base, incompatible, alreadyThere, failed,
                 ),
             )
-            onComplete()
+            onComplete(
+                keepSelectedAfter(selected, compatible, added, failed) { song ->
+                    song.resolveMutationTarget(signedIn = signedIn && !deviceOnly, localOnlyMode = localOnly)
+                },
+            )
         }
     }
 

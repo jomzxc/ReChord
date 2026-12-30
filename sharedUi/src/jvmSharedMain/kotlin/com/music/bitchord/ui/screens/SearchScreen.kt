@@ -96,6 +96,8 @@ import com.music.bitchord.ui.player.PlayerSettings
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.RowMoreButton
+import com.music.bitchord.ui.components.SelectionTick
+import com.music.bitchord.ui.components.songPick
 import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SearchField
 import com.music.bitchord.ui.components.SongRow
@@ -602,6 +604,7 @@ private fun TopResultCard(
     onLongPress: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val pick = songPick(song)
     val cardShape = RoundedCornerShape(18.dp)
     val accent = reChordAccentOr(MaterialTheme.colorScheme.primary)
     val liveOnAccent = LocalReChordOnAccent.current
@@ -615,8 +618,8 @@ private fun TopResultCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .rechordGlassCard(cardShape)
-                .longPressMenuClickable(onClick = onPlay, onLongClick = onLongPress)
-                .contextClick(onLongPress)
+                .longPressMenuClickable(onClick = pick?.toggle ?: onPlay, onLongClick = pick?.toggle ?: onLongPress)
+                .contextClick(pick?.toggle ?: onLongPress)
                 .padding(16.dp),
         ) {
             Text(
@@ -650,11 +653,16 @@ private fun TopResultCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                RowMoreButton(
-                    onClick = onLongPress,
-                    tint = MaterialTheme.colorScheme.onSurface,
-                    iconSize = 24.dp,
-                )
+                if (pick != null) {
+                    Spacer(Modifier.width(8.dp))
+                    SelectionTick(pick.selected)
+                } else {
+                    RowMoreButton(
+                        onClick = onLongPress,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        iconSize = 24.dp,
+                    )
+                }
             }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -880,16 +888,17 @@ private fun TypeaheadSongRow(
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
 ) {
-    SwipeToQueueBox(onSwipeToQueue = onSwipeToQueue, modifier = Modifier.fillMaxWidth()) {
+    val pick = songPick(song)
+    SwipeToQueueBox(onSwipeToQueue = onSwipeToQueue.takeIf { pick == null }, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .longPressMenuClickable(
-                    onClick = onClick,
-                    onLongClick = onLongPress,
+                    onClick = pick?.toggle ?: onClick,
+                    onLongClick = pick?.toggle ?: onLongPress,
                     liftPadding = PaddingValues(horizontal = PAGE_GUTTER),
                 )
-                .contextClick(onLongPress)
+                .contextClick(pick?.toggle ?: onLongPress)
                 .padding(horizontal = PAGE_GUTTER, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -923,6 +932,10 @@ private fun TypeaheadSongRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+            }
+            if (pick != null) {
+                Spacer(Modifier.width(8.dp))
+                SelectionTick(pick.selected)
             }
         }
     }
@@ -1072,19 +1085,20 @@ private fun RecentSearchEntityRow(
     onRemove: () -> Unit,
     onSwipeToQueue: (() -> Unit)? = null,
 ) {
+    val pick = songPick(remember(entity) { entity.toSong() })
     SwipeToQueueBox(
-        onSwipeToQueue = onSwipeToQueue,
+        onSwipeToQueue = onSwipeToQueue.takeIf { pick == null },
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .longPressMenuClickable(
-                    onClick = onClick,
-                    onLongClick = onLongPress,
+                    onClick = pick?.toggle ?: onClick,
+                    onLongClick = pick?.toggle ?: onLongPress,
                     liftPadding = PaddingValues(start = PAGE_GUTTER, end = 8.dp),
                 )
-                .contextClick(onLongPress)
+                .contextClick(pick?.toggle ?: onLongPress)
                 .padding(start = PAGE_GUTTER, end = 8.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -1123,7 +1137,9 @@ private fun RecentSearchEntityRow(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Box(
+            if (pick != null) {
+                Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) { SelectionTick(pick.selected) }
+            } else Box(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)

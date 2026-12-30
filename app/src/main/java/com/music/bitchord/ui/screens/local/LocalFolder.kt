@@ -209,7 +209,8 @@ class LocalFolder(
     val onManageFolders: (() -> Unit)? = null,
     val onPlayNext: ((List<Song>) -> Unit)? = null,
     val onAddToQueue: ((List<Song>) -> Unit)? = null,
-    val onAddToPlaylist: ((List<Song>) -> Unit)? = null,
+    /** Opens the playlist picker over the selection; the second argument gets the ids still to be added. */
+    val onAddToPlaylist: ((List<Song>, (Set<String>) -> Unit) -> Unit)? = null,
     val onFavoriteSelected: ((List<Song>) -> Unit)? = null,
     val onShuffleSelected: ((List<Song>) -> Unit)? = null,
     val onShareSelected: ((List<Song>) -> Unit)? = null,
@@ -490,8 +491,15 @@ class LocalFolderState {
         }
     }
 
+    /** Adds every one of [songs] — the rows on show — to what is already selected. */
     fun selectAll(songs: List<Song>) {
-        selectedIds = songs.mapTo(linkedSetOf()) { it.videoId }
+        selectedIds = selectedIds + songs.map { it.videoId }
+    }
+
+    /** Leaves only [ids] of what is selected; none left ends selecting. */
+    fun keepOnly(ids: Set<String>) {
+        selectedIds = selectedIds intersect ids
+        selectedGroups = emptySet()
     }
 
     /** Selects what was not selected and the other way round; nothing left selected ends selecting. */
@@ -933,10 +941,16 @@ internal fun LazyListScope.localFolderItems(
             items(songs.size, key = { keys[it] }, contentType = { "local-song" }) { index ->
                 val song = songs[index]
                 val isSelected = state.selecting && song.videoId in state.selectedIds
-                Column(Modifier.fillMaxWidth().then(itemTransitionModifier).padding(end = indexGutter)) {
+                Column(
+                    Modifier.fillMaxWidth().then(itemTransitionModifier)
+                        // Outside the index rail's gutter, so the tint runs edge to edge.
+                        .background(selectionFill(isSelected)).padding(end = indexGutter),
+                ) {
                     SongRow(
                         song = song,
                         selected = isSelected,
+                        selecting = state.selecting,
+                        tintSelected = false,
                         isCurrent = isCurrentRow(song),
                         isPlaying = isCurrentRow(song) && isPlaying,
                         searchPlayingStyle = true,
@@ -947,11 +961,10 @@ internal fun LazyListScope.localFolderItems(
                         // Every row here is on the device already.
                         downloadedTint = null,
                         showDuration = false,
-                        showHiRes = !state.selecting,
                         onClick = { songClick(index) },
                         onLongPress = { songHold(song) },
                         onMore = { onSongLongPress(song) },
-                        onSwipeToQueue = if (state.selecting) null else ({ onSongSwipe(song) }),
+                        onSwipeToQueue = { onSongSwipe(song) },
                         trailing = folder.onDownload?.let { download ->
                             { RowDownloadButton(song, palette) { download(listOf(song)) } }
                         },
@@ -978,7 +991,11 @@ internal fun LazyListScope.localFolderItems(
         } else {
             items(groups, key = { it.browseId }, contentType = { "local-artist" }) { group ->
                 val isSelected = state.selecting && group.browseId in state.selectedGroups
-                Column(Modifier.fillMaxWidth().then(itemTransitionModifier).padding(end = indexGutter)) {
+                Column(
+                    Modifier.fillMaxWidth().then(itemTransitionModifier)
+                        // Outside the index rail's gutter, so the tint runs edge to edge.
+                        .background(selectionFill(isSelected)).padding(end = indexGutter),
+                ) {
                     ArtistRow(
                         group = group,
                         palette = palette,
@@ -1011,7 +1028,11 @@ internal fun LazyListScope.localFolderItems(
         } else {
             items(groups, key = { it.browseId }, contentType = { "local-album" }) { group ->
                 val isSelected = state.selecting && group.browseId in state.selectedGroups
-                Column(Modifier.fillMaxWidth().then(itemTransitionModifier).padding(end = indexGutter)) {
+                Column(
+                    Modifier.fillMaxWidth().then(itemTransitionModifier)
+                        // Outside the index rail's gutter, so the tint runs edge to edge.
+                        .background(selectionFill(isSelected)).padding(end = indexGutter),
+                ) {
                     AlbumRow(
                         group = group,
                         palette = palette,

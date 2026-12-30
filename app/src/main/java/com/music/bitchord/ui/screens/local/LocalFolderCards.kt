@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import com.music.bitchord.ui.icons.automirrored.rounded.QueueMusic
 import com.music.bitchord.ui.icons.rounded.Album
-import androidx.compose.material.icons.rounded.CheckCircle
 import com.music.bitchord.ui.icons.rounded.Download
 import com.music.bitchord.ui.icons.rounded.DownloadDone
 import com.music.bitchord.ui.icons.rounded.ErrorOutline
@@ -72,16 +71,14 @@ import com.music.bitchord.ui.components.ExplicitSongTitle
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SearchPlayingBars
-import com.music.bitchord.ui.components.glass.GlassSurfaceRole
-import com.music.bitchord.ui.components.glass.applyGlassSurfaceSpec
-import com.music.bitchord.ui.components.glass.rememberGlassSurfaceSpec
+import com.music.bitchord.ui.components.SelectionTick
 import com.music.bitchord.ui.components.longPressMenuClickable
 import com.music.bitchord.ui.components.menuAnchor
 import com.music.bitchord.ui.components.rememberRemoteArtworkUrl
 import com.music.bitchord.ui.components.rememberRemoteGroupArtworkUrl
+import com.music.bitchord.ui.components.songPick
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.graphics.rememberCompactArtworkRequest
-import com.music.bitchord.ui.icons.BitChordIcons
 import com.music.bitchord.ui.theme.ArtworkPalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -172,11 +169,14 @@ internal fun SongGridCard(
     onMore: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // Only in a folder without a selection of its own — see [LocalSongSelection].
+    val pick = songPick(song)
+    val ticked = pick?.selected ?: selected
     Column(
         modifier = modifier
             .clip(CARD_SHAPE)
-            .background(selectionFill(selected))
-            .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
+            .background(selectionFill(ticked))
+            .longPressMenuClickable(onClick = pick?.toggle ?: onClick, onLongClick = pick?.toggle ?: onLongPress)
             .padding(4.dp),
     ) {
         Box(
@@ -206,8 +206,8 @@ internal fun SongGridCard(
                 SearchPlayingBars(Modifier.align(Alignment.Center), isPlaying = isPlaying)
             }
             GridCardCornerAction(
-                selected = selected,
-                selecting = selecting,
+                selected = ticked,
+                selecting = selecting || pick != null,
                 onMore = onMore,
                 modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
             )
@@ -259,7 +259,6 @@ internal fun ArtistRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(selectionFill(selected))
             .longPressMenuClickable(
                 onClick = onClick,
                 onLongClick = onLongPress,
@@ -489,7 +488,6 @@ internal fun AlbumRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(selectionFill(selected))
             .longPressMenuClickable(
                 onClick = { onClick(group.copy(thumbnailUrl = art)) },
                 onLongClick = onLongPress,
@@ -553,12 +551,7 @@ private fun RowTrailingAction(
     onMore: () -> Unit,
 ) {
     if (selecting) {
-        Icon(
-            imageVector = Icons.Rounded.CheckCircle,
-            contentDescription = if (selected) stringResource(R.string.selected) else null,
-            tint = if (selected) MaterialTheme.colorScheme.primary else palette.onBackgroundVariant.copy(alpha = 0.28f),
-            modifier = Modifier.size(22.dp),
-        )
+        SelectionTick(selected = selected, tint = palette.onBackground, ringTint = palette.onBackgroundVariant)
     } else {
         IconButton(
             onClick = onMore,
@@ -582,25 +575,7 @@ private fun GridCardCornerAction(
     modifier: Modifier = Modifier,
 ) {
     if (selecting) {
-        if (selected) {
-            Box(
-                modifier = modifier
-                    .size(24.dp)
-                    .applyGlassSurfaceSpec(
-                        shape = CircleShape,
-                        spec = rememberGlassSurfaceSpec(role = GlassSurfaceRole.BANNER),
-                        includeLiquidRim = false,
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.CheckCircle,
-                    contentDescription = stringResource(R.string.selected),
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        }
+        SelectionTick(selected = selected, onArtwork = true, modifier = modifier)
     } else {
         Box(
             modifier = modifier
@@ -647,17 +622,6 @@ private fun GroupLabels(title: String, subtitle: String, palette: ArtworkPalette
             overflow = TextOverflow.Ellipsis,
         )
     }
-}
-
-/** A chevron, since the row opens a page — or a tick while it is part of the selection. */
-@Composable
-internal fun TrailingGlyph(selected: Boolean, palette: ArtworkPalette) {
-    Icon(
-        imageVector = if (selected) Icons.Rounded.CheckCircle else BitChordIcons.ChevronRight,
-        contentDescription = if (selected) stringResource(R.string.selected) else null,
-        tint = if (selected) MaterialTheme.colorScheme.primary else palette.onBackgroundVariant,
-        modifier = Modifier.size(if (selected) 22.dp else 16.dp),
-    )
 }
 
 /**

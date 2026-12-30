@@ -95,8 +95,10 @@ internal data class LocalFolderHostCallbacks(
     val onOpenFolderPicker: () -> Unit,
     val playSongsNext: (List<Song>) -> Unit,
     val addSongsToQueue: (List<Song>) -> Unit,
-    val onOpenDownloadsPlaylistPicker: (List<Song>) -> Unit,
-    val onOpenOfflinePlaylistPicker: (List<Song>) -> Unit,
+    /** Whether the account's playlists can be added to. */
+    val accountPlaylists: Boolean,
+    /** The songs, whether only this device's playlists will do, and who gets the ids still to be added. */
+    val onOpenPlaylistPicker: (List<Song>, Boolean, (Set<String>) -> Unit) -> Unit,
     val playFrom: (List<Song>, Int, QueueSource) -> Unit,
     val showQueueNotice: (String) -> Unit,
 )
@@ -216,10 +218,11 @@ internal fun rememberLocalFolderConfig(
         onManageFolders = if (isDevice) callbacks.onOpenFolderPicker else null,
         onPlayNext = if (isDevice) callbacks.playSongsNext else null,
         onAddToQueue = if (isDevice) callbacks.addSongsToQueue else null,
-        onAddToPlaylist = when {
-            isDownloads -> callbacks.onOpenDownloadsPlaylistPicker
-            isDevice -> callbacks.onOpenOfflinePlaylistPicker
-            else -> null
+        // Cached songs are streamed ones, which only the account's playlists can hold.
+        onAddToPlaylist = if (isDownloads || isDevice || (isCache && callbacks.accountPlaylists)) {
+            { sel, onKept -> callbacks.onOpenPlaylistPicker(sel, isDevice, onKept) }
+        } else {
+            null
         },
         onFavoriteSelected = if (isDevice) {
             { sel ->

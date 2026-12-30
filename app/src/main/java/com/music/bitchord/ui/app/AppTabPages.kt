@@ -337,8 +337,9 @@ private fun HomeTabContent(
         homeSections = homeSections,
         featuredHeightLimit = minOf(
             windowHeight * 0.56f,
+            // Without the selection bar's share, so the cards keep their size when selecting starts.
             (windowHeight - listPadding.calculateTopPadding() -
-                listPadding.calculateBottomPadding() - 100.dp).coerceAtLeast(140.dp),
+                floatingBarsPadding(player.song != null) - 100.dp).coerceAtLeast(140.dp),
         ),
         onTopPickClick = { pick, label ->
             if (pick.kind == TopPickKind.CONTINUE_LISTENING) {

@@ -77,6 +77,7 @@ import com.music.bitchord.playback.SessionTasteFeedback
 import com.music.bitchord.ui.MainViewModel
 import com.music.bitchord.ui.SearchSource
 import com.music.bitchord.ui.components.dialogs.BrowseTarget
+import com.music.bitchord.ui.components.SongSelectionHost
 import com.music.bitchord.ui.components.dialogs.BulkPlaylistPickerState
 import com.music.bitchord.ui.components.HeldItem
 import com.music.bitchord.ui.components.LongPressOrigin
@@ -295,6 +296,8 @@ internal class AppShellState(
     var playlistTarget by mutableStateOf<Song?>(null)
     var albumPlaylistTarget by mutableStateOf<BrowseTarget?>(null)
     val bulkPlaylistPicker = BulkPlaylistPickerState()
+    /** Songs being selected on any page. */
+    val songSelection = SongSelectionHost()
     var creatingPlaylist by mutableStateOf(false)
     var offlinePlaylistTarget by mutableStateOf<List<Song>>(emptyList())
     var creatingOfflinePlaylist by mutableStateOf(false)

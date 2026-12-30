@@ -69,6 +69,8 @@ import com.music.bitchord.sharedui.resources.speed_dial_pin
 import com.music.bitchord.sharedui.resources.speed_dial_unpin
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.SearchPlayingBars
+import com.music.bitchord.ui.components.SelectionTick
+import com.music.bitchord.ui.components.songPick
 import com.music.bitchord.ui.components.contextClick
 import com.music.bitchord.ui.components.glass.GlassSurfaceRole
 import com.music.bitchord.ui.components.glass.rechordGlassArtworkOverlay
@@ -208,6 +210,7 @@ private fun SpeedDialTile(
     onLongPress: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val pick = songPick(song)
     val interactionSource = remember { MutableInteractionSource() }
     val isRemoteFile = song.videoId.startsWith("smb:") || song.videoId.startsWith("webdav:")
     val artModel: Any? = if (song.localUri != null && !isRemoteFile) {
@@ -233,10 +236,10 @@ private fun SpeedDialTile(
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onClick,
-                onLongClick = onLongPress,
+                onClick = pick?.toggle ?: onClick,
+                onLongClick = pick?.toggle ?: onLongPress,
             )
-            .contextClick(onLongPress),
+            .contextClick(pick?.toggle ?: onLongPress),
     ) {
         AsyncImage(
             model = artModel,
@@ -262,7 +265,14 @@ private fun SpeedDialTile(
                 .matchParentSize()
                 .rechordGlassArtworkOverlay(SpeedDialTileShape),
         )
-        if (isPinned) {
+        if (pick != null) {
+            // In the pin's corner, whose place it takes while songs are being selected.
+            SelectionTick(
+                selected = pick.selected,
+                onArtwork = true,
+                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
+            )
+        } else if (isPinned) {
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)

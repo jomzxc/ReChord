@@ -269,7 +269,6 @@ import com.music.bitchord.ui.components.backdrop.backdrops.LayerBackdrop
 import com.music.bitchord.ui.screens.VIDEO_CARD_WIDTH
 import com.music.bitchord.ui.screens.local.LocalFastScrollBar
 import com.music.bitchord.ui.screens.local.LocalFolder
-import com.music.bitchord.ui.screens.local.LocalFolderSelectionBar
 import com.music.bitchord.ui.screens.local.LocalFolderState
 import com.music.bitchord.ui.screens.local.LocalFolderTab
 import com.music.bitchord.ui.screens.local.LocalHubCounts
@@ -387,6 +386,7 @@ internal fun LazyListScope.detailSongsContent(
                 is UiState.Loading -> if (isLocalHub && folder != null && folderState != null) {
                     localMusicHubItems(
                         folder = folder,
+                        state = folderState,
                         allSongs = emptyList(),
                         counts = hubCounts,
                         query = query,
@@ -412,6 +412,7 @@ internal fun LazyListScope.detailSongsContent(
                 ) {
                     localMusicHubItems(
                         folder = folder,
+                        state = folderState,
                         allSongs = emptyList(),
                         counts = hubCounts,
                         query = query,
@@ -435,6 +436,7 @@ internal fun LazyListScope.detailSongsContent(
                 is UiState.Success -> if (isLocalHub && folder != null && folderState != null) {
                     localMusicHubItems(
                         folder = folder,
+                        state = folderState,
                         allSongs = rawSongs,
                         counts = hubCounts,
                         query = effectiveQuery,
@@ -628,9 +630,13 @@ internal fun LazyListScope.detailSongsContent(
                         }
                         // Artwork fallback is identical for every scroll frame;
                         // don't create another Song object on each recomposition.
-                        val displaySong = remember(song, numbered, page.thumbnailUrl) {
-                            if (numbered || song.thumbnailUrl != null || page.thumbnailUrl == null) song
-                            else song.copy(thumbnailUrl = page.thumbnailUrl)
+                        val displaySong = remember(song, numbered, page.title, page.thumbnailUrl) {
+                            when {
+                                // Named after the page, for a song picked here and downloaded elsewhere.
+                                numbered && song.albumName == null -> song.copy(albumName = page.title)
+                                numbered || song.thumbnailUrl != null || page.thumbnailUrl == null -> song
+                                else -> song.copy(thumbnailUrl = page.thumbnailUrl)
+                            }
                         }
                         SongRow(
                             song = displaySong,
@@ -796,7 +802,6 @@ internal fun BoxScope.DetailFastScrollAndPinnedOverlays(
     folder: LocalFolder?,
     folderState: LocalFolderState?,
     folderGroups: List<com.music.bitchord.data.local.LocalGroup>,
-    songs: List<Song>,
     queue: List<Song>,
     letterPreview: String?,
     onLetterPreviewChange: (String?) -> Unit,
@@ -832,7 +837,6 @@ internal fun BoxScope.DetailFastScrollAndPinnedOverlays(
                     val pinnedHeaderExtra = when {
                         canPinTabs -> pinnedBarHeight + if (pinSearch) SEARCH_BAR_HEIGHT else 0.dp
                         showPinnedSearch -> SEARCH_BAR_HEIGHT
-                        folderState?.selecting == true -> pinnedBarHeight
                         else -> 0.dp
                     }
                     val railTopInset = topBarContentPadding() + pinnedHeaderExtra
@@ -911,11 +915,9 @@ internal fun BoxScope.DetailFastScrollAndPinnedOverlays(
                 val usesAmbientBackdrop = pageColor == MaterialTheme.colorScheme.background
                 val floatingGlassTabs = glassTabsActive && stickyTabsBackdrop != null && !showPinnedSearch
                 val pinTabs = showStickyTabs && folder != null && folderState != null
-                val selectionVisible = folder != null && folderState != null && folderState.selecting
-                val useGlassPinnedBar = usesAmbientBackdrop && !floatingGlassTabs && !selectionVisible && (pinTabs || showPinnedSearch)
+                val useGlassPinnedBar = usesAmbientBackdrop && !floatingGlassTabs && (pinTabs || showPinnedSearch)
                 val shieldBannerSpec = if (usesAmbientBackdrop) rememberGlassSurfaceSpec(role = GlassSurfaceRole.BANNER) else null
-                if (!selectionVisible &&
-                    (canPinTabs || showPinnedSearch) &&
+                if ((canPinTabs || showPinnedSearch) &&
                     !(floatingGlassTabs && progressiveBlurTabs) &&
                     !useGlassPinnedBar
                 ) {
@@ -946,7 +948,7 @@ internal fun BoxScope.DetailFastScrollAndPinnedOverlays(
                                     useGlassPinnedBar -> Modifier
                                         .rechordGlassStickyBar()
                                         .padding(top = topBarContentPadding())
-                                    floatingGlassTabs || (usesAmbientBackdrop && selectionVisible) -> Modifier
+                                    floatingGlassTabs -> Modifier
                                         .padding(top = topBarContentPadding())
                                     else -> Modifier
                                         .padding(top = topBarContentPadding())
@@ -1002,26 +1004,6 @@ internal fun BoxScope.DetailFastScrollAndPinnedOverlays(
                                 HorizontalDivider(thickness = 0.5.dp, color = palette.divider)
                             }
                         }
-                    }
-                }
-
-                if (selectionVisible && folder != null && folderState != null) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .fillMaxWidth()
-                            .then(
-                                if (usesAmbientBackdrop) Modifier.rechordGlassStickyBar()
-                                else Modifier.background(pageColor),
-                            )
-                            .windowInsetsPadding(horizontalSafeInsets)
-                            .padding(top = topBarContentPadding(), start = PAGE_GUTTER, end = PAGE_GUTTER, bottom = 6.dp),
-                    ) {
-                        LocalFolderSelectionBar(
-                            folder = folder,
-                            state = folderState,
-                            songs = songs,
-                        )
                     }
                 }
 

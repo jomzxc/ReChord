@@ -77,6 +77,7 @@ import com.music.bitchord.shouldSkipAfterDislike
 import com.music.bitchord.ui.MainViewModel
 import com.music.bitchord.ui.components.dialogs.BrowseActionsMenu
 import com.music.bitchord.ui.components.dialogs.BrowseTarget
+import com.music.bitchord.ui.components.canBePicked
 import com.music.bitchord.ui.components.dialogs.BulkPlaylistPicker
 import com.music.bitchord.ui.components.DacVolumeKeys
 import com.music.bitchord.ui.components.chrome.HeldContextMenu
@@ -145,6 +146,7 @@ internal fun AppSongMenuBody(
     player: PlayerReads,
     controller: MediaController?,
     detail: DetailPage?,
+    activeLocalPage: DetailPage?,
     signedIn: Boolean,
     localOnly: Boolean,
     onOpenEqualizer: () -> Unit,
@@ -287,6 +289,14 @@ internal fun AppSongMenuBody(
                 val index = shell.menuQueueIndex
                 modals.songActions = null
                 shell.queueSelectTarget = index to song
+            }
+        } else if (!fromPlayer && !fromQueue && song.canBePicked) {
+            {
+                modals.songActions = null
+                val folderState = activeLocalPage?.browseId?.takeIf { it.hasOwnSelection() }
+                    ?.let { shell.localFolderStates[it] }
+                if (folderState != null) folderState.select(song)
+                else shell.songSelection.songs.addAll(listOf(song))
             }
         } else null,
         onRemoveFromQueue = if (fromQueue && !controlsLocked && shell.menuQueueIndex >= 0 && shell.menuQueueIndex != player.queueIndex) {
@@ -702,8 +712,9 @@ internal fun AppPlaylistPickersHost(
                 songs = request.songs,
                 viewModel = viewModel,
                 onNotice = { message -> Toast.makeText(context, message, Toast.LENGTH_LONG).show() },
-                onComplete = { request.result.complete(true) },
-                onDismiss = { request.result.complete(false) },
+                onComplete = { request.result.complete(it) },
+                onDismiss = { request.result.complete(null) },
+                deviceOnly = request.deviceOnly,
             )
         }
     }

@@ -93,6 +93,7 @@ import com.music.bitchord.playback.contextEntryKey
 import com.music.bitchord.playback.syncPlaylistQueueReorder
 import com.music.bitchord.ui.MainViewModel
 import com.music.bitchord.ui.SearchSource
+import com.music.bitchord.ui.components.ProvideSongSelection
 import com.music.bitchord.ui.components.dialogs.BrowseTarget
 import com.music.bitchord.ui.components.chrome.GlassMotion
 import com.music.bitchord.ui.components.LocalPlayingBarsMotion
@@ -308,69 +309,72 @@ internal fun AppPageHost(
             pageKeysSeen = shell.pageKeysSeen,
             pageStates = shell.pageStates,
         ) {
-            when {
-                pageRoute != null -> AppRoutePage(
-                    pageRoute = pageRoute,
-                    shell = shell,
-                    viewModel = viewModel,
-                    actions = chrome.actions,
-                    player = chrome.player,
-                    windowWidth = chrome.windowWidth,
-                    windowHeight = chrome.windowHeight,
-                    signedIn = auth.signedIn,
-                    account = auth.account,
-                    refreshing = library.refreshing,
-                    explorePull = library.explorePull,
-                    listPadding = chrome.listPadding,
-                    replay = replayHost.replay,
-                    setReplayPeriod = replayHost.setReplayPeriod,
-                    replayListState = replayHost.replayListState,
-                    historyLabel = auth.historyLabel,
-                    replayLabel = auth.replayLabel,
-                )
-                page != null -> AppReleaseDetailPage(
-                    page = page,
-                    shell = shell,
-                    viewModel = viewModel,
-                    actions = chrome.actions,
-                    player = chrome.player,
-                    controller = chrome.controller,
-                    windowWidth = chrome.windowWidth,
-                    windowHeight = chrome.windowHeight,
-                    signedIn = auth.signedIn,
-                    activeLocalPage = nav.activeLocalPage,
-                    detailActiveShelf = destinationActiveShelf,
-                    pageDetailListState = pageDetailListState,
-                    artistShelfGridState = pageShelfGridState,
-                    artistShelfListState = pageShelfListState,
-                    detailSongSorts = nav.detailSongSorts,
-                    folderSortOf = nav.folderSortOf,
-                    folderViewTypeOf = nav.folderViewTypeOf,
-                    importLocalPlaylist = library.importLocalPlaylist,
-                    launchMediaPermission = library.launchMediaPermission,
-                    listPadding = chrome.listPadding,
-                )
-                else -> AppTabPage(
-                    tabIndex = (destination as? AppDestination.Tab)?.index ?: shell.selectedTab,
-                    shell = shell,
-                    viewModel = viewModel,
-                    actions = chrome.actions,
-                    player = chrome.player,
-                    windowHeight = chrome.windowHeight,
-                    localOnly = chrome.localOnly,
-                    signedIn = auth.signedIn,
-                    account = auth.account,
-                    refreshing = library.refreshing,
-                    homePull = library.homePull,
-                    libraryPull = library.libraryPull,
-                    listPadding = chrome.listPadding,
-                    artworkMotion = chrome.artworkMotion,
-                    replay = replayHost.replay,
-                    replayCards = replayHost.replayCards,
-                    replayYearBadge = replayHost.replayYearBadge,
-                    exploreLabel = auth.exploreLabel,
-                    searchLabel = auth.searchLabel,
-                )
+            ProvideSongSelection(shell.songSelection, page?.browseId.hasOwnSelection()) {
+                when {
+                    pageRoute != null -> AppRoutePage(
+                        pageRoute = pageRoute,
+                        shell = shell,
+                        viewModel = viewModel,
+                        actions = chrome.actions,
+                        player = chrome.player,
+                        windowWidth = chrome.windowWidth,
+                        windowHeight = chrome.windowHeight,
+                        signedIn = auth.signedIn,
+                        account = auth.account,
+                        refreshing = library.refreshing,
+                        explorePull = library.explorePull,
+                        listPadding = chrome.listPadding,
+                        replay = replayHost.replay,
+                        setReplayPeriod = replayHost.setReplayPeriod,
+                        replayListState = replayHost.replayListState,
+                        historyLabel = auth.historyLabel,
+                        replayLabel = auth.replayLabel,
+                    )
+                    page != null -> AppReleaseDetailPage(
+                        page = page,
+                        shell = shell,
+                        viewModel = viewModel,
+                        actions = chrome.actions,
+                        player = chrome.player,
+                        controller = chrome.controller,
+                        windowWidth = chrome.windowWidth,
+                        windowHeight = chrome.windowHeight,
+                        signedIn = auth.signedIn,
+                        localOnly = chrome.localOnly,
+                        activeLocalPage = nav.activeLocalPage,
+                        detailActiveShelf = destinationActiveShelf,
+                        pageDetailListState = pageDetailListState,
+                        artistShelfGridState = pageShelfGridState,
+                        artistShelfListState = pageShelfListState,
+                        detailSongSorts = nav.detailSongSorts,
+                        folderSortOf = nav.folderSortOf,
+                        folderViewTypeOf = nav.folderViewTypeOf,
+                        importLocalPlaylist = library.importLocalPlaylist,
+                        launchMediaPermission = library.launchMediaPermission,
+                        listPadding = chrome.listPadding,
+                    )
+                    else -> AppTabPage(
+                        tabIndex = (destination as? AppDestination.Tab)?.index ?: shell.selectedTab,
+                        shell = shell,
+                        viewModel = viewModel,
+                        actions = chrome.actions,
+                        player = chrome.player,
+                        windowHeight = chrome.windowHeight,
+                        localOnly = chrome.localOnly,
+                        signedIn = auth.signedIn,
+                        account = auth.account,
+                        refreshing = library.refreshing,
+                        homePull = library.homePull,
+                        libraryPull = library.libraryPull,
+                        listPadding = chrome.listPadding,
+                        artworkMotion = chrome.artworkMotion,
+                        replay = replayHost.replay,
+                        replayCards = replayHost.replayCards,
+                        replayYearBadge = replayHost.replayYearBadge,
+                        exploreLabel = auth.exploreLabel,
+                        searchLabel = auth.searchLabel,
+                    )
+                }
             }
         }
     }

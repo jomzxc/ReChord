@@ -34,6 +34,7 @@ import com.music.bitchord.ui.components.longPressMenuClickable
 import com.music.bitchord.ui.effects.tactileCardPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -101,9 +102,13 @@ import com.music.bitchord.data.model.TopPickMood
 import com.music.bitchord.data.model.UiState
 import java.util.Locale
 import com.music.bitchord.data.model.artworkAt
+import com.music.bitchord.data.model.toSong
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.RowMoreButton
+import com.music.bitchord.ui.components.SelectionTick
+import com.music.bitchord.ui.components.SongPick
+import com.music.bitchord.ui.components.songPick
 import com.music.bitchord.ui.components.PullToRefresh
 import com.music.bitchord.ui.components.SHELF_CARD_WIDTH
 import com.music.bitchord.ui.components.VideoThumbnails
@@ -753,6 +758,7 @@ private fun RecentTrackRow(
         isCurrent = isCurrent,
         isPlaying = isPlaying,
         isVideo = item.isVideo,
+        pick = songPick(remember(item) { item.toSong() }),
     )
 }
 
@@ -772,12 +778,14 @@ fun CompactTrackRow(
     isPlaying: Boolean = false,
     /** A music video: its thumbnail at 16:9 rather than squared off. */
     isVideo: Boolean = false,
+    /** This row's place in the selection under way — see [songPick]. */
+    pick: SongPick? = null,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
-            .contextClick(onLongPress)
+            .longPressMenuClickable(onClick = pick?.toggle ?: onClick, onLongClick = pick?.toggle ?: onLongPress)
+            .contextClick(pick?.toggle ?: onLongPress)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -811,7 +819,10 @@ fun CompactTrackRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (onLongPress != null) {
+        if (pick != null) {
+            Spacer(Modifier.width(8.dp))
+            SelectionTick(pick.selected)
+        } else if (onLongPress != null) {
             RowMoreButton(onClick = onLongPress)
         }
     }
@@ -1150,17 +1161,18 @@ fun VideoShelfCard(
     subtitleColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     placeholderColor: Color = MaterialTheme.colorScheme.surfaceVariant,
 ) {
+    val pick = songPick(remember(item) { item.toSong() })
     val interactionSource = remember { MutableInteractionSource() }
     val reduceAnimation by com.music.bitchord.ui.player.PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     Column(
         modifier = modifier
             .longPressMenuClickable(
-                onClick = onClick,
-                onLongClick = onLongPress,
+                onClick = pick?.toggle ?: onClick,
+                onLongClick = pick?.toggle ?: onLongPress,
                 interactionSource = interactionSource,
             )
             .tactileCardPress(interactionSource, reduceAnimation)
-            .contextClick(onLongPress),
+            .contextClick(pick?.toggle ?: onLongPress),
     ) {
         Box(
             modifier = Modifier
@@ -1183,6 +1195,7 @@ fun VideoShelfCard(
                 modifier = Modifier.fillMaxSize(),
             )
             if (isCurrent) SearchPlayingBars(Modifier.align(Alignment.Center), isPlaying = isPlaying)
+            if (pick != null) CardTick(pick)
         }
         Spacer(Modifier.height(10.dp))
         Text(
@@ -1200,6 +1213,16 @@ fun VideoShelfCard(
             overflow = TextOverflow.Ellipsis,
         )
     }
+}
+
+/** A song card's tick, in the corner of its cover. */
+@Composable
+private fun BoxScope.CardTick(pick: SongPick) {
+    SelectionTick(
+        selected = pick.selected,
+        onArtwork = true,
+        modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
+    )
 }
 
 /** A music video's frame, or a square one when the listener asked for that — see [VideoThumbnails]. */
@@ -1319,17 +1342,18 @@ internal fun ShelfCard(
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
 ) {
+    val pick = songPick(remember(item) { item.toSong() })
     val interactionSource = remember { MutableInteractionSource() }
     val reduceAnimation by com.music.bitchord.ui.player.PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     Column(
         modifier = modifier
             .longPressMenuClickable(
-                onClick = onClick,
-                onLongClick = onLongPress,
+                onClick = pick?.toggle ?: onClick,
+                onLongClick = pick?.toggle ?: onLongPress,
                 interactionSource = interactionSource,
             )
             .tactileCardPress(interactionSource, reduceAnimation)
-            .contextClick(onLongPress),
+            .contextClick(pick?.toggle ?: onLongPress),
     ) {
         when (item.browseId) {
             "local:downloads" -> {
@@ -1414,6 +1438,7 @@ internal fun ShelfCard(
                         )
                     }
                     if (isCurrent) SearchPlayingBars(Modifier.align(Alignment.Center), isPlaying = isPlaying)
+                    if (pick != null) CardTick(pick)
                 }
             }
         }

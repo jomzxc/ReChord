@@ -230,7 +230,7 @@ fun SongActionsMenu(
     isStopAfterTarget: Boolean = false,
     /** Sets or cancels this queue row as the playback stopping point. */
     onToggleStopAfterTrack: (() -> Unit)? = null,
-    /** Enters multi-select mode in the queue with this row checked. */
+    /** Enters multi-select mode with this row checked, in the queue or on the page. */
     onSelectSongs: (() -> Unit)? = null,
     /** Removes this single row from the active queue (with Undo). */
     onRemoveFromQueue: (() -> Unit)? = null,
@@ -453,7 +453,8 @@ fun SongActionsMenu(
         // Remove stands without an account too: a playlist imported onto
         // this device is the user's to edit while signed out.
         val showAddToPlaylistRow = canRate && !fromNowPlaying
-        if (showAddToPlaylistRow || onRemoveFromPlaylist != null) {
+        val selectSongs = onSelectSongs.takeIf { !fromQueue }
+        if (showAddToPlaylistRow || onRemoveFromPlaylist != null || selectSongs != null) {
             if (startsGroup()) IosMenuSeparator()
             if (showAddToPlaylistRow) {
                 ActionRow(
@@ -461,6 +462,14 @@ fun SongActionsMenu(
                     label = stringResource(R.string.add_to_playlist),
                     accent = palette.accent,
                     onClick = onAddToPlaylist,
+                )
+            }
+            selectSongs?.let {
+                ActionRow(
+                    icon = SfIcons.Downloaded,
+                    label = stringResource(R.string.select_songs),
+                    accent = palette.accent,
+                    onClick = it,
                 )
             }
             onRemoveFromPlaylist?.let {

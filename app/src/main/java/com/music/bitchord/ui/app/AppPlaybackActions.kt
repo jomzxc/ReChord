@@ -27,7 +27,7 @@ import com.music.bitchord.data.playlists.OfflinePlaylists
 import com.music.bitchord.data.TopPicks
 import com.music.bitchord.data.TrackLog
 import com.music.bitchord.data.YtMusicRepository
-import com.music.bitchord.data.innertube.InnertubeParser
+import com.music.bitchord.data.model.toSong
 import com.music.bitchord.data.listentogether.ListenTogether
 import com.music.bitchord.data.listentogether.partyQueueIndexOf
 import com.music.bitchord.data.lyrics.lyricsArtist
@@ -831,16 +831,7 @@ internal class AppPlaybackActions(
         }
     }
 
-    fun shelfSong(item: ShelfItem): Song? =
-        item.videoId?.let { videoId ->
-            Song(
-                videoId = videoId,
-                title = item.title,
-                artist = InnertubeParser.artistFromSubtitle(item.subtitle),
-                thumbnailUrl = item.thumbnailUrl,
-                isVideo = item.isVideo,
-            )
-        }
+    fun shelfSong(item: ShelfItem): Song? = item.toSong()
 
     fun onShelfLongPress(item: ShelfItem) {
         val song = shelfSong(item)
@@ -941,13 +932,14 @@ internal class AppPlaybackActions(
         startDownload(listOf(withDuration), null)
     }
 
-    fun openBulkPlaylistPicker(songs: List<Song>) {
-        scope.launch { shell.bulkPlaylistPicker.pick(songs) }
+    /** [onKept] gets the ids still to be added, once the rest are in; not called for a dismissed picker. */
+    fun openBulkPlaylistPicker(songs: List<Song>, deviceOnly: Boolean = false, onKept: (Set<String>) -> Unit) {
+        scope.launch { shell.bulkPlaylistPicker.pick(songs, deviceOnly)?.let(onKept) }
     }
 
     suspend fun performQueueBulkAction(songs: List<Song>, action: QueueBulkAction): Boolean = try {
         when (action) {
-            QueueBulkAction.PLAYLIST -> shell.bulkPlaylistPicker.pick(songs)
+            QueueBulkAction.PLAYLIST -> shell.bulkPlaylistPicker.pick(songs) != null
             QueueBulkAction.DOWNLOAD -> {
                 val requested = songs.filter { it.localUri == null }.distinctBy { it.videoId }
                 if (requested.isEmpty()) {

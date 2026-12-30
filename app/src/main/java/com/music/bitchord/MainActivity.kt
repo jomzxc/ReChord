@@ -39,7 +39,6 @@ import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.music.bitchord.auth.DiscordOAuthFlow
@@ -81,6 +80,9 @@ import com.music.bitchord.ui.app.AppReplayOverlays
 import com.music.bitchord.ui.app.AppShellLifecycleEffects
 import com.music.bitchord.ui.app.AppShellState
 import com.music.bitchord.ui.app.AppSongMenuBody
+import com.music.bitchord.ui.app.floatingBarsPadding
+import com.music.bitchord.ui.app.hidesSongSelection
+import com.music.bitchord.ui.components.SongSelectionEffects
 import com.music.bitchord.ui.app.AppTopChromeBar
 import com.music.bitchord.ui.app.PageBackdropCaptureEffect
 import com.music.bitchord.ui.app.TAB_HOME
@@ -377,9 +379,10 @@ private fun BitChordApp(
         detail = detail,
         replayEntryId = chrome.replayEntryId,
     )
+    val selectionHidden = hidesSongSelection(activeLocalPage, route)
     val listPadding = PaddingValues(
         top = topBarContentPadding(),
-        bottom = if (player.song != null) 210.dp else 140.dp,
+        bottom = floatingBarsPadding(player.song != null) + shell.songSelection.bottomSpace(selectionHidden),
     )
     val playerSong = rememberBackfilledPlayerSong(player.song, shell.showNowPlaying, shell, player.queueIndex)
 
@@ -416,6 +419,7 @@ private fun BitChordApp(
             player = player,
             controller = controller,
             detail = detail,
+            activeLocalPage = activeLocalPage,
             signedIn = signedIn,
             localOnly = localOnly,
             onOpenEqualizer = { navigator.push(AppRoute.Equalizer) },
@@ -430,6 +434,11 @@ private fun BitChordApp(
                 if (!coveredByPlayer) drawContent()
             },
     ) {
+        SongSelectionEffects(
+            host = shell.songSelection,
+            backClears = !canGoBack && !selectionHidden,
+            account = account?.email,
+        )
         AppBackHandlers(
             shell = shell,
             canGoBack = canGoBack,
@@ -531,6 +540,7 @@ private fun BitChordApp(
 
                 AppBottomChromeBars(
                     shell = shell,
+                    viewModel = viewModel,
                     actions = actions,
                     player = player,
                     controller = controller,
@@ -547,6 +557,8 @@ private fun BitChordApp(
                     route = route,
                     detail = detail,
                     selectedMoodGenre = selectedMoodGenre,
+                    selectionHidden = selectionHidden,
+                    signedIn = signedIn,
                     currentListState = chrome.currentListState,
                 )
             }

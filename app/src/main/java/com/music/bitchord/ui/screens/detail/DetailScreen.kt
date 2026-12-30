@@ -229,6 +229,7 @@ import com.music.bitchord.ui.components.NUMBERED_ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.RowMoreButton
 import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SHELF_CARD_WIDTH
+import com.music.bitchord.ui.components.PublishFolderSelection
 import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.components.SearchPlayingBars
 import com.music.bitchord.ui.components.libraryGrid
@@ -1220,7 +1221,7 @@ fun DetailScreen(
                 // stays strictly inside horizontal safe insets so the front camera
                 // cutout or side navigation bar never blocks interactive rows in landscape.
                 val canPinTabs = !isLocalHub && folder != null && folderState != null && folder.tabs.size > 1 &&
-                    !folder.isNotConfigured && !folderState.selecting
+                    !folder.isNotConfigured
                 val stickyTopPx = with(LocalDensity.current) { topBarContentPadding().roundToPx() }
                 val pinnedBarHeight = if (isCompactLandscape) 48.dp else 56.dp
                 val pinnedBarHeightPx = with(LocalDensity.current) { pinnedBarHeight.toPx().coerceAtLeast(1f) }
@@ -1526,11 +1527,10 @@ fun DetailScreen(
                 }
 
                 // The filter field's own pin, for a local search: it takes over from the
-                // one in the list as that one reaches the top bar. Not while a selection
-                // is under way, whose bar occupies the same place.
-                val showPinnedSearch by remember(effectiveListState, stickyTopPx, pinSearch, folderState, showStickyTabs) {
+                // one in the list as that one reaches the top bar.
+                val showPinnedSearch by remember(effectiveListState, stickyTopPx, pinSearch, showStickyTabs) {
                     derivedStateOf {
-                        if (!pinSearch || folderState?.selecting == true) {
+                        if (!pinSearch) {
                             false
                         } else if (showStickyTabs) {
                             // The tabs are pinned below it, so it is always up with them.
@@ -1583,9 +1583,7 @@ fun DetailScreen(
                     if (!showPinnedSearch) focusPinned = false
                     if (showPinnedSearch) {
                         if (keyboardUp) focusPinned = true
-                    } else if (pinSearch && keyboardUp && folderState?.selecting != true) {
-                        // Not for a selection starting, which also takes the pinned copy
-                        // away while the field in the list is far off screen.
+                    } else if (pinSearch && keyboardUp) {
                         focusSearch = true
                     }
                 }
@@ -1634,7 +1632,6 @@ fun DetailScreen(
                     folder = folder,
                     folderState = folderState,
                     folderGroups = folderGroups,
-                    songs = songs,
                     queue = queue,
                     letterPreview = letterPreview,
                     onLetterPreviewChange = { letterPreview = it },
@@ -1659,6 +1656,8 @@ fun DetailScreen(
                     onSelectFolderTab = onSelectFolderTab,
                     onReselectFolderTab = onReselectFolderTab,
                 )
+                // Its bar is the app's to draw, above the mini player and tabs.
+                PublishFolderSelection(folder, rawSongs, if (isLocalHub) hubSearchResult.songs else queue)
     }
             }
 } else if (targetShelf.moreBrowseId == ARTIST_ALL_SONGS_SHELF_ID) {

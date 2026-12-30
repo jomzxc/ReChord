@@ -718,6 +718,7 @@ private fun ListenTogetherPingIndicator() {
 @Composable
 internal fun BoxScope.AppBottomChromeBars(
     shell: AppShellState,
+    viewModel: MainViewModel,
     actions: AppPlaybackActions,
     player: PlayerReads,
     controller: MediaController?,
@@ -734,6 +735,8 @@ internal fun BoxScope.AppBottomChromeBars(
     route: AppRoute?,
     detail: DetailPage?,
     selectedMoodGenre: MoodGenre?,
+    selectionHidden: Boolean,
+    signedIn: Boolean,
     currentListState: LazyListState,
 ) {
     val awaitingPartyStart by ListenTogether.awaitingStart.collectAsStateWithLifecycle()
@@ -794,6 +797,17 @@ internal fun BoxScope.AppBottomChromeBars(
         ) {
             Isolated {
                 QueueActionNoticeHost(shell.queueNotice)
+                AppSongSelectionBar(
+                    shell = shell,
+                    viewModel = viewModel,
+                    actions = actions,
+                    route = route,
+                    detail = detail,
+                    hidden = selectionHidden,
+                    signedIn = signedIn,
+                    localOnly = localOnly,
+                    compact = landscapeChrome(windowWidth, windowHeight),
+                )
                 GlassNavBar(
                     tabs = tabs,
                     selectedIndex = selectedBarIndex,
@@ -832,6 +846,17 @@ internal fun BoxScope.AppBottomChromeBars(
         ) {
             Isolated {
                 QueueActionNoticeHost(shell.queueNotice)
+                AppSongSelectionBar(
+                    shell = shell,
+                    viewModel = viewModel,
+                    actions = actions,
+                    route = route,
+                    detail = detail,
+                    hidden = selectionHidden,
+                    signedIn = signedIn,
+                    localOnly = localOnly,
+                    compact = landscapeChrome(windowWidth, windowHeight),
+                )
                 if (sideBySideChrome) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),

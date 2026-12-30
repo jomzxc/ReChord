@@ -236,6 +236,8 @@ import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.NUMBERED_ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.RowMoreButton
+import com.music.bitchord.ui.components.SelectionTick
+import com.music.bitchord.ui.components.songPick
 import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SHELF_CARD_WIDTH
 import com.music.bitchord.ui.components.SongRow
@@ -524,10 +526,11 @@ internal fun CompactSongRow(
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
 ) {
+    val pick = songPick(song)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
+            .longPressMenuClickable(onClick = pick?.toggle ?: onClick, onLongClick = pick?.toggle ?: onLongPress)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -573,7 +576,12 @@ internal fun CompactSongRow(
         if (downloadedTint != null) {
             DownloadedBadge(song.videoId, downloadedTint)
         }
-        RowMoreButton(onClick = onLongPress, tint = palette.onBackgroundVariant)
+        if (pick != null) {
+            Spacer(Modifier.width(8.dp))
+            SelectionTick(pick.selected, tint = palette.onBackground, ringTint = palette.onBackgroundVariant)
+        } else {
+            RowMoreButton(onClick = onLongPress, tint = palette.onBackgroundVariant)
+        }
     }
 }
 
@@ -595,12 +603,13 @@ internal fun SuggestedSongRow(
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
 ) {
+    val pick = songPick(song)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .longPressMenuClickable(
-                onClick = onClick,
-                onLongClick = onLongPress,
+                onClick = pick?.toggle ?: onClick,
+                onLongClick = pick?.toggle ?: onLongPress,
                 liftPadding = PaddingValues(horizontal = PAGE_GUTTER),
             )
             .padding(horizontal = PAGE_GUTTER, vertical = 4.dp),
@@ -650,7 +659,9 @@ internal fun SuggestedSongRow(
             DownloadedBadge(song.videoId, downloadedTint)
         }
         Spacer(Modifier.width(8.dp))
-        Box(
+        if (pick != null) {
+            SelectionTick(pick.selected, tint = palette.onBackground, ringTint = palette.onBackgroundVariant)
+        } else Box(
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
