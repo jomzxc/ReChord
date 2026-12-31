@@ -45,7 +45,7 @@ The release APK has to be signed; the debug one already is, with your debug key.
 | Name | Meaning |
 |---|---|
 | `rechord.extension.entry` | The class to start. Required. It is public, has an empty constructor and implements `RechordExtension`. |
-| `rechord.extension.api` | The API version it was written for. Required. The current one is 2, which added player layouts. Use the lowest that has what you need: a ReChord older than it refuses the extension. |
+| `rechord.extension.api` | The API version it was written for. Required. The current one is 3: 2 added player layouts, and 3 a way to ask for other extensions to be added. Use the lowest that has what you need: a ReChord older than it refuses the extension. |
 | `rechord.extension.minApp` | The oldest ReChord version code it works with. |
 | `rechord.extension.maxApp` | The newest ReChord version code it works with. |
 
@@ -71,6 +71,7 @@ ReChord's release build removes library code that nothing uses. Everything in Re
 | `host.playback.listen(…)` | Song changed, playing or paused, song listened to, queue ended. |
 | `host.playback.player` | The Media3 `Player`, on the main thread. |
 | `host.hooks.intercept(method) { call -> … }` | Changes any method. See below. |
+| `host.extensions` | What else is installed, and a way to ask for more. See below. |
 | `host.dataDir` | A folder of your own, kept through updates and deleted with the extension. |
 | `host.context` | Your own resources. Inside your composables `stringResource` and the like already use them. |
 | `host.scope` | A main-thread coroutine scope, cancelled when the extension is turned off. |
@@ -100,6 +101,24 @@ ReChord keeps everything else working: opening and closing, the lyrics and queue
 - **The id.** The user's choice is saved as your package name and the layout's `id`, so don't change either.
 
 If a layout crashes ReChord its extension is turned off, even when the crash was in native code or the app stopped responding. ReChord still closes that one time: an extension shares its process. Nothing says whose native code it was, so a native crash of ReChord's own while a layout is showing turns that layout's extension off too. It can be turned back on from the Extensions page.
+
+### Adding other extensions
+
+An extension can offer others, as a store does:
+
+```kotlin
+val result = host.extensions.requestInstall(link, sha256)
+```
+
+ReChord fetches the APK, checks it as it would one the user added, and asks them in an alert of its own that names your extension. It asks every time, for updates too. The [`InstallResult`](../app/src/main/java/com/rechord/extension/Extensions.kt) says how it ended, and nothing else is shown to the user, so tell them when something went wrong.
+
+- The link has to be `https://` and the file has to have the SHA-256 you give. If it doesn't, the user isn't asked.
+- There is one request at a time. Another one gets `BUSY`.
+- The question goes away when the coroutine that asked is cancelled, or your extension is turned off.
+- An extension can update itself. It is stopped to do so, and its coroutines are cancelled before the result comes.
+- `host.extensions.installed` has the version code and hash of everything installed, to see what has an update.
+
+This is for doing it properly, not a limit: an extension that means harm doesn't have to ask.
 
 ### Native libraries
 

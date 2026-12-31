@@ -1483,6 +1483,7 @@
     <string name="extension_update_title">%1$s güncellensin mi?</string>
     <string name="extension_update">Güncelle</string>
     <string name="extension_install_body">Sürüm %1$s, kaynak: %2$s. ReChord\'un yapabildiği her şeyi yapabilir; oturum açtığınız hesapları okumak da buna dahildir.\n\nİmza: %3$s</string>
+    <string name="extension_asked_by">%1$s tarafından istendi.</string>
     <string name="extension_from_file">bu cihazdaki bir dosya</string>
     <string name="extension_version">Sürüm %1$s</string>
     <string name="extension_remove_title">%1$s kaldırılsın mı?</string>

@@ -1526,6 +1526,7 @@
     <string name="extension_update_title">%1$s aktualisieren?</string>
     <string name="extension_update">Aktualisieren</string>
     <string name="extension_install_body">Version %1$s von %2$s. Sie kann alles, was ReChord kann, auch die Konten lesen, bei denen du angemeldet bist.\n\nSignatur: %3$s</string>
+    <string name="extension_asked_by">Angefordert von %1$s.</string>
     <string name="extension_from_file">einer Datei auf diesem Gerät</string>
     <string name="extension_version">Version %1$s</string>
     <string name="extension_remove_title">%1$s entfernen?</string>

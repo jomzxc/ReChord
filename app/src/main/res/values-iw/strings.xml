@@ -1531,6 +1531,7 @@
     <string name="extension_update_title">לעדכן את %1$s?</string>
     <string name="extension_update">עדכן</string>
     <string name="extension_install_body">גרסה %1$s, מקור: %2$s. התוסף יכול לעשות כל מה ש-ReChord יכולה לעשות, כולל לקרוא את החשבונות שאליהם נכנסת.\n\nחתימה: %3$s</string>
+    <string name="extension_asked_by">התבקש על ידי %1$s.</string>
     <string name="extension_from_file">קובץ במכשיר הזה</string>
     <string name="extension_version">גרסה %1$s</string>
     <string name="extension_remove_title">להסיר את %1$s?</string>

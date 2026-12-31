@@ -90,6 +90,9 @@ internal object ExtensionManager {
     private val _state = MutableStateFlow(ExtensionsState())
     val state = _state.asStateFlow()
 
+    /** What extensions ask to have added. */
+    val installRequests = InstallRequests(::openLink, ::install, ::discard)
+
     /** Last in the app's start-up, so an extension finds everything in place and nothing drawn yet. */
     fun start(application: Application) {
         app = application
@@ -97,6 +100,8 @@ internal object ExtensionManager {
         store = ExtensionStore(root)
         guard = ExtensionCrashGuard(root, ::lastRunCrashed)
         if (!store.isOn) return
+        // Before any of them starts, for the ones that look at what else there is.
+        publish()
         try {
             startAll()
         } catch (failure: IOException) {
@@ -293,6 +298,7 @@ internal object ExtensionManager {
                 val resources = app.resourcesOf(file, item.id)
                 host = ExtensionHostImpl(
                     id = item.id,
+                    name = item.name,
                     application = app,
                     engine = hooks,
                     currentActivity = { activity.get() },

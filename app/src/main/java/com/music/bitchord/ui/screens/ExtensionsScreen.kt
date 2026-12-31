@@ -87,6 +87,8 @@ class ExtensionAlerts {
     /** A file is being fetched, looked at or put in place. */
     internal var busy by mutableStateOf(false)
 
+    internal val isAnyUp get() = turningOn || link != null || pending != null || removing != null || problem != null
+
     /** Runs [work] unless something else is, and hands anything that stopped it to [onProblem]. */
     internal suspend fun run(onProblem: (Throwable) -> Unit, work: suspend () -> Unit) {
         if (busy) return
@@ -277,20 +279,10 @@ fun ExtensionAlertsHost(
     }
 
     alerts.pending?.let { pending ->
-        ConfirmationAlert(
+        InstallAlert(
+            pending = pending,
+            askedBy = null,
             hazeState = hazeState,
-            title = stringResource(
-                if (pending.replaces == null) R.string.extension_install_title else R.string.extension_update_title,
-                pending.item.name,
-            ),
-            description = stringResource(
-                R.string.extension_install_body,
-                pending.item.version,
-                pending.site ?: stringResource(R.string.extension_from_file),
-                // Enough of the fingerprint to compare with one its author has published.
-                pending.item.signers.joinToString { it.take(16).chunked(4).joinToString(" ") },
-            ),
-            confirmLabel = stringResource(if (pending.replaces == null) R.string.extension_add else R.string.extension_update),
             onConfirm = {
                 alerts.pending = null
                 scope.launch {
@@ -326,6 +318,49 @@ fun ExtensionAlertsHost(
             onDismiss = { alerts.problem = null },
         )
     }
+
+    // After any of the user's own.
+    val request by ExtensionManager.installRequests.asking.collectAsStateWithLifecycle()
+    request?.takeUnless { alerts.isAnyUp }?.let { asked ->
+        InstallAlert(
+            pending = asked.pending,
+            askedBy = asked.askedBy,
+            hazeState = hazeState,
+            onConfirm = { asked.answer(true) },
+            onDismiss = { asked.answer(false) },
+        )
+    }
+}
+
+/** The last question before an extension is added. [askedBy] is the one that wants it, or null for the user. */
+@Composable
+private fun InstallAlert(
+    pending: PendingInstall,
+    askedBy: String?,
+    hazeState: HazeState,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val about = stringResource(
+        R.string.extension_install_body,
+        pending.item.version,
+        pending.site ?: stringResource(R.string.extension_from_file),
+        // Enough of the fingerprint to compare with one its author has published.
+        pending.item.signers.joinToString { it.take(16).chunked(4).joinToString(" ") },
+    )
+    ConfirmationAlert(
+        hazeState = hazeState,
+        title = stringResource(
+            if (pending.replaces == null) R.string.extension_install_title else R.string.extension_update_title,
+            pending.item.name,
+        ),
+        description = if (askedBy == null) about else "${stringResource(R.string.extension_asked_by, askedBy)}\n\n$about",
+        confirmLabel = stringResource(if (pending.replaces == null) R.string.extension_add else R.string.extension_update),
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+        // An extension can ask at any time, also while the player or a sheet is open.
+        inOwnWindow = askedBy != null,
+    )
 }
 
 /** A page an extension has added, or nothing once the extension is gone: [onGone] then leaves it. */

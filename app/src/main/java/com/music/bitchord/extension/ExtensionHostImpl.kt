@@ -20,8 +20,11 @@ import com.music.bitchord.ui.extension.ExtensionLayouts
 import com.music.bitchord.ui.extension.ExtensionSlots
 import com.rechord.extension.BuiltInLayout
 import com.rechord.extension.ExtensionHost
+import com.rechord.extension.ExtensionInfo
 import com.rechord.extension.ExtensionPlayback
 import com.rechord.extension.ExtensionUi
+import com.rechord.extension.Extensions
+import com.rechord.extension.InstallResult
 import com.rechord.extension.MethodHooks
 import com.rechord.extension.MethodInterceptor
 import com.rechord.extension.PlaybackListener
@@ -33,7 +36,11 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import java.io.File
 import java.lang.reflect.Executable
 import java.util.concurrent.CopyOnWriteArrayList
@@ -41,6 +48,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 /** One extension's side of the app. Remembers everything it was given, to take it back in [close]. */
 internal class ExtensionHostImpl(
     private val id: String,
+    private val name: String,
     override val application: Application,
     private val engine: MethodHooks,
     private val currentActivity: () -> Activity?,
@@ -98,6 +106,21 @@ internal class ExtensionHostImpl(
     override val hooks = object : MethodHooks by engine {
         override fun intercept(method: Executable, interceptor: MethodInterceptor): AutoCloseable =
             give(engine.intercept(method, interceptor))
+    }
+
+    override val extensions = object : Extensions {
+        override val installed: Flow<List<ExtensionInfo>> =
+            ExtensionManager.state.map { state -> state.installed.map(::Info) }.distinctUntilChanged()
+
+        /** In the extension's scope, so turning it off takes its question away, whoever is waiting for the answer. */
+        override suspend fun requestInstall(link: String, sha256: String): InstallResult {
+            val request = scope.async { ExtensionManager.installRequests.request(name, link, sha256) }
+            try {
+                return request.await()
+            } finally {
+                request.cancel()
+            }
+        }
     }
 
     override fun close() {
@@ -184,6 +207,19 @@ internal class ExtensionHostImpl(
         val own = remember(base) { contextOver(base) }
         CompositionLocalProvider(LocalContext provides own, LocalResources provides own.resources, content = content)
     }
+}
+
+/** What an extension gets to know about another. */
+private data class Info(
+    override val id: String,
+    override val name: String,
+    override val version: String,
+    override val versionCode: Long,
+    override val sha256: String,
+    override val isEnabled: Boolean,
+) : ExtensionInfo {
+    constructor(item: InstalledExtension) :
+        this(item.id, item.name, item.version, item.versionCode, item.sha256, item.enabled)
 }
 
 /** ReChord's parts of the player, drawn with its own resources from inside an extension's. */

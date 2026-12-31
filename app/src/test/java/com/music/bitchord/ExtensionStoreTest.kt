@@ -98,6 +98,14 @@ class ExtensionStoreTest {
         assertEquals(emptyList<InstalledExtension>(), store.read())
     }
 
+    @Test fun `a list from before version codes were kept can be read`() {
+        root.mkdirs()
+        File(root, "installed.json").writeText(
+            """[{"id":"com.example.hello","name":"Hello","version":"1","entry":"a.B","file":"a.apk","sha256":"","signers":["aa"]}]""",
+        )
+        assertEquals(listOf(0L), store.read().map { it.versionCode })
+    }
+
     @Test fun `only one entry changes in an update`() {
         install(item())
         install(item("com.example.other"))
@@ -147,8 +155,8 @@ class ExtensionStoreTest {
         assertEquals(InstallProblem.NOT_AN_EXTENSION, refusal { checked(id = "../../x") })
         assertEquals(InstallProblem.UNSIGNED, refusal { checked(signers = emptySet()) })
         checked(api = 1)
-        checked(api = 2)
-        assertEquals(InstallProblem.TOO_NEW, refusal { checked(api = 3) })
+        checked(api = 3)
+        assertEquals(InstallProblem.TOO_NEW, refusal { checked(api = 4) })
         assertEquals(InstallProblem.WRONG_VERSION, refusal { checked(minApp = 93) })
         assertEquals(InstallProblem.WRONG_VERSION, refusal { checked(maxApp = 91) })
         assertTrue(checked(minApp = 92, maxApp = 92).runsOn(92))

@@ -53,8 +53,11 @@ interface ExtensionHost {
     val playback: ExtensionPlayback
     val hooks: MethodHooks
 
+    /** The other extensions. Since API 3. */
+    val extensions: Extensions
+
     companion object {
-        const val API_VERSION = 2
+        const val API_VERSION = 3
     }
 }
 

@@ -5,6 +5,7 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import androidx.core.content.pm.PackageInfoCompat
 import com.rechord.extension.ExtensionHost
 import java.io.File
 import java.io.IOException
@@ -52,7 +53,11 @@ internal object ExtensionPackage {
             meta = app.metaData ?: Bundle.EMPTY,
             signers = info.signers(),
             appVersion = appVersion,
-        ).copy(file = "${hash.take(16)}.apk", sha256 = hash)
+        ).copy(
+            file = "${hash.take(16)}.apk",
+            sha256 = hash,
+            versionCode = PackageInfoCompat.getLongVersionCode(info),
+        )
     }
 
     private fun check(

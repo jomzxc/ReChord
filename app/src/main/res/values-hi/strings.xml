@@ -1526,6 +1526,7 @@
     <string name="extension_update_title">%1$s अपडेट करें?</string>
     <string name="extension_update">अपडेट करें</string>
     <string name="extension_install_body">वर्शन %1$s, %2$s से। यह वह सब कर सकता है जो ReChord कर सकता है, जिसमें आपके साइन-इन किए हुए खातों को पढ़ना भी शामिल है।\n\nसिग्नेचर: %3$s</string>
+    <string name="extension_asked_by">%1$s द्वारा अनुरोध किया गया।</string>
     <string name="extension_from_file">इस डिवाइस की एक फ़ाइल</string>
     <string name="extension_version">वर्शन %1$s</string>
     <string name="extension_remove_title">%1$s हटाएं?</string>

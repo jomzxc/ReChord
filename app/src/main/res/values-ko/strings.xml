@@ -1379,6 +1379,7 @@
     <string name="extension_update_title">%1$s 업데이트할까요?</string>
     <string name="extension_update">업데이트</string>
     <string name="extension_install_body">버전 %1$s, 출처: %2$s. ReChord가 할 수 있는 모든 일을 할 수 있으며, 로그인한 계정을 읽는 것도 포함됩니다.\n\n서명: %3$s</string>
+    <string name="extension_asked_by">%1$s의 요청입니다.</string>
     <string name="extension_from_file">이 기기의 파일</string>
     <string name="extension_version">버전 %1$s</string>
     <string name="extension_remove_title">%1$s 제거할까요?</string>

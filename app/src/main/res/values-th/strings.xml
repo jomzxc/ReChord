@@ -1505,6 +1505,7 @@
     <string name="extension_update_title">อัปเดต %1$s ไหม</string>
     <string name="extension_update">อัปเดต</string>
     <string name="extension_install_body">เวอร์ชัน %1$s จาก %2$s ส่วนขยายนี้ทำทุกอย่างที่ ReChord ทำได้ รวมถึงอ่านบัญชีที่คุณลงชื่อเข้าใช้อยู่\n\nลายเซ็น: %3$s</string>
+    <string name="extension_asked_by">ขอโดย %1$s.</string>
     <string name="extension_from_file">ไฟล์ในอุปกรณ์นี้</string>
     <string name="extension_version">เวอร์ชัน %1$s</string>
     <string name="extension_remove_title">นำ %1$s ออกไหม</string>

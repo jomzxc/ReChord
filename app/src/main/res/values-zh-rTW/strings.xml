@@ -1499,6 +1499,7 @@
     <string name="extension_update_title">要更新 %1$s 嗎？</string>
     <string name="extension_update">更新</string>
     <string name="extension_install_body">版本 %1$s，來自 %2$s。它可以做 ReChord 能做的任何事，包括讀取你已登入的帳戶。\n\n簽章：%3$s</string>
+    <string name="extension_asked_by">由 %1$s 要求。</string>
     <string name="extension_from_file">這部裝置上的檔案</string>
     <string name="extension_version">版本 %1$s</string>
     <string name="extension_remove_title">要移除 %1$s 嗎？</string>

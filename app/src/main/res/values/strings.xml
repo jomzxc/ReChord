@@ -456,6 +456,7 @@
     <string name="extension_update_title">Update %1$s?</string>
     <string name="extension_update">Update</string>
     <string name="extension_install_body">Version %1$s from %2$s. It can do anything ReChord can, including reading the accounts you are signed in to.\n\nSignature: %3$s</string>
+    <string name="extension_asked_by">Requested by %1$s.</string>
     <string name="extension_from_file">a file on this device</string>
     <string name="extension_version">Version %1$s</string>
     <string name="extension_remove_title">Remove %1$s?</string>

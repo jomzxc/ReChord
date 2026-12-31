@@ -1566,6 +1566,7 @@
     <string name="extension_update_title">Обновить %1$s?</string>
     <string name="extension_update">Обновить</string>
     <string name="extension_install_body">Версия %1$s из %2$s. Оно может делать всё, что может ReChord, в том числе читать аккаунты, в которые вы вошли.\n\nПодпись: %3$s</string>
+    <string name="extension_asked_by">Запрос от %1$s.</string>
     <string name="extension_from_file">файла на этом устройстве</string>
     <string name="extension_version">Версия %1$s</string>
     <string name="extension_remove_title">Удалить %1$s?</string>

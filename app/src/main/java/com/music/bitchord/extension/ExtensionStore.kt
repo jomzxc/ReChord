@@ -42,6 +42,8 @@ internal data class InstalledExtension(
     val problem: ExtensionProblem? = null,
     /** What it threw, for whoever wrote it. */
     val problemDetail: String? = null,
+    /** 0 for one that was added before this was kept. */
+    val versionCode: Long = 0,
 ) {
     fun runsOn(appVersion: Int) = appVersion in minApp..maxApp
 }

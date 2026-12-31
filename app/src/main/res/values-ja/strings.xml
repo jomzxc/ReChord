@@ -1500,6 +1500,7 @@
     <string name="extension_update_title">%1$s を更新しますか？</string>
     <string name="extension_update">更新</string>
     <string name="extension_install_body">バージョン %1$s、提供元: %2$s。ReChord ができることをすべて行えます。サインインしているアカウントの読み取りも含まれます。\n\n署名: %3$s</string>
+    <string name="extension_asked_by">%1$s からのリクエストです。</string>
     <string name="extension_from_file">この端末上のファイル</string>
     <string name="extension_version">バージョン %1$s</string>
     <string name="extension_remove_title">%1$s を削除しますか？</string>

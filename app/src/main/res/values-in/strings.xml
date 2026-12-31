@@ -1499,6 +1499,7 @@
     <string name="extension_update_title">Perbarui %1$s?</string>
     <string name="extension_update">Perbarui</string>
     <string name="extension_install_body">Versi %1$s dari %2$s. Ekstensi ini dapat melakukan apa pun yang dapat dilakukan ReChord, termasuk membaca akun yang sedang Anda masuki.\n\nTanda tangan: %3$s</string>
+    <string name="extension_asked_by">Diminta oleh %1$s.</string>
     <string name="extension_from_file">file di perangkat ini</string>
     <string name="extension_version">Versi %1$s</string>
     <string name="extension_remove_title">Hapus %1$s?</string>

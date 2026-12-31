@@ -1439,6 +1439,7 @@
     <string name="extension_update_title">Cập nhật %1$s?</string>
     <string name="extension_update">Cập nhật</string>
     <string name="extension_install_body">Phiên bản %1$s từ %2$s. Tiện ích có thể làm bất cứ việc gì ReChord làm được, kể cả đọc các tài khoản bạn đã đăng nhập.\n\nChữ ký: %3$s</string>
+    <string name="extension_asked_by">Được yêu cầu bởi %1$s.</string>
     <string name="extension_from_file">tệp trên thiết bị này</string>
     <string name="extension_version">Phiên bản %1$s</string>
     <string name="extension_remove_title">Gỡ %1$s?</string>

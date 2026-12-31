@@ -613,8 +613,10 @@ fun ConfirmationAlert(
     confirmLabel: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
+    /** See [InfoAlert]. */
+    inOwnWindow: Boolean = false,
 ) {
-    AlertScaffold(hazeState = hazeState, onDismiss = onDismiss) {
+    AlertScaffold(hazeState = hazeState, onDismiss = onDismiss, inOwnWindow = inOwnWindow) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

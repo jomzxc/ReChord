@@ -1498,6 +1498,7 @@
     <string name="extension_update_title">¿Actualizar %1$s?</string>
     <string name="extension_update">Actualizar</string>
     <string name="extension_install_body">Versión %1$s de %2$s. Puede hacer cualquier cosa que puede hacer ReChord, incluido leer las cuentas en las que has iniciado sesión.\n\nFirma: %3$s</string>
+    <string name="extension_asked_by">Solicitado por %1$s.</string>
     <string name="extension_from_file">un archivo de este dispositivo</string>
     <string name="extension_version">Versión %1$s</string>
     <string name="extension_remove_title">¿Quitar %1$s?</string>
